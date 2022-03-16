@@ -1,0 +1,35 @@
+/****************************************************************************\
+ *                                Fibration.                                *
+ *                                                                          *
+ *       Copyright (C) 2021 Alexander Nicholi and Charles Rosenbauer.       *
+ *                 Released under Artisan Software Licence.                 *
+\****************************************************************************/
+
+#ifndef INC__FIBRATION_DISPLAY_H
+#define INC__FIBRATION_DISPLAY_H
+
+#include <uni/types/int.h>
+
+#include <SDL2/SDL.h>
+
+struct gfx
+{
+	SDL_Window * window;
+	SDL_Surface * screen;
+	SDL_Surface * font;
+	int h, w;
+};
+
+struct text_view
+{
+	char * text;
+	int * lines;
+	int len, linect, line;
+	int x, y, w, h;
+};
+
+void draw_text( struct gfx *, struct text_view * );
+void highlight_text(
+	struct gfx *, struct text_view *, int, int, int, int, u32 );
+
+#endif /* INC__FIBRATION_DISPLAY_H */
