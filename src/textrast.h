@@ -9,6 +9,7 @@
 #define INC__FIBRATION_TEXTVIEW_H
 
 #include <SDL2/SDL.h>
+#include <uni/types/bound.h>
 #include <uni/types/int.h>
 
 /**
@@ -101,7 +102,7 @@ void glyph_rast( const u8 *, ptri, ptri, u8 * );
  */
 
 void pixel_rast( const u8 *,
-	struct bound2,
+	b32d2,
 	ptri,
 	struct pcfont,
 	SDL_Color,
