@@ -67,7 +67,7 @@ struct pcfont load_pcfont( const char *, u16, u16, u16 );
  *        in that dimension cannot be done with logical line numbers.
  */
 
-ptri glyph_rast_bufsz( const u8 *, ptri, ptri );
+ptri glyph_rast_bufsz( const u8 *, ptri, u16 );
 
 /*
  * TITLE: Glyph Rasterisation Step
@@ -88,6 +88,24 @@ ptri glyph_rast_bufsz( const u8 *, ptri, ptri );
 void glyph_rast( const u8 *, ptri, ptri, u8 * );
 
 /*
+ * TITLE: Pixel Rasterisation Step Surface Size
+ * DESCRIPTION: Calculates the minimum dimensions necessary for the output
+ *              SDL_Surface given a glyph array input and a particular font.
+ *
+ * PARAMETER: The 2D array of glyphs.
+ * PARAMETER: Width and height of the glyph array.
+ * PARAMETER: Physical line offset of the glyph array.
+ * PARAMETER: CP437 bitmap font in use.
+ *
+ * RETURNS: a 32-bit 2D bound dictating the minimum dimensions needed of the
+ *          SDL_Surface.
+ *
+ * NOTES: The SDL_Surface may be larger than needed.
+ */
+
+b32d2 pixel_rast_surfsz( const u8 *, b32d2, u32, struct pcfont, u32 );
+
+/*
  * TITLE: Pixel Rasterisation Step
  * DESCRIPTION: Take a 2D array of glyphs, assume it is encoded in CP437, and
  *              rasterise a view of those glyphs into an SDL_Surface.
@@ -96,15 +114,19 @@ void glyph_rast( const u8 *, ptri, ptri, u8 * );
  * PARAMETER: Width and height of the glyph array.
  * PARAMETER: Physical line offset of the glyph array.
  * PARAMETER: CP437 bitmap font in use.
+ * PARAMETER: Output height, denominated in glyphs.
  * PARAMETER: Foreground colour.
  * PARAMETER: Background colour.
  * PARAMETER: Output surface.
+ *
+ * NOTES: The SDL_Surface may be larger than needed.
  */
 
 void pixel_rast( const u8 *,
 	b32d2,
-	ptri,
+	u32,
 	struct pcfont,
+	u32,
 	SDL_Color,
 	SDL_Color,
 	SDL_Surface * );
