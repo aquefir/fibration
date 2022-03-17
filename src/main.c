@@ -113,7 +113,7 @@ int main( int argc, char ** args )
 				mx = e.motion.x;
 				my = e.motion.y;
 
-				if( view.select == 1 )
+				if( view.select )
 				{
 					view.endCol =
 						( ( e.motion.x + 2 - view.x) /  8 );
@@ -138,24 +138,19 @@ int main( int argc, char ** args )
 		 * that code, but it's going to require more substantial
 		 * changes for it to work.
 		 */
-
-#if 0
-		if(hlOpnX >= 0)
+		if( view.select )
 		{
-			if(my >= (view.y + view.h - 24))
-			{
-				view.line += 2;
-				view.line  = (view.line > view.linect)?
-		view.linect : view.line;
-			}
-			else if(my <= (view.y + 24))
+			if(my <= (view.y + 48))
 			{
 				view.line -= 2;
-				view.line  = (view.line <           0)? 0 :
-		view.line;
+				view.line  = (view.line < 0)? 0 : view.line;
+			}
+			else if(my >= (view.y + (view.h * 12) - 48))
+			{
+				view.line += 2;
+				view.line  = (view.line > view.linect)? view.linect : view.line;
 			}
 		}
-#endif /* 0 */
 
 		SDL_FillRect( gfx.screen, 0, 0 );
 		if( view.opnCol >= 0 )
