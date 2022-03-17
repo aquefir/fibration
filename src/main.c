@@ -97,13 +97,19 @@ int main( int argc, char ** args )
 				if( e.button.button == SDL_BUTTON_LEFT )
 				{
 					view.opnCol =
-						( ( e.button.x + 2 - view.x) /  8 );
+						( ( e.button.x + 2 - view.x ) /
+							8 );
 					view.opnLin =
-						( ( e.button.y + 3 - view.y) / 12 ) + view.line;
+						( ( e.button.y + 3 - view.y ) /
+							12 ) +
+						view.line;
 					view.endCol =
-						( ( e.button.x + 2 - view.x) /  8 );
+						( ( e.button.x + 2 - view.x ) /
+							8 );
 					view.endLin =
-						( ( e.button.y + 3 - view.y) / 12 ) + view.line;
+						( ( e.button.y + 3 - view.y ) /
+							12 ) +
+						view.line;
 					view.select = 1;
 				}
 			}
@@ -116,9 +122,12 @@ int main( int argc, char ** args )
 				if( view.select )
 				{
 					view.endCol =
-						( ( e.motion.x + 2 - view.x) /  8 );
+						( ( e.motion.x + 2 - view.x ) /
+							8 );
 					view.endLin =
-						( ( e.motion.y + 3 - view.y) / 12 ) + view.line;
+						( ( e.motion.y + 3 - view.y ) /
+							12 ) +
+						view.line;
 				}
 			}
 			break;
@@ -140,15 +149,17 @@ int main( int argc, char ** args )
 		 */
 		if( view.select )
 		{
-			if(my <= (view.y + 48))
+			if( my <= ( view.y + 48 ) )
 			{
 				view.line -= 2;
-				view.line  = (view.line < 0)? 0 : view.line;
+				view.line = ( view.line < 0 ) ? 0 : view.line;
 			}
-			else if(my >= (view.y + (view.h * 12) - 48))
+			else if( my >= ( view.y + ( view.h * 12 ) - 48 ) )
 			{
 				view.line += 2;
-				view.line  = (view.line > view.linect)? view.linect : view.line;
+				view.line = ( view.line > view.linect )
+					? view.linect
+					: view.line;
 			}
 		}
 

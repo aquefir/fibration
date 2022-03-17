@@ -79,7 +79,8 @@ void highlight_text( struct gfx * g, struct text_view * v, u32 color )
 	int endCol = v->endCol;
 
 	int i;
-	if( opnLin > endLin )
+	if( ( opnLin > endLin ) ||
+		( ( opnLin == endLin ) && ( opnCol > endCol ) ) )
 	{
 		int tmp = opnLin;
 		opnLin  = endLin;
