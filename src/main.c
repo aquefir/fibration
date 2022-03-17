@@ -19,11 +19,6 @@
 
 int main( int argc, char ** args )
 {
-	int hlOpnX = -1;
-	int hlOpnY = -1;
-	int hlEndX = -1;
-	int hlEndY = -1;
-
 	int mx = 0;
 	int my = 0;
 
@@ -60,11 +55,16 @@ int main( int argc, char ** args )
 	 * by 16 because symbols are  8 pixels wide, and the editor takes up
 	 * the left half of the screen.
 	 */
-	view.x    = 32;
-	view.y    = 12;
-	view.h    = ( HEIGHT - 12 ) / 12;
-	view.w    = ( WIDTH - 32 ) / 16;
-	view.line = 0;
+	view.x      = 32;
+	view.y      = 12;
+	view.h      = ( HEIGHT - 12 ) / 12;
+	view.w      = ( WIDTH - 32 ) / 16;
+	view.line   = 0;
+	view.opnCol = -1;
+	view.opnLin = -1;
+	view.endCol = -1;
+	view.endLin = -1;
+	view.select = 0;
 
 	load_file( args[1], (u8 **)&view.text, &view.len );
 	view.linect = get_lines(
@@ -95,14 +95,17 @@ int main( int argc, char ** args )
 			case SDL_MOUSEBUTTONDOWN: {
 				if( e.button.button == SDL_BUTTON_LEFT )
 				{
-					hlOpnX =
+					view.opnCol =
 						( ( e.button.x + 2 ) / 8 ) * 8;
-					hlOpnY = ( ( e.button.y + 3 ) / 12 ) *
+					view.opnLin =
+						( ( e.button.y + 3 ) / 12 ) *
 						12;
-					hlEndX =
+					view.endCol =
 						( ( e.button.x + 2 ) / 8 ) * 8;
-					hlEndY = ( ( e.button.y + 3 ) / 12 ) *
+					view.endLin =
+						( ( e.button.y + 3 ) / 12 ) *
 						12;
+					view.select = 1;
 				}
 			}
 			break;
@@ -111,11 +114,12 @@ int main( int argc, char ** args )
 				mx = e.motion.x;
 				my = e.motion.y;
 
-				if( hlOpnX >= 0 )
+				if( view.select == 1 )
 				{
-					hlEndX =
+					view.endCol =
 						( ( e.motion.x + 2 ) / 8 ) * 8;
-					hlEndY = ( ( e.motion.y + 3 ) / 12 ) *
+					view.endLin =
+						( ( e.motion.y + 3 ) / 12 ) *
 						12;
 				}
 			}
@@ -124,10 +128,7 @@ int main( int argc, char ** args )
 			case SDL_MOUSEBUTTONUP: {
 				if( e.button.button == SDL_BUTTON_LEFT )
 				{
-					hlOpnX = -1;
-					hlOpnY = -1;
-					hlEndX = -1;
-					hlEndY = -1;
+					view.select = 0;
 				}
 			}
 			break;
@@ -159,42 +160,9 @@ int main( int argc, char ** args )
 #endif /* 0 */
 
 		SDL_FillRect( gfx.screen, 0, 0 );
-		if( hlOpnX >= 0 )
+		if( view.opnCol >= 0 )
 		{
-			/*
-			 * This lets us highlight rectangles based on
-			 * above mouse events. This probably is going to have
-			 * to get a fair bit more complex to handle text
-			 * highlighting.
-			 */
-			int x = hlOpnX;
-			int y = hlOpnY;
-			int w = hlEndX - hlOpnX;
-			int h = hlEndY - hlOpnY;
-			if( h < 0 )
-			{
-				y += h;
-				h = -h;
-			}
-
-			if( w < 0 )
-			{
-				x += w;
-				w = -w;
-			}
-
-			tmprect.x = x;
-			tmprect.y = y;
-			tmprect.h = h;
-			tmprect.w = w;
-
-			highlight_text( &gfx,
-				&view,
-				( hlOpnY - view.y ) / 12,
-				( hlOpnX - view.x ) / 8,
-				( hlEndY - view.y ) / 12,
-				( hlEndX - view.x ) / 8,
-				0x3f7f7f );
+			highlight_text( &gfx, &view, 0x3f7f7f );
 		}
 
 		/*

@@ -26,10 +26,10 @@ struct text_view
 	int * lines;
 	int len, linect, line;
 	int x, y, w, h;
+	int opnCol, opnLin, endCol, endLin, select;
 };
 
 void draw_text( struct gfx *, struct text_view * );
-void highlight_text(
-	struct gfx *, struct text_view *, int, int, int, int, u32 );
+void highlight_text( struct gfx *, struct text_view *, u32 );
 
 #endif /* INC__FIBRATION_DISPLAY_H */
