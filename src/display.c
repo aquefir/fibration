@@ -73,10 +73,10 @@ void draw_text( struct gfx * g, struct text_view * v )
 
 void highlight_text( struct gfx * g, struct text_view * v, u32 color )
 {
-	int opnLin = ( v->opnLin - v->y ) / 12;
-	int opnCol = ( v->opnCol - v->x ) / 8;
-	int endLin = ( v->endLin - v->y ) / 12;
-	int endCol = ( v->endCol - v->x ) / 8;
+	int opnLin = v->opnLin;
+	int opnCol = v->opnCol;
+	int endLin = v->endLin;
+	int endCol = v->endCol;
 
 	int i;
 	if( opnLin > endLin )
@@ -89,8 +89,6 @@ void highlight_text( struct gfx * g, struct text_view * v, u32 color )
 		opnCol = endCol;
 		endCol = tmp;
 	}
-	opnLin += v->line;
-	endLin += v->line;
 
 	for( i = opnLin; i <= endLin; i++ )
 	{
