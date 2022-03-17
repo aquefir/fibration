@@ -71,6 +71,46 @@ void draw_text( struct gfx * g, struct text_view * v )
 	}
 }
 
+
+void draw_text_flat( struct gfx * g, int x, int y, char* text){
+	int i       = 0;
+	int penX    = x;
+	int penY    = y;
+	while( text[i] )
+	{
+		if( text[i] != '\n' )
+		{
+			int ix = ( text[i] % 16 ) * 8;
+			int iy = ( text[i] / 16 ) * 12;
+			SDL_Rect src, dst;
+
+			src.x = ix;
+			src.y = iy;
+			src.h = 12;
+			src.w = 8;
+			dst.x = penX;
+			dst.y = penY;
+			dst.h = 12;
+			dst.w = 8;
+
+			SDL_BlitSurface( g->font,
+				(const SDL_Rect *)&src,
+				g->screen,
+				&dst );
+			
+			penX += 8;
+		}
+		else
+		{
+			penX = x;
+			penY += 12;
+		}
+
+		i++;
+	}
+}
+
+
 void highlight_text( struct gfx * g, struct text_view * v, u32 color )
 {
 	int opnLin = v->opnLin;

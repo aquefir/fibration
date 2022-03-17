@@ -29,7 +29,8 @@ struct text_view
 	int opnCol, opnLin, endCol, endLin, select;
 };
 
-void draw_text( struct gfx *, struct text_view * );
+void draw_text     ( struct gfx *, struct text_view * );
+void draw_text_flat( struct gfx *, int, int, char* );
 void highlight_text( struct gfx *, struct text_view *, u32 );
 
 #endif /* INC__FIBRATION_DISPLAY_H */
