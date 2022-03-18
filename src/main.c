@@ -20,8 +20,8 @@
 
 int main( int argc, char ** args )
 {
-	int  mx = 0;
-	int  my = 0;
+	int mx = 0;
+	int my = 0;
 	char line_text[32];
 
 	SDL_Rect tmprect;
@@ -69,7 +69,7 @@ int main( int argc, char ** args )
 	view.select  = 0;
 	view.density = NULL;
 
-	get_density(&view);
+	get_density( &view );
 	load_file( args[1], (u8 **)&view.text, &view.len );
 	view.linect = get_lines(
 		view.text, &view.lines, view.len, ( WIDTH - 32 ) / 16 );
@@ -219,21 +219,26 @@ int main( int argc, char ** args )
 
 		SDL_FillRect(
 			gfx.screen, (const SDL_Rect *)&tmprect, 0xffffff );
-		
-		sprintf(line_text, "Line: %7i/%7i", view.line, view.linect);
-		draw_text_flat( &gfx, WIDTH-(21*8), 12, line_text);
-		if((view.opnLin != view.endLin) && (view.opnCol != view.endCol))
+
+		sprintf( line_text, "Line: %7i/%7i", view.line, view.linect );
+		draw_text_flat( &gfx, WIDTH - ( 21 * 8 ), 12, line_text );
+		if( ( view.opnLin != view.endLin ) &&
+			( view.opnCol != view.endCol ) )
 		{
-			sprintf(line_text, "Line Start:   %7i", view.opnLin);
-			draw_text_flat( &gfx, WIDTH-(21*8), 24, line_text);
-			sprintf(line_text, "Column Start: %7i", view.opnCol);
-			draw_text_flat( &gfx, WIDTH-(21*8), 36, line_text);
-			sprintf(line_text, "Line End:     %7i", view.endLin);
-			draw_text_flat( &gfx, WIDTH-(21*8), 48, line_text);
-			sprintf(line_text, "Column End:   %7i", view.endCol);
-			draw_text_flat( &gfx, WIDTH-(21*8), 60, line_text);
+			sprintf( line_text, "Line Start:   %7i", view.opnLin );
+			draw_text_flat(
+				&gfx, WIDTH - ( 21 * 8 ), 24, line_text );
+			sprintf( line_text, "Column Start: %7i", view.opnCol );
+			draw_text_flat(
+				&gfx, WIDTH - ( 21 * 8 ), 36, line_text );
+			sprintf( line_text, "Line End:     %7i", view.endLin );
+			draw_text_flat(
+				&gfx, WIDTH - ( 21 * 8 ), 48, line_text );
+			sprintf( line_text, "Column End:   %7i", view.endCol );
+			draw_text_flat(
+				&gfx, WIDTH - ( 21 * 8 ), 60, line_text );
 		}
-		
+
 		draw_scrollbar( &gfx, &view );
 		SDL_UpdateWindowSurface( gfx.window );
 		SDL_Delay( 60 );

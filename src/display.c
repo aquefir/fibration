@@ -71,11 +71,11 @@ void draw_text( struct gfx * g, struct text_view * v )
 	}
 }
 
-
-void draw_text_flat( struct gfx * g, int x, int y, char* text){
-	int i       = 0;
-	int penX    = x;
-	int penY    = y;
+void draw_text_flat( struct gfx * g, int x, int y, char * text )
+{
+	int i    = 0;
+	int penX = x;
+	int penY = y;
 	while( text[i] )
 	{
 		if( text[i] != '\n' )
@@ -97,7 +97,7 @@ void draw_text_flat( struct gfx * g, int x, int y, char* text){
 				(const SDL_Rect *)&src,
 				g->screen,
 				&dst );
-			
+
 			penX += 8;
 		}
 		else
@@ -109,7 +109,6 @@ void draw_text_flat( struct gfx * g, int x, int y, char* text){
 		i++;
 	}
 }
-
 
 void highlight_text( struct gfx * g, struct text_view * v, u32 color )
 {
@@ -157,62 +156,63 @@ void highlight_text( struct gfx * g, struct text_view * v, u32 color )
 	}
 }
 
-
 /*
  * For now, this assumes there are more lines of text than pixels
- * of height in the view. 
+ * of height in the view.
  */
-void get_density(struct text_view * v){
+void get_density( struct text_view * v )
+{
 	int dlen    = v->h * 12;
 	int perByte = v->linect / dlen;
 	int i, di, li;
 	int sum;
 
-	if(v->density != NULL) free(v->density);
-	v->density = malloc(sizeof(u8) * dlen);
-	
-	sum   = 0;
-	di    = 0;
-	li    = 0;
-	for(i = 0; i < v->linect; i++){
-		int start = v->lines[i  ];
-		int end   = v->lines[i+1];
+	if( v->density != NULL )
+		free( v->density );
+	v->density = malloc( sizeof( u8 ) * dlen );
+
+	sum = 0;
+	di  = 0;
+	li  = 0;
+	for( i = 0; i < v->linect; i++ )
+	{
+		int start = v->lines[i];
+		int end   = v->lines[i + 1];
 		int j;
-		for(j = start; j < end; j++)
-			sum += (v->text[j] < 32)? 0 : 255;
+		for( j = start; j < end; j++ )
+			sum += ( v->text[j] < 32 ) ? 0 : 255;
 		li++;
-		if(li >= perByte){
-			v->density[di] = sum / (255 * perByte);
+		if( li >= perByte )
+		{
+			v->density[di] = sum / ( 255 * perByte );
 			di++;
 			sum = 0;
 		}
 	}
 }
 
+void draw_scrollbar( struct gfx * g, struct text_view * v )
+{
+	u8 * pixels = g->screen->pixels;
+	int i       = 0;
+	int pos     = ( ( v->y * g->w ) + v->x + ( v->w * 8 ) ) * 4;
+	int bar     = ( ( v->line * v->h * 12 ) / v->linect );
 
-
-void draw_scrollbar( struct gfx * g, struct text_view * v ){
-	u8* pixels = g->screen->pixels;
-	int i   = 0;
-	int pos = ((v->y * g->w) + v->x + (v->w * 8)) * 4;
-	int bar = ((v->line * v->h * 12) / v->linect);
-	
-	for(i = 0; i < (v->h * 12); i++){
+	for( i = 0; i < ( v->h * 12 ); i++ )
+	{
 		int j;
-		for(j = 0; j < 16; j++)
-			pixels[pos+j] = v->density[i];
+		for( j = 0; j < 16; j++ )
+			pixels[pos + j] = v->density[i];
 		pos += g->w * 4;
 	}
-	
-	pos  = ((v->y * g->w) + v->x + (v->w * 8)) * 4;
-	pos += (bar * g->w * 4) - 8;
-	for(i = 0; i < 8; i++){
+
+	pos = ( ( v->y * g->w ) + v->x + ( v->w * 8 ) ) * 4;
+	pos += ( bar * g->w * 4 ) - 8;
+	for( i = 0; i < 8; i++ )
+	{
 		int j;
-		for(j = 0; j < 32; j++)
-			pixels[pos+j] = 255;
+		for( j = 0; j < 32; j++ )
+			pixels[pos + j] = 255;
 		pos += g->w * 4;
 	}
 }
-
-
-
