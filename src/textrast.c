@@ -15,7 +15,7 @@ struct pcfont load_pcfont( const char * fname, u16 ch_w, u16 ch_h, u16 rowsz )
 {
 	struct pcfont ret;
 
-	memset( &ret, sizeof( struct pcfont ), 0 );
+	memset( &ret, 0, sizeof( struct pcfont ) );
 
 	if( fname == NULL || ch_w > 4096 || ch_h > 4096 || rowsz > 256 )
 	{
