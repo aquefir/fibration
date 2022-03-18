@@ -57,17 +57,19 @@ int main( int argc, char ** args )
 	 * by 16 because symbols are  8 pixels wide, and the editor takes up
 	 * the left half of the screen.
 	 */
-	view.x      = 32;
-	view.y      = 12;
-	view.h      = ( HEIGHT - 12 ) / 12;
-	view.w      = ( WIDTH - 32 ) / 16;
-	view.line   = 0;
-	view.opnCol = -1;
-	view.opnLin = -1;
-	view.endCol = -1;
-	view.endLin = -1;
-	view.select = 0;
+	view.x       = 32;
+	view.y       = 12;
+	view.h       = ( HEIGHT - 12 ) / 12;
+	view.w       = ( WIDTH - 32 ) / 16;
+	view.line    = 0;
+	view.opnCol  = -1;
+	view.opnLin  = -1;
+	view.endCol  = -1;
+	view.endLin  = -1;
+	view.select  = 0;
+	view.density = NULL;
 
+	get_density(&view);
 	load_file( args[1], (u8 **)&view.text, &view.len );
 	view.linect = get_lines(
 		view.text, &view.lines, view.len, ( WIDTH - 32 ) / 16 );
@@ -167,7 +169,13 @@ int main( int argc, char ** args )
 		SDL_FillRect( gfx.screen, 0, 0 );
 		if( view.opnCol >= 0 )
 		{
-			highlight_text( &gfx, &view, 0x3f7f7f );
+			u32 cyan = 0x3f7f7f;
+			u32 gold = 0x7f7f3f;
+			u32 viol = 0x7f3f7f;
+			u32 blue = 0x3f3f7f;
+			u32 red  = 0x7f3f3f;
+			u32 gren = 0x3f7f3f;
+			highlight_text( &gfx, &view, viol );
 		}
 
 		/*
@@ -212,7 +220,7 @@ int main( int argc, char ** args )
 		SDL_FillRect(
 			gfx.screen, (const SDL_Rect *)&tmprect, 0xffffff );
 		
-		sprintf(line_text, "Line:         %7i", view.line);
+		sprintf(line_text, "Line: %7i/%7i", view.line, view.linect);
 		draw_text_flat( &gfx, WIDTH-(21*8), 12, line_text);
 		if((view.opnLin != view.endLin) && (view.opnCol != view.endCol))
 		{
@@ -225,7 +233,8 @@ int main( int argc, char ** args )
 			sprintf(line_text, "Column End:   %7i", view.endCol);
 			draw_text_flat( &gfx, WIDTH-(21*8), 60, line_text);
 		}
-
+		
+		draw_scrollbar( &gfx, &view );
 		SDL_UpdateWindowSurface( gfx.window );
 		SDL_Delay( 60 );
 

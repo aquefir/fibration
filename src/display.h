@@ -27,8 +27,13 @@ struct text_view
 	int len, linect, line;
 	int x, y, w, h;
 	int opnCol, opnLin, endCol, endLin, select;
+	
+	u8*    density;
 };
 
+
+void get_density   ( struct text_view * );
+void draw_scrollbar( struct gfx *, struct text_view * );
 void draw_text     ( struct gfx *, struct text_view * );
 void draw_text_flat( struct gfx *, int, int, char* );
 void highlight_text( struct gfx *, struct text_view *, u32 );
