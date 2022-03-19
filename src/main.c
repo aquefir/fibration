@@ -167,15 +167,17 @@ int main( int argc, char ** args )
 		}
 
 		SDL_FillRect( gfx.screen, 0, 0 );
+
+#define COL_CYAN ( 0x3F7F7F )
+#define COL_GOLD ( 0X7F7F3F )
+#define COL_VIOL ( 0x7F3F7F )
+#define COL_BLUE ( 0x3F3F7F )
+#define COL_RED ( 0x7F3F3F )
+#define COL_GREN ( 0x3F7F3F )
+
 		if( view.opnCol >= 0 )
 		{
-			u32 cyan = 0x3f7f7f;
-			u32 gold = 0x7f7f3f;
-			u32 viol = 0x7f3f7f;
-			u32 blue = 0x3f3f7f;
-			u32 red  = 0x7f3f3f;
-			u32 gren = 0x3f7f3f;
-			highlight_text( &gfx, &view, viol );
+			highlight_text( &gfx, &view, COL_VIOL );
 		}
 
 		/*
