@@ -76,6 +76,7 @@ void draw_text_flat( struct gfx * g, int x, int y, char * text )
 	int i    = 0;
 	int penX = x;
 	int penY = y;
+
 	while( text[i] )
 	{
 		if( text[i] != '\n' )
@@ -174,14 +175,20 @@ void get_density( struct text_view * v )
 	sum = 0;
 	di  = 0;
 	li  = 0;
+
 	for( i = 0; i < v->linect; i++ )
 	{
 		int start = v->lines[i];
 		int end   = v->lines[i + 1];
 		int j;
+
 		for( j = start; j < end; j++ )
+		{
 			sum += ( v->text[j] < 32 ) ? 0 : 255;
+		}
+
 		li++;
+
 		if( li >= perByte )
 		{
 			v->density[di] = sum / ( 255 * perByte );
@@ -201,18 +208,27 @@ void draw_scrollbar( struct gfx * g, struct text_view * v )
 	for( i = 0; i < ( v->h * 12 ); i++ )
 	{
 		int j;
+
 		for( j = 0; j < 16; j++ )
+		{
 			pixels[pos + j] = v->density[i];
+		}
+
 		pos += g->w * 4;
 	}
 
 	pos = ( ( v->y * g->w ) + v->x + ( v->w * 8 ) ) * 4;
 	pos += ( bar * g->w * 4 ) - 8;
+
 	for( i = 0; i < 8; i++ )
 	{
 		int j;
+
 		for( j = 0; j < 32; j++ )
+		{
 			pixels[pos + j] = 255;
+		}
+
 		pos += g->w * 4;
 	}
 }
