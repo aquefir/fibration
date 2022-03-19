@@ -10,15 +10,15 @@
 
 #include <uni/types/int.h>
 
-
-struct{
+struct annotation
+{
 	s32 opnLin, opnCol, endLin, endCol;
 	u32 color;
-	
+
 	/*
 	 * TODO: add other useful stuff here
 	 */
-}annotation;
+};
 
 /*
  * This annotation table should eventually be a more efficient data structure.
@@ -37,14 +37,12 @@ struct{
  *
  * Of course, this all depends on how efficient it really needs to be.
  */
-struct{
-	struct annotation* anns;
-	int                annct, anncap;
-}annotation_table;
+struct annotation_table
+{
+	struct annotation * anns;
+	ptri annct, anncap;
+};
 
-
-struct annotation_table make_annotation_table(int);
-
-
+struct annotation_table make_annotation_table( ptri );
 
 #endif

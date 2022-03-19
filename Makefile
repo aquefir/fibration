@@ -40,6 +40,7 @@ FWORKS :=
 
 # sources
 CFILES    := \
+	src/annotation.c \
 	src/display.c \
 	src/main.c \
 	src/textrast.c \
@@ -47,6 +48,7 @@ CFILES    := \
 CPPFILES  :=
 PUBHFILES :=
 PRVHFILES := \
+	src/annotation.h \
 	src/display.h \
 	src/textrast.h \
 	src/util.h
