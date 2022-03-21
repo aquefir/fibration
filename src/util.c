@@ -64,7 +64,7 @@ u64 strlen_hash( char * str, int len )
 	return ret;
 }
 
-int load_file( char * fname, u8 ** buffer, int * fsize )
+int load_file( char * fname, u8 ** buffer, ptri * fsize )
 {
 	FILE * pFile = fopen( fname, "r" );
 	size_t result;
@@ -76,7 +76,7 @@ int load_file( char * fname, u8 ** buffer, int * fsize )
 	}
 
 	fseek( pFile, 0, SEEK_END );
-	*fsize = ftell( pFile );
+	*fsize = (ptri)ftell( pFile );
 	rewind( pFile );
 
 	/* allocate memory to contain the whole file: */
@@ -100,7 +100,7 @@ int load_file( char * fname, u8 ** buffer, int * fsize )
 	return 0;
 }
 
-int get_lines( char * text, int ** lineIxs, int fsize, int columnct )
+int get_lines( u8 * text, ptri ** lineIxs, ptri fsize, ptri columnct )
 {
 	int i;
 	int linect = 1;
