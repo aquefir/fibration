@@ -32,6 +32,12 @@ void draw_text( struct gfx * g, struct text_view * v )
 				int ix = ( text[i] % 16 ) * 8;
 				int iy = ( text[i] / 16 ) * 12;
 				SDL_Rect src, dst;
+				
+				if(text[i] < 32)
+				{
+					ix = 0;
+					iy = 0;
+				}
 
 				src.x = ix;
 				src.y = iy;
@@ -59,7 +65,7 @@ void draw_text( struct gfx * g, struct text_view * v )
 				penY += 12;
 			}
 
-			penX += 8;
+			penX += (text[i] == '\t')? 32 : 8;
 		}
 		else
 		{
@@ -84,6 +90,12 @@ void draw_text_flat( struct gfx * g, int x, int y, char * text )
 			int ix = ( text[i] % 16 ) * 8;
 			int iy = ( text[i] / 16 ) * 12;
 			SDL_Rect src, dst;
+			
+			if(text[i] < 32)
+			{
+				ix = 0;
+				iy = 0;
+			}
 
 			src.x = ix;
 			src.y = iy;
@@ -99,7 +111,7 @@ void draw_text_flat( struct gfx * g, int x, int y, char * text )
 				g->screen,
 				&dst );
 
-			penX += 8;
+			penX += (text[i] == '\t')? 32 : 8;
 		}
 		else
 		{
