@@ -139,7 +139,7 @@ int get_lines( u8 * text, ptri ** lineIxs, ptri fsize, ptri columnct )
 		}
 		else
 		{
-			colnIx++;
+			colnIx += ( text[i] == '\t' ) ? 4 : 1;
 			if( colnIx > columnct )
 			{
 				( *lineIxs )[lineIx] = i + 1;
