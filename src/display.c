@@ -32,8 +32,8 @@ void draw_text( struct gfx * g, struct text_view * v )
 				int ix = ( text[i] % 16 ) * 8;
 				int iy = ( text[i] / 16 ) * 12;
 				SDL_Rect src, dst;
-				
-				if(text[i] < 32)
+
+				if( text[i] < 32 )
 				{
 					ix = 0;
 					iy = 0;
@@ -65,7 +65,7 @@ void draw_text( struct gfx * g, struct text_view * v )
 				penY += 12;
 			}
 
-			penX += (text[i] == '\t')? 32 : 8;
+			penX += ( text[i] == '\t' ) ? 32 : 8;
 		}
 		else
 		{
@@ -90,8 +90,8 @@ void draw_text_flat( struct gfx * g, int x, int y, char * text )
 			int ix = ( text[i] % 16 ) * 8;
 			int iy = ( text[i] / 16 ) * 12;
 			SDL_Rect src, dst;
-			
-			if(text[i] < 32)
+
+			if( text[i] < 32 )
 			{
 				ix = 0;
 				iy = 0;
@@ -111,7 +111,7 @@ void draw_text_flat( struct gfx * g, int x, int y, char * text )
 				g->screen,
 				&dst );
 
-			penX += (text[i] == '\t')? 32 : 8;
+			penX += ( text[i] == '\t' ) ? 32 : 8;
 		}
 		else
 		{
@@ -184,10 +184,11 @@ void get_density( struct text_view * v )
 		free( v->density );
 	v->density = malloc( sizeof( u8 ) * dlen );
 
-	if(v->linect < dlen)
-	{	
+	if( v->linect < dlen )
+	{
 		/* less than ideal hack for now */
-		for(i = 0; i < dlen; i++) v->density[i] = 64;
+		for( i = 0; i < dlen; i++ )
+			v->density[i] = 64;
 		return;
 	}
 	else
@@ -199,28 +200,30 @@ void get_density( struct text_view * v )
 	li    = 0;
 	sum   = 0;
 	total = 0;
-	for(i = 0; i < v->linect; i++)
+	for( i = 0; i < v->linect; i++ )
 	{
 		int j;
-		for(j = v->lines[i]; j < v->lines[i+1]; j++)
+		for( j = v->lines[i]; j < v->lines[i + 1]; j++ )
 		{
 			/*
-			 * We should probably find a different way of doing this
-			 * that creates higher contrast for whitespace. Otherwise
-			 * everything just looks too regular. There should be more
-			 * entropy here, that's the point of the visualization.
+			 * We should probably find a different way of doing
+			 * this that creates higher contrast for whitespace.
+			 * Otherwise everything just looks too regular. There
+			 * should be more entropy here, that's the point of the
+			 * visualization.
 			 */
 			total += 255;
-			sum   += (v->text[j] < 32)? 0 : 255;
+			sum += ( v->text[j] < 32 ) ? 0 : 255;
 		}
-		
+
 		li++;
-		if(li > perByte){
-			sum   = (sum * 127) / total;
+		if( li > perByte )
+		{
+			sum            = ( sum * 127 ) / total;
 			v->density[di] = sum;
-			sum   = 0;
-			total = 0;
-			li    = 0;
+			sum            = 0;
+			total          = 0;
+			li             = 0;
 			di++;
 		}
 	}

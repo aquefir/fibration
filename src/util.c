@@ -139,7 +139,7 @@ int get_lines( char * text, int ** lineIxs, int fsize, int columnct )
 		}
 		else
 		{
-			colnIx += (text[i] == '\t')? 4 : 1;
+			colnIx += ( text[i] == '\t' ) ? 4 : 1;
 			if( colnIx > columnct )
 			{
 				( *lineIxs )[lineIx] = i + 1;

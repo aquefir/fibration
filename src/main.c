@@ -23,7 +23,7 @@ int main( int argc, char ** args )
 	int mx = 0;
 	int my = 0;
 	char line_text[32];
-	int  max_line;
+	int max_line;
 
 	SDL_Rect tmprect;
 
@@ -73,11 +73,10 @@ int main( int argc, char ** args )
 	load_file( args[1], (u8 **)&view.text, &view.len );
 	view.linect = get_lines(
 		view.text, &view.lines, view.len, ( WIDTH - 32 ) / 16 );
-		
+
 	get_density( &view );
 	max_line = view.linect - view.h;
-	max_line     = (max_line < 0)? 0 : max_line;
-
+	max_line = ( max_line < 0 ) ? 0 : max_line;
 
 	for( ;; )
 	{
@@ -164,8 +163,8 @@ int main( int argc, char ** args )
 			}
 			else if( my >= ( view.y + ( view.h * 12 ) - 48 ) )
 			{
-				view.line  += 2;
-				view.line   = ( view.line > max_line )
+				view.line += 2;
+				view.line = ( view.line > max_line )
 					? max_line
 					: view.line;
 			}
