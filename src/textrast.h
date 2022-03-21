@@ -17,8 +17,8 @@
  * it into a bitmap on the screen. The first involves "glyph rasterisation",
  * and the second involves "pixel rasterisation".
  *
- * We turn the text input into a 2D array of CP437 characters of a given width
- * and height, then we rasterise that 2D array into a new 2D array of pixels
+ * We turn the text input into a new array of CP437 characters of a given width
+ * and height, then we rasterise that array into a new 2D array of pixels
  * that can then be blitted onto the screen.
  */
 
@@ -92,7 +92,7 @@ void glyph_rast( const u8 *, ptri, ptri, u8 * );
  * DESCRIPTION: Calculates the minimum dimensions necessary for the output
  *              SDL_Surface given a glyph array input and a particular font.
  *
- * PARAMETER: The 2D array of glyphs.
+ * PARAMETER: The array of glyphs.
  * PARAMETER: Width and height of the glyph array.
  * PARAMETER: Physical line offset of the glyph array.
  * PARAMETER: CP437 bitmap font in use.
@@ -107,10 +107,10 @@ b32d2 pixel_rast_surfsz( const u8 *, b32d2, u32, struct pcfont, u32 );
 
 /*
  * TITLE: Pixel Rasterisation Step
- * DESCRIPTION: Take a 2D array of glyphs, assume it is encoded in CP437, and
+ * DESCRIPTION: Take an array of glyphs, assume it is encoded in CP437, and
  *              rasterise a view of those glyphs into an SDL_Surface.
  *
- * PARAMETER: The 2D array of glyphs.
+ * PARAMETER: The array of glyphs.
  * PARAMETER: Width and height of the glyph array.
  * PARAMETER: Physical line offset of the glyph array.
  * PARAMETER: CP437 bitmap font in use.
