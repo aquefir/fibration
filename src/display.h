@@ -8,25 +8,24 @@
 #ifndef INC__FIBRATION_DISPLAY_H
 #define INC__FIBRATION_DISPLAY_H
 
-#include <uni/types/int.h>
-
 #include <SDL2/SDL.h>
+#include <uni/types/int.h>
 
 struct gfx
 {
 	SDL_Window * window;
 	SDL_Surface * screen;
 	SDL_Surface * font;
-	int h, w;
+	ptri h, w;
 };
 
 struct text_view
 {
-	char * text;
-	int * lines;
-	int len, linect, line;
-	int x, y, w, h;
-	int opnCol, opnLin, endCol, endLin, select;
+	u8 * text;
+	ptri * lines;
+	ptri len, linect, line;
+	ptri x, y, w, h;
+	ptri opnCol, opnLin, endCol, endLin, select;
 
 	u8 * density;
 };
