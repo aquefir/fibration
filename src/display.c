@@ -176,46 +176,63 @@ void highlight_text( struct gfx * g, struct text_view * v, u32 color )
 void get_density( struct text_view * v )
 {
 	int dlen    = v->h * 12;
-	int perByte = v->linect / dlen;
+	int perByte = 0;
 	int i, di, li;
-	int sum;
+	int sum, total;
 
 	if( v->density != NULL )
 		free( v->density );
 	v->density = malloc( sizeof( u8 ) * dlen );
 
-	sum = 0;
-	di  = 0;
-	li  = 0;
-
-	for( i = 0; i < v->linect; i++ )
+	if(v->linect < dlen)
+	{	
+		/* less than ideal hack for now */
+		for(i = 0; i < dlen; i++) v->density[i] = 64;
+		return;
+	}
+	else
 	{
-		int start = v->lines[i];
-		int end   = v->lines[i + 1];
+		perByte = v->linect / dlen;
+	}
+
+	di    = 0;
+	li    = 0;
+	sum   = 0;
+	total = 0;
+	for(i = 0; i < v->linect; i++)
+	{
 		int j;
-
-		for( j = start; j < end; j++ )
+		for(j = v->lines[i]; j < v->lines[i+1]; j++)
 		{
-			sum += ( v->text[j] < 32 ) ? 0 : 255;
+			/*
+			 * We should probably find a different way of doing this
+			 * that creates higher contrast for whitespace. Otherwise
+			 * everything just looks too regular. There should be more
+			 * entropy here, that's the point of the visualization.
+			 */
+			total += 255;
+			sum   += (v->text[j] < 32)? 0 : 255;
 		}
-
+		
 		li++;
-
-		if( li >= perByte )
-		{
-			v->density[di] = sum / ( 255 * perByte );
+		if(li > perByte){
+			sum   = (sum * 127) / total;
+			v->density[di] = sum;
+			sum   = 0;
+			total = 0;
+			li    = 0;
 			di++;
-			sum = 0;
 		}
 	}
 }
 
 void draw_scrollbar( struct gfx * g, struct text_view * v )
 {
-	u8 * pixels = g->screen->pixels;
-	int i       = 0;
-	int pos     = ( ( v->y * g->w ) + v->x + ( v->w * 8 ) ) * 4;
-	int bar     = ( ( v->line * v->h * 12 ) / v->linect );
+	u8 * pixels  = g->screen->pixels;
+	int i        = 0;
+	int max_line = v->linect - v->h;
+	int pos      = ( ( v->y * g->w ) + v->x + ( v->w * 8 ) ) * 4;
+	int bar      = ( ( v->line * v->h * 12 ) / max_line );
 
 	for( i = 0; i < ( v->h * 12 ); i++ )
 	{

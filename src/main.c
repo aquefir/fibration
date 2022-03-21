@@ -70,10 +70,11 @@ int main( int argc, char ** args )
 	view.select  = 0;
 	view.density = NULL;
 
-	get_density( &view );
 	load_file( args[1], (u8 **)&view.text, &view.len );
 	view.linect = get_lines(
 		view.text, &view.lines, view.len, ( WIDTH - 32 ) / 16 );
+		
+	get_density( &view );
 	max_line = view.linect - view.h;
 	max_line     = (max_line < 0)? 0 : max_line;
 
