@@ -5,8 +5,8 @@
  *                 Released under Artisan Software Licence.                 *
 \****************************************************************************/
 
-#ifndef __ANNOTATION_HEADER__
-#define __ANNOTATION_HEADER__
+#ifndef INC__FIBRATION_ANNOTATION_H
+#define INC__FIBRATION_ANNOTATION_H
 
 #include <uni/types/int.h>
 
@@ -20,7 +20,7 @@ struct annotation
 	 */
 };
 
-/*
+/**
  * This annotation table should eventually be a more efficient data structure.
  * We'll probably have to have some kind of interval tree, though there's
  * probably some room to just iterate over arrays.
@@ -45,4 +45,4 @@ struct annotation_table
 
 struct annotation_table make_annotation_table( ptri );
 
-#endif
+#endif /* INC__FIBRATION_ANNOTATION_H */
