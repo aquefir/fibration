@@ -1,0 +1,43 @@
+
+There are two kinds of annotations, logical and physical. Both types are
+necessary due to some documents being physically oriented for the sake of
+portability and visual consistency (PDFs). Physical annotations are still
+line-oriented, they are just comprised of lists of rectangles instead of
+lists of lines and their offsets.
+
+We can create a simple JSON schema to communicate this. An example file:
+
+[
+	{
+		"phys": true,
+		"lines": [ {
+				"x": 1,
+				"y": 1,
+				"w": 500,
+				"h": 50
+			}, {
+				"x": 123,
+				"y": 456,
+				"w": 800,
+				"h": 40
+			}
+		]
+	}, {
+		"phys": false,
+		"lines": [ {
+				"start": 507,
+				"count": 60
+			}
+		]
+	}
+]
+
+An algorithm can be devised to translate logical annotations into physical
+ones as part of a larger virtual print job, given page setup parameters.
+This will not always be possible or necessary, depending on the application.
+PDFs are ubiquitous enough that supporting this is necessary. Same goes for
+the printed page, regardless of file format. While it should be possible to
+make physical annotations for non-text media, e.g. note blocks or pictures,
+we should provide UI reminders that people ought to make logical annotations
+for documents (including PDFs) that have the text data properly embedded and
+highlightable.
