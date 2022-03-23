@@ -7,6 +7,8 @@
 /fibration
 /texts
 
+experiments/*/*.out
+
 *.o
 *.obj
 *.gcno
