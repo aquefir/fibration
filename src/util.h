@@ -14,8 +14,8 @@ u64 rng( void );
 u64 str_hash( char * );
 u64 strlen_hash( char *, int );
 
-int load_file( char *, u8 **, int * );
+int load_file( char *, u8 **, ptri * );
 
-int get_lines( char *, int **, int, int );
+int get_lines( u8 *, ptri **, ptri, ptri );
 
 #endif /* INC__FIBRATION_UTIL_H */
