@@ -197,6 +197,19 @@ int main( int argc, char ** args )
 #define COL_RED ( 0x7F3F3F )
 #define COL_GREN ( 0x3F7F3F )
 
+		{
+			int i;
+			for( i = 0; i < antab.annct; i++ )
+			{
+				struct text_view altview = view;
+				struct annotation annot  = antab.anns[i];
+				altview.opnCol           = annot.opnCol;
+				altview.endCol           = annot.endCol;
+				altview.opnLin           = annot.opnLin;
+				altview.endLin           = annot.endLin;
+				highlight_text( &gfx, &altview, COL_BLUE );
+			}
+		}
 		if( view.opnCol >= 0 )
 		{
 			highlight_text( &gfx, &view, COL_VIOL );
