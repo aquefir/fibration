@@ -29,6 +29,7 @@ int main( int argc, char ** args )
 
 	struct gfx gfx;
 	struct text_view view;
+	struct annotation_table antab = make_annotation_table( 2048 );
 
 	if( argc < 2 )
 	{
@@ -146,6 +147,23 @@ int main( int argc, char ** args )
 				}
 			}
 			break;
+			case SDL_KEYDOWN: {
+				if( ( e.key.keysym.sym == SDLK_RETURN ) &&
+					( view.opnLin != view.endLin ) &&
+					( view.opnCol != view.endCol ) )
+				{
+					struct annotation annot;
+					annot.opnLin = view.opnLin;
+					annot.endLin = view.endLin;
+					annot.opnCol = view.opnCol;
+					annot.endCol = view.endCol;
+					annot.color  = 0;
+
+					antab.anns[antab.annct] = annot;
+					antab.annct++;
+				}
+			}
+			break;
 			}
 		}
 		/*
@@ -229,25 +247,27 @@ int main( int argc, char ** args )
 		sprintf(
 			line_text, "Line: %7lu/%7lu", view.line, view.linect );
 		draw_text_flat( &gfx, WIDTH - ( 21 * 8 ), 12, line_text );
+		sprintf( line_text, "Annotations:  %7lu", antab.annct );
+		draw_text_flat( &gfx, WIDTH - ( 21 * 8 ), 24, line_text );
 		if( ( view.opnLin != view.endLin ) &&
 			( view.opnCol != view.endCol ) )
 		{
 			sprintf(
 				line_text, "Line Start:   %7lu", view.opnLin );
 			draw_text_flat(
-				&gfx, WIDTH - ( 21 * 8 ), 24, line_text );
+				&gfx, WIDTH - ( 21 * 8 ), 36, line_text );
 			sprintf(
 				line_text, "Column Start: %7lu", view.opnCol );
 			draw_text_flat(
-				&gfx, WIDTH - ( 21 * 8 ), 36, line_text );
+				&gfx, WIDTH - ( 21 * 8 ), 48, line_text );
 			sprintf(
 				line_text, "Line End:     %7lu", view.endLin );
 			draw_text_flat(
-				&gfx, WIDTH - ( 21 * 8 ), 48, line_text );
+				&gfx, WIDTH - ( 21 * 8 ), 60, line_text );
 			sprintf(
 				line_text, "Column End:   %7lu", view.endCol );
 			draw_text_flat(
-				&gfx, WIDTH - ( 21 * 8 ), 60, line_text );
+				&gfx, WIDTH - ( 21 * 8 ), 72, line_text );
 		}
 
 		draw_scrollbar( &gfx, &view );
