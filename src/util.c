@@ -127,7 +127,7 @@ int get_lines( u8 * text, ptri ** lineIxs, ptri fsize, ptri columnct )
 	}
 
 	i           = 0;
-	*lineIxs    = malloc( sizeof( int ) * ( linect + 1 ) );
+	*lineIxs    = malloc( sizeof( ptri ) * ( linect + 2 ) );
 	*lineIxs[0] = 0;
 	for( i = 0; i < fsize; i++ )
 	{
