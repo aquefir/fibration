@@ -53,10 +53,10 @@ struct pcfont load_pcfont( const char *, u16, u16, u16 );
 
 /*
  * TITLE: Glyph Rasterisation Step Buffer Size
- * DESCRIPTION: Calculates the minimum buffer size needed to hold the 2D array
+ * DESCRIPTION: Calculates the minimum buffer size needed to hold the array
  *              of glyphs created by the glyph_rast( ) function.
  *
- * PARAMETER: Input text. Not NUL-terminated.
+ * PARAMETER: Input text. Not necessarily NUL-terminated.
  * PARAMETER: Length of input text in bytes.
  * PARAMETER: Width of glyph array in bytes.
  *
@@ -72,9 +72,9 @@ ptri glyph_rast_bufsz( const u8 *, ptri, u16 );
 /*
  * TITLE: Glyph Rasterisation Step
  * DESCRIPTION: Take text input, assume it is encoded in CP437, and transform
- *              it into a 2D array of glyphs of a given width and height. This
- *              flattens logical lines into physical ones, and slices away all
- *              text that would not be visible.
+ *              it into a glyph array of glyphs of a given width and height.
+ *              This flattens logical lines into physical ones, and it is done
+ *              using newlines so that indexing is one-dimensional.
  *
  * PARAMETER: Input text. Not NUL-terminated.
  * PARAMETER: Length of input text in bytes.
