@@ -44,14 +44,16 @@ CFILES    := \
 	src/display.c \
 	src/main.c \
 	src/textrast.c \
-	src/util.c
+	src/util.c \
+	src/gui.c
 CPPFILES  :=
 PUBHFILES :=
 PRVHFILES := \
 	src/annotation.h \
 	src/display.h \
 	src/textrast.h \
-	src/util.h
+	src/util.h \
+	src/gui.h
 
 # test suite sources
 TES_CFILES    :=
