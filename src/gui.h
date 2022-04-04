@@ -11,7 +11,6 @@
 #include <SDL2/SDL.h>
 #include <uni/types/int.h>
 
-
 /*
  * The idea here is that we can organize the gui as an array of boxes. When
  * SDL events are received, we decide which box they go to. Events are sent to
@@ -33,7 +32,7 @@
 struct gui_box
 {
 	s32 x, y, h, w, tag;
-	u8	layer, visible;
+	u8 layer, visible;
 };
 
 #endif /* INC__FIBRATION_GUI_H */

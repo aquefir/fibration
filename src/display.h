@@ -23,9 +23,11 @@ struct text_view
 {
 	u8 * text;
 	ptri * lines;
-	ptri len, linect, line;
-	ptri x, y, w, h;
-	ptri opnCol, opnLin, endCol, endLin, select;
+	/* some of these values have to be signed, or else stuff will break */
+	u64 len, linect;
+	s64 line;
+	s32 x, y, w, h;
+	u64 opnCol, opnLin, endCol, endLin, select;
 
 	u8 * density;
 };

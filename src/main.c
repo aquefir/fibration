@@ -149,8 +149,9 @@ int main( int argc, char ** args )
 			break;
 			case SDL_KEYDOWN: {
 				if( ( e.key.keysym.sym == SDLK_RETURN ) &&
-					( view.opnLin != view.endLin ) &&
-					( view.opnCol != view.endCol ) )
+					( ( view.opnLin != view.endLin ) ||
+						( view.opnCol !=
+							view.endCol ) ) )
 				{
 					struct annotation annot;
 					annot.opnLin = view.opnLin;
