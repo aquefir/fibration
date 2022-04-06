@@ -35,4 +35,17 @@ struct gui_box
 	u8 layer, visible;
 };
 
+
+struct gui_scrollbar
+{
+	s32					tag;
+};
+
+
+struct gui_array
+{
+	struct gui_box*		boxes;
+	s32					boxct, active;
+};
+
 #endif /* INC__FIBRATION_GUI_H */
