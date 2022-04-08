@@ -18,7 +18,7 @@
 #define HEIGHT 720
 #define WIDTH 1280
 
-int main( int argc, char ** args )
+int main( int ac, char * av[] )
 {
 	int mx = 0;
 	int my = 0;
@@ -31,7 +31,7 @@ int main( int argc, char ** args )
 	struct text_view view;
 	struct annotation_table antab = make_annotation_table( 2048 );
 
-	if( argc < 2 )
+	if( ac < 2 )
 	{
 		return 0;
 	}
@@ -71,7 +71,7 @@ int main( int argc, char ** args )
 	view.select  = 0;
 	view.density = NULL;
 
-	load_file( args[1], (u8 **)&view.text, &view.len );
+	load_file( av[1], (u8 **)&view.text, &view.len );
 	view.linect = get_lines(
 		view.text, &view.lines, view.len, ( WIDTH - 32 ) / 16 );
 
