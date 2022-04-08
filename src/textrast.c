@@ -10,24 +10,44 @@
 #include "string.h"
 #include <SDL2/SDL.h>
 #include <stdlib.h>
+#include <uni/err.h>
+#include <uni/memory.h>
+#include <uni/str.h>
 #include <uni/types/int.h>
 
 struct pcfont load_pcfont( const char * fname, u16 ch_w, u16 ch_h, u16 rowsz )
 {
 	struct pcfont ret;
 
-	memset( &ret, 0, sizeof( struct pcfont ) );
+	uni_memset( &ret, 0, sizeof( struct pcfont ) );
 
 	if( fname == NULL || ch_w > 4096 || ch_h > 4096 || rowsz > 256 )
 	{
-		/* CONSIDER: uni_die( ); */
+		uni_die( );
+
+		/* UNREACHABLE */
 		return ret;
 	}
 
-	ret.ch_w   = ch_w - 1;
-	ret.ch_h   = ch_h - 1;
-	ret.rowsz  = rowsz - 1;
-	ret.bitmap = SDL_LoadBMP( fname );
+	ret.ch_w  = ch_w - 1;
+	ret.ch_h  = ch_h - 1;
+	ret.rowsz = rowsz - 1;
+
+	{
+		SDL_Surface * const surf = SDL_LoadBMP( fname );
+
+		ret.bitmap = SDL_ConvertSurfaceFormat(
+			surf, SDL_PIXELFORMAT_RGB555, 0 );
+
+		if( ret.bitmap == NULL )
+		{
+			uni_perror(
+				"Failed to convert incoming SDL_Surface from BMP file: %s",
+				SDL_GetError( ) );
+
+			/* CONSIDER: uni_die( ); */
+		}
+	}
 
 	return ret;
 }
@@ -133,7 +153,9 @@ b32d2 pixel_rast_surfsz( const u8 * in,
 	if( in == NULL || dim.x == 0 || dim.y == 0 || line_ofs >= dim.y ||
 		font.bitmap == NULL )
 	{
-		/* CONSIDER: uni_die( ); */
+		uni_die( );
+
+		/* UNREACHABLE */
 		return ret;
 	}
 
@@ -149,20 +171,55 @@ b32d2 pixel_rast_surfsz( const u8 * in,
 	return ret;
 }
 
+/* This function scrolls the text offset line-by-line given the input stream
+ * and a line offset. it's necessary to comb through since lines can be of
+ * arbitrary length. a more efficient system would pre-render lines as
+ * constant length with whitespace but we don't care about that yet
+ */
 static ptri get_modified_i( const u8 * in, u32 line_ofs )
 {
-	ptri i;
-
 	if( line_ofs == 0 )
 	{
 		return 0;
 	}
 
-	for( i = 0; in[i] != '\n'; ++i )
+	if( in == NULL )
 	{
+		uni_die( );
+
+		/* UNREACHABLE */
+		return 0;
 	}
 
-	return i * line_ofs;
+	{
+		const ptri in_sz = uni_strlen( in );
+		/* accumulates iterations of counter j to return */
+		ptri ret = 0;
+		/* tracks how many lines have been counted */
+		ptri i;
+
+		for( i = 0; i < line_ofs; ++i )
+		{
+			/* counts chars within the current line */
+			ptri j = 0;
+
+			while( ret + j < in_sz && in[j] != '\n' )
+			{
+				j++;
+			}
+
+			if( ret + j >= in_sz )
+			{
+				/* THE END */
+				return in_sz;
+			}
+
+			/* accumulate and continue */
+			ret += j;
+		}
+
+		return ret;
+	}
 }
 
 void pixel_rast( const u8 * in,
