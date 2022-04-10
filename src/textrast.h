@@ -5,8 +5,8 @@
  *                 Released under Artisan Software Licence.                 *
 \****************************************************************************/
 
-#ifndef INC__FIBRATION_TEXTVIEW_H
-#define INC__FIBRATION_TEXTVIEW_H
+#ifndef INC__FIBRATION_TEXTRAST_H
+#define INC__FIBRATION_TEXTRAST_H
 
 #include <SDL2/SDL.h>
 #include <uni/types/bound.h>
@@ -34,7 +34,6 @@ struct pcfont
 	u32 rowsz : 8;
 	/* this bitmap is 8 bits/pixel for convenience, but it is treated as
 	 * 1 bit/pixel by simply checking whether a byte is nonzero */
-	/* It is stored row-by-row with no padding */
 	SDL_Surface * bitmap;
 };
 
@@ -133,4 +132,4 @@ void pixel_rast( const u8 *,
 	SDL_Color,
 	SDL_Surface * );
 
-#endif /* INC__FIBRATION_TEXTVIEW_H */
+#endif /* INC__FIBRATION_TEXTRAST_H */
