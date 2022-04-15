@@ -26,7 +26,7 @@ INCLUDES :=
 INCLUDEL := src
 
 # space-separated library name list
-LIBS    := SDL2
+LIBS    := SDL2 uni_himem uni_str uni_err uni_log
 LIBDIRS :=
 
 # '3P' are in-tree 3rd-party dependencies
