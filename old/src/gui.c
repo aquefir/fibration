@@ -26,5 +26,12 @@ void handle_gui_events(struct gui_array* gui){
 		 *	If not, switch active box.
 		 *	Otherwise, forward all events to relevant gui elements.
 		 */
+		if      (e.type == SDL_MOUSEMOTION){
+		
+		}else if(e.type == SDL_MOUSEBUTTONDOWN){
+		
+		}else{
+		
+		}
 	}
 }

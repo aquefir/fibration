@@ -26,7 +26,7 @@ INCLUDES :=
 INCLUDEL := src
 
 # space-separated library name list
-LIBS    := SDL2 uni_himem uni_str uni_err uni_log
+LIBS    := SDL uni_himem uni_str uni_err uni_log
 LIBDIRS :=
 
 # '3P' are in-tree 3rd-party dependencies
@@ -40,20 +40,10 @@ FWORKS :=
 
 # sources
 CFILES    := \
-	src/annotation.c \
-	src/display.c \
-	src/main.c \
-	src/textrast.c \
-	src/util.c \
-	src/gui.c
+	src/main.c
 CPPFILES  :=
 PUBHFILES :=
-PRVHFILES := \
-	src/annotation.h \
-	src/display.h \
-	src/textrast.h \
-	src/util.h \
-	src/gui.h
+PRVHFILES :=
 
 # test suite sources
 TES_CFILES    :=
