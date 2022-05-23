@@ -15,7 +15,8 @@ typedef enum{
 	ICON_VOID,
 	ICON_TEXT,
 	ICON_BUTTON,	/* Inactive button */
-	ICON_ACTIVE		/* Active button   */
+	ICON_ACTIVE,	/* Active button   */
+	ICON_LINK		/* Hyperlink; like button when clicked, can be highlighted like text */
 }Icon;
 
 
@@ -72,7 +73,47 @@ int printText(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWrap)
 			bd->line++;
 			bd->column = 0;
 		}else{
-			b->text[(bd->line * b->w) + bd->column] = txt[i];
+			int ix = (bd->line * b->w) + bd->column;
+			b->text[ix] = txt[i];
+			b->bg  [ix] = bd->bg;
+			b->fg  [ix] = bd->fg;
+			b->icon[ix] = ICON_TEXT;
+		}
+		bd->column++;
+		if(bd->column >= b->w){
+			if(!colWrap) return 0;
+			bd->column = 0;
+			bd->line++;
+			if(bd->line >= b->h){
+				if(!lineWrap) return 0;
+				bd->line = 0;
+			}
+		}
+		i++;
+	}
+	return 1;
+}
+
+
+void setTextColor(TextBuilder* bd, uint32_t bg, uint32_t fg){
+	bd->bg = bg;
+	bd->fg = fg;
+}
+
+
+int printButton(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWrap, uint32_t fn){
+	int i = 0;
+	while(txt[i]){
+		if(txt[i] == '\n'){
+			bd->line++;
+			bd->column = 0;
+		}else{
+			int ix = (bd->line * b->w) + bd->column;
+			b->text[ix] = txt[i];
+			b->bg  [ix] = bd->bg;
+			b->fg  [ix] = bd->fg;
+			b->icon[ix] = ICON_BUTTON;
+			b->func[ix] = fn;
 		}
 		bd->column++;
 		if(bd->column >= b->w){
@@ -145,7 +186,11 @@ int main(){
 	bd.line  = 0;
 	bd.column= 0;
 
-	printText(&bd, &b, "Hello World!", 0, 0);
+	printText   (&bd, &b, "["         , 0, 0);
+	setTextColor(&bd, 0x7f0000, 0x7f7f7f);
+	printText   (&bd, &b, "x"         , 0, 0);
+	setTextColor(&bd, 0, 0xffffff);
+	printText   (&bd, &b, " tab name]", 0, 0);
 	
 	while(cont){
 		int i;
