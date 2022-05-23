@@ -57,7 +57,7 @@ TextBox makeTextBox(int h, int w, int x, int y){
 	for(i = 0; i < (h * w); i++){
 		ret.text[i] = 0;
 		ret.bg  [i] = 0;
-		ret.fg  [i] = 0;
+		ret.fg  [i] = 0xffffff;
 		ret.func[i] = 0;
 		ret.icon[i] = ICON_VOID;
 	}
@@ -65,10 +65,36 @@ TextBox makeTextBox(int h, int w, int x, int y){
 }
 
 
+int printText(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWrap){
+	int i = 0;
+	while(txt[i]){
+		if(txt[i] == '\n'){
+			bd->line++;
+			bd->column = 0;
+		}else{
+			b->text[(bd->line * b->w) + bd->column] = txt[i];
+		}
+		bd->column++;
+		if(bd->column >= b->w){
+			if(!colWrap) return 0;
+			bd->column = 0;
+			bd->line++;
+			if(bd->line >= b->h){
+				if(!lineWrap) return 0;
+				bd->line = 0;
+			}
+		}
+		i++;
+	}
+	return 1;
+}
+
+
 
 void drawTextBox(Gfx* g, TextBox* b){
 	int i, j;
-	uint32_t* pix = g->screen->pixels;
+	uint32_t* pix  = g->screen->pixels;
+	uint32_t* font = g->font  ->pixels;
 
 	for(i = 0; i < b->h; i++){
 		for(j = 0; j < b->w; j++){
@@ -84,15 +110,18 @@ void drawTextBox(Gfx* g, TextBox* b){
 			int xi, yi;
 			for(yi = 0; yi < 12; yi++){
 				for(xi = 0; xi < 8; xi++){
-					int x, y, px;
+					int x, y, px, cx, cy, ci;
 					x = xi + b->x + (j *  8);
 					y = yi + b->y + (i * 12);
 					px= (y * g->w) + x;
 					
-					pix[px] = isHighlight? 0 : 0x7f7f;
+					cx= ((c % 16) *  8) + xi;
+					cy= ((c / 16) * 12) + yi;
+					ci= (cy * 128) + cx;
+					
+					pix[px] = (font[ci / 4] & (1l << ((ci % 4) * 8)))? bg : fg;
 				}
 			}
-			
 		}
 	}
 }
@@ -102,6 +131,7 @@ int main(){
 	Gfx g;
 	int cont = 1;
 	TextBox b;
+	TextBuilder bd;
 
 	SDL_Init(SDL_INIT_EVERYTHING);
 	g.screen = SDL_SetVideoMode(1280, 720, 32, 0);
@@ -110,15 +140,22 @@ int main(){
 	g.h      =  720;
 	b        = makeTextBox(720/12, 1280/8, 0, 0);
 
+	bd.bg    = 0;
+	bd.fg    = 0xffffff;
+	bd.line  = 0;
+	bd.column= 0;
 
+	printText(&bd, &b, "Hello World!", 0, 0);
 	
 	while(cont){
+		int i;
 		SDL_Event e;
 		while(SDL_PollEvent(&e)){
 			if(e.type == SDL_QUIT) cont = 0;
 		}
 		
 		drawTextBox(&g, &b);
+		
 		
 		SDL_Flip(g.screen);
 		SDL_Delay(15);
