@@ -101,6 +101,16 @@ void setTextColor(TextBuilder* bd, uint32_t bg, uint32_t fg){
 }
 
 
+void setLineColor(TextBuilder* bd, TextBox* b, uint32_t bg, uint32_t fg, int line){
+	int ix = line * b->w;
+	int i;
+	for(i = 0; i < b->w; i++){
+		b->bg[line+i] = bg;
+		b->fg[line+i] = fg;
+	}
+}
+
+
 int printButton(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWrap, uint32_t fn){
 	int i = 0;
 	while(txt[i]){
@@ -186,9 +196,11 @@ int main(){
 	bd.line  = 0;
 	bd.column= 0;
 
+	setLineColor(&bd, &b, 0x7f7f7f, 0, 0);
+	bd.line = 1;
 	printText   (&bd, &b, "["         , 0, 0);
 	setTextColor(&bd, 0x7f0000, 0x7f7f7f);
-	printText   (&bd, &b, "x"         , 0, 0);
+	printButton (&bd, &b, "x"         , 0, 0, 1);
 	setTextColor(&bd, 0, 0xffffff);
 	printText   (&bd, &b, " tab name]", 0, 0);
 	
@@ -197,6 +209,16 @@ int main(){
 		SDL_Event e;
 		while(SDL_PollEvent(&e)){
 			if(e.type == SDL_QUIT) cont = 0;
+			
+			if(e.type == SDL_MOUSEBUTTONDOWN){
+				int mx = e.motion.x /  8;
+				int my = e.motion.y / 12;
+				int ix = (my * 160) + mx;
+				
+				if(b.icon[ix] == ICON_BUTTON){
+					printf("BUTTON %i\n", b.func[ix]);
+				}
+			}
 		}
 		
 		drawTextBox(&g, &b);
