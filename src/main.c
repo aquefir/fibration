@@ -1,5 +1,6 @@
 #include "SDL/SDL.h"
 #include "stdint.h"
+#include "string.h"
 #include "stdio.h"
 #include "assert.h"
 
@@ -226,7 +227,19 @@ void flushTextBox(TextBox* b){
 }
 
 
-void printTabs(TextBuilder* bd, TextBox* b, int tabct){
+typedef enum{
+	TAB_VOID,
+	TAB_EDIT,
+	TAB_READ
+}TabKind;
+
+typedef struct{
+	char    tabname[9];
+	TabKind kind;
+}Tab;
+
+
+void printTabs(TextBuilder* bd, TextBox* b, Tab* tabs, int tabct){
 	int i;
 
 	resetLineColor  (bd, b, 0x3f3f3f, 0xffffff,  1, -1, -1);
@@ -234,17 +247,36 @@ void printTabs(TextBuilder* bd, TextBox* b, int tabct){
 	printButton     (bd, b, "[+]"       , 0, 0, 1);
 	bd->column++;
 	
-	/* tabs are 13 characters long including the gap between tabs*/
+	/* tabs are 15 characters long including the gap between tabs*/
 	for(i = 0; i < tabct; i++){
-		if(bd->column + 13 >= b->w){
+		if(bd->column + 15 >= b->w){
 			printButton(bd, b, "...", 0, 0, 4);
 			i = tabct;
 		}else{
+			int j;
+			int end = 0;
+			char name[11];
+			name[0] = ' ';
+			for(j = 0; j < 8; j++){
+				end = tabs[i].tabname[j] == 0;
+				name[j+1] = end? ' ' : tabs[i].tabname[j];
+			}
+			name[9] = ']';
+			name[10] = 0;
+			
 			printButton     (bd, b, "["         , 0, 0, 2);
 			setTextColor    (bd,     0x7f0000, 0x7f7f7f);
 			printButton     (bd, b, "x"         , 0, 0, 3);
-			setTextColor    (bd,     0       , 0xffffff);
-			printButton     (bd, b, " tab name]", 0, 0, 2);
+			setTextColor    (bd,     0        , 0xffffff);
+			
+			switch(tabs[i].kind){
+				case TAB_VOID : printButton(bd, b, " _"   , 0, 0, 2); break;
+				case TAB_EDIT : printButton(bd, b, " \x14", 0, 0, 2); break;
+				case TAB_READ : printButton(bd, b, " Q"   , 0, 0, 2); break;
+			}
+			
+			
+			printButton     (bd, b, name, 0, 0, 2);
 			bd->column++;
 		}	
 	}
@@ -256,6 +288,15 @@ int main(){
 	int cont = 1;
 	TextBox b;
 	TextBuilder bd;
+	
+	Tab tabs[32];
+	{
+		int i;
+		for(i = 0; i < 32; i++){
+			strcpy(tabs[i].tabname, "lumbo");
+			tabs[i].kind    = i % 3;
+		}
+	}
 	
 	int tabct = 0;
 
@@ -293,7 +334,7 @@ int main(){
 
 		resetLineColor  (&bd, &b, 0x7f7f7f, 0       ,  0, -1, -1);
 		resetColumnColor(&bd, &b, 0x7f7f7f, 0       , 80, -1, -1);
-		printTabs       (&bd, &b, tabct);
+		printTabs       (&bd, &b, tabs, tabct);
 		
 		drawTextBox (&g, &b);
 		
