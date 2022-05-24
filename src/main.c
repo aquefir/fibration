@@ -101,13 +101,50 @@ void setTextColor(TextBuilder* bd, uint32_t bg, uint32_t fg){
 }
 
 
-void setLineColor(TextBuilder* bd, TextBox* b, uint32_t bg, uint32_t fg, int line){
+void resetLineColor(TextBuilder* bd, TextBox* b, uint32_t bg, uint32_t fg, int line, int max, int min){
 	int ix = line * b->w;
 	int i;
-	for(i = 0; i < b->w; i++){
-		b->bg[line+i] = bg;
-		b->fg[line+i] = fg;
+	if(max >= 0)
+		max   = (max > b->w)? b->w : max;
+	else
+		max   = b->w;
+	if(min >= 0)
+		min   = (min <    0)?    0 : min;
+	else
+		min   = 0;
+	for(i = min; i < max; i++){
+		b->bg  [ix+i] = bg;
+		b->fg  [ix+i] = fg;
+		b->icon[ix+i] = ICON_VOID;
+		b->func[ix+i] = 0;
 	}
+}
+
+void resetColumnColor(TextBuilder* bd, TextBox* b, uint32_t bg, uint32_t fg, int column, int max, int min){
+	int ix = column;
+	int i;
+	if(max >= 0)
+		max   = (max > b->w)? b->w : max;
+	else
+		max   = b->h;
+	if(min >= 0)
+		min   = (min <    0)?    0 : min;
+	else
+		min   = 0;
+	for(i = min; i < max; i++){
+		b->bg  [ix] = bg;
+		b->fg  [ix] = fg;
+		b->icon[ix] = ICON_VOID;
+		b->func[ix] = 0;
+		ix       += b->w;
+	}
+}
+
+void resetTextBuilder(TextBuilder* bd){
+	bd->bg    = 0;
+	bd->fg    = 0xffffff;
+	bd->line  = 0;
+	bd->column= 0;
 }
 
 
@@ -177,12 +214,50 @@ void drawTextBox(Gfx* g, TextBox* b){
 	}
 }
 
+void flushTextBox(TextBox* b){
+	int i;
+	for(i = 0; i < (b->h * b->w); i++){
+		b->text[i] = 0;
+		b->bg  [i] = 0;
+		b->fg  [i] = 0xffffff;
+		b->func[i] = 0;
+		b->icon[i] = ICON_VOID;
+	}
+}
+
+
+void printTabs(TextBuilder* bd, TextBox* b, int tabct){
+	int i;
+
+	resetLineColor  (bd, b, 0x3f3f3f, 0xffffff,  1, -1, -1);
+	bd->line = 1;
+	printButton     (bd, b, "[+]"       , 0, 0, 1);
+	bd->column++;
+	
+	/* tabs are 13 characters long including the gap between tabs*/
+	for(i = 0; i < tabct; i++){
+		if(bd->column + 13 >= b->w){
+			printButton(bd, b, "...", 0, 0, 4);
+			i = tabct;
+		}else{
+			printButton     (bd, b, "["         , 0, 0, 2);
+			setTextColor    (bd,     0x7f0000, 0x7f7f7f);
+			printButton     (bd, b, "x"         , 0, 0, 3);
+			setTextColor    (bd,     0       , 0xffffff);
+			printButton     (bd, b, " tab name]", 0, 0, 2);
+			bd->column++;
+		}	
+	}
+}
+
 
 int main(){
 	Gfx g;
 	int cont = 1;
 	TextBox b;
 	TextBuilder bd;
+	
+	int tabct = 0;
 
 	SDL_Init(SDL_INIT_EVERYTHING);
 	g.screen = SDL_SetVideoMode(1280, 720, 32, 0);
@@ -190,19 +265,6 @@ int main(){
 	g.w      = 1280;
 	g.h      =  720;
 	b        = makeTextBox(720/12, 1280/8, 0, 0);
-
-	bd.bg    = 0;
-	bd.fg    = 0xffffff;
-	bd.line  = 0;
-	bd.column= 0;
-
-	setLineColor(&bd, &b, 0x7f7f7f, 0, 0);
-	bd.line = 1;
-	printText   (&bd, &b, "["         , 0, 0);
-	setTextColor(&bd, 0x7f0000, 0x7f7f7f);
-	printButton (&bd, &b, "x"         , 0, 0, 1);
-	setTextColor(&bd, 0, 0xffffff);
-	printText   (&bd, &b, " tab name]", 0, 0);
 	
 	while(cont){
 		int i;
@@ -217,11 +279,23 @@ int main(){
 				
 				if(b.icon[ix] == ICON_BUTTON){
 					printf("BUTTON %i\n", b.func[ix]);
+					if(b.func[ix] == 1){
+						tabct++;
+					}else if(b.func[ix] == 3){
+						tabct--;
+					}
 				}
 			}
 		}
 		
-		drawTextBox(&g, &b);
+		flushTextBox(&b);
+		resetTextBuilder(&bd);
+
+		resetLineColor  (&bd, &b, 0x7f7f7f, 0       ,  0, -1, -1);
+		resetColumnColor(&bd, &b, 0x7f7f7f, 0       , 80, -1, -1);
+		printTabs       (&bd, &b, tabct);
+		
+		drawTextBox (&g, &b);
 		
 		
 		SDL_Flip(g.screen);
