@@ -40,10 +40,14 @@ FWORKS :=
 
 # sources
 CFILES    := \
-	src/main.c
+	src/main.c \
+	src/textbox.c \
+	src/tab.c
 CPPFILES  :=
 PUBHFILES :=
-PRVHFILES :=
+PRVHFILES := \
+	src/textbox.h \
+	src/gui.h
 
 # test suite sources
 TES_CFILES    :=
