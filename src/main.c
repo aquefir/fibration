@@ -7,6 +7,7 @@
 
 #include "gui.h"
 #include "textbox.h"
+#include "util.h"
 
 
 
@@ -34,14 +35,14 @@
 */
 
 
-int main(){
+int main(int ac, char** as){
 	Gfx g;
 	int cont = 1;
 	TextBox b;
 	TextBuilder bd;
 	
 	Tab tabs[32];
-	int tabct = 0;
+	int tabct = ac-1;
 	{
 		int i;
 		for(i = 0; i < 32; i++){
