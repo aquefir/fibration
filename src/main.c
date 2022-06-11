@@ -41,6 +41,10 @@ int main(int ac, char** as){
 	TextBox b;
 	TextBuilder bd;
 	
+	/* rough prototyping code, though should eventually be shoved into tabs */
+	char* 		text;
+	int64_t	fsize;
+	
 	Tab tabs[32];
 	int tabct = ac-1;
 	{
@@ -50,6 +54,13 @@ int main(int ac, char** as){
 			tabs[i].kind    = i % 3;
 		}
 	}
+	
+	
+	
+	if(ac > 1) loadFile(as[1], &text, &fsize);
+	printf("%s\n", text);
+	
+	
 
 	SDL_Init(SDL_INIT_EVERYTHING);
 	g.screen = SDL_SetVideoMode(1280, 720, 32, 0);
@@ -86,6 +97,8 @@ int main(int ac, char** as){
 		resetLineColor  (&bd, &b, 0x7f7f7f, 0       ,  0, -1, -1);
 		resetColumnColor(&bd, &b, 0x7f7f7f, 0       , 80, -1, -1);
 		printTabs       (&bd, &b, tabs, tabct);
+		
+		
 		
 		drawTextBox (&g, &b);
 		

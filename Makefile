@@ -42,12 +42,14 @@ FWORKS :=
 CFILES    := \
 	src/main.c \
 	src/textbox.c \
-	src/tab.c
+	src/tab.c \
+	src/util.c
 CPPFILES  :=
 PUBHFILES :=
 PRVHFILES := \
 	src/textbox.h \
-	src/gui.h
+	src/gui.h \
+	src/util.h
 
 # test suite sources
 TES_CFILES    :=
