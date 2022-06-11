@@ -9,10 +9,11 @@ uint64_t RNGSTATEA = 839157918718971;
 uint64_t RNGSTATEB = 999380912389113;
 
 uint64_t rng(){
+	int rot;
 	RNGSTATEA = (RNGSTATEA * 735189719777) - 38591739817981;
 	RNGSTATEB = (RNGSTATEB * 993851971897) ^ 83878838831753;
 	
-	int rot   =  RNGSTATEA % 64;
+	rot       =  RNGSTATEA % 64;
 	RNGSTATEA = (RNGSTATEA >> rot) | (RNGSTATEA << (64-rot));
 	RNGSTATEB = (RNGSTATEB >>  17) ^ (RNGSTATEB <<  41);
 	
@@ -38,13 +39,13 @@ int loadFile(char* fname, char** buffer, int64_t* fsize){
 	*fsize = ftell (pFile);
 	rewind (pFile);
 
-	// allocate memory to contain the whole file:
+	/* allocate memory to contain the whole file: */
 	*buffer = malloc((sizeof(char)*(*fsize)) + 4);
-	if (buffer == NULL) { printf("Memory error\n",stderr); exit(2); }
+	if (buffer == NULL) { printf("Memory error\n"); exit(2); }
 
-	// copy the file into the buffer:
+	/* copy the file into the buffer: */
 	result = fread (*buffer,1,(*fsize),pFile);
-	if (result != (*fsize)) { printf("Reading error\n",stderr); exit(3); }
+	if (result != (*fsize)) { printf("Reading error\n"); exit(3); }
 	
 	fclose(pFile);
 	return 1;
@@ -60,7 +61,7 @@ uint64_t hashString(char* text){
 	while(txt[i]){
 		int rot = (txt[i] ^ ret) % 64;
 		ret     = (ret >> rot) | (ret << (64-rot));
-		ret    -= (txt[i] * 356189466161110287) + 517846210013319283 ^ i;
+		ret    -= (txt[i] * 356189466161110287) + (517846210013319283 ^ i);
         i++;
 	}
 	ret = ret? ret : i;
@@ -71,10 +72,11 @@ uint64_t hashString(char* text){
 uint64_t hashStrSize(char* text, int len){
 	uint8_t* txt = (uint8_t*)text;
 	uint64_t ret = 93798170789;
-	for(int i = 0; i < len; i++){
+	int i;
+	for(i = 0; i < len; i++){
 		int rot = (txt[i] ^ ret) % 64;
 		ret     = (ret >> rot) | (ret << (64-rot));
-		ret    -= (txt[i] * 356189466161110287) + 517846210013319283 ^ i;
+		ret    -= (txt[i] * 356189466161110287) + (517846210013319283 ^ i);
 	}
 	ret = ret? ret : len;
 	return ret;
