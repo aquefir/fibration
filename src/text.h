@@ -32,7 +32,7 @@ typedef struct{
 	int*		words;
 	char*		text;
 	
-	int			textFill, textSize, fill;
+	int			textFill, textSize, fill, tabSize;
 }WordTable;
 
 WordTable initWordTable(int, int);
