@@ -27,6 +27,16 @@ typedef struct{
 
 
 
+typedef struct{
+	uint64_t*	hashes;
+	int*		words;
+	char*		text;
+	
+	int			textFill, textSize, fill;
+}WordTable;
+
+WordTable initWordTable(int, int);
+
 
 
 
