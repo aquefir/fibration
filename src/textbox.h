@@ -42,18 +42,26 @@ typedef struct{
 }TextBuilder;
 
 
-
-TextBox makeTextBox		(int, int, int, int);
-int 	printText		(TextBuilder*, TextBox*, char*, int, int);
-void	setTextColor	(TextBuilder*, uint32_t, uint32_t);
-void	resetLineColor	(TextBuilder*, TextBox*, uint32_t, uint32_t, int, int, int);
-void	resetColumnColor(TextBuilder*, TextBox*, uint32_t, uint32_t, int, int, int);
-void	resetTextBuilder(TextBuilder*);
-int 	printButton		(TextBuilder*, TextBox*, char*, int, int, uint32_t);
-void	drawTextBox		(Gfx*, TextBox*);
-void	flushTextBox	(TextBox*);
+typedef struct{
+	char	text[256];
+	int		shift, held, cursor;
+	char	latest;
+}TextEntry;
 
 
+
+TextBox 	makeTextBox		(int, int, int, int);
+int 		printText		(TextBuilder*, TextBox*, char*, int, int);
+void		setTextColor	(TextBuilder*, uint32_t, uint32_t);
+void		resetLineColor	(TextBuilder*, TextBox*, uint32_t, uint32_t, int, int, int);
+void		resetColumnColor(TextBuilder*, TextBox*, uint32_t, uint32_t, int, int, int);
+void		resetTextBuilder(TextBuilder*);
+int 		printButton		(TextBuilder*, TextBox*, char*, int, int, uint32_t);
+void		drawTextBox		(Gfx*, TextBox*);
+void		flushTextBox	(TextBox*);
+
+TextEntry   makeTextEntry   ();
+void		updateTextEntry (TextEntry*, SDL_Event);
 
 
 #endif
