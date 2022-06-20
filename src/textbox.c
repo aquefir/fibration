@@ -267,13 +267,28 @@ void updateTextEntry(TextEntry* entry, SDL_Event e){
 			case SDLK_BACKSLASH   : { c = '\\'; C = '|'; } break;
 			case SDLK_BACKQUOTE   : { c = '`' ; C = '~'; } break;
 			case SDLK_SPACE       : { c = ' ' ; C = ' '; } break;
+			case SDLK_RETURN      : { c = '\n'; C = '\n';} break;
 			case SDLK_LSHIFT      :
 			case SDLK_RSHIFT      : {
 				entry->shift++;
 			}break;
+			case SDLK_LALT        :
+			case SDLK_RALT        : {
+				entry->alt++;
+			}break;
+			case SDLK_LCTRL       :
+			case SDLK_RCTRL       : {
+				entry->ctrl++;
+			}break;
 			case SDLK_BACKSPACE   : entry->cursor--; break;
 		}
 		if(c){
+			if(entry->ctrl){
+				if(c == '\n'){
+					// Enter command
+					printf("COMMAND\n");
+				}
+			}
 			if(entry->shift){
 				entry->text[entry->cursor] = C;
 				entry->cursor++;
@@ -288,6 +303,14 @@ void updateTextEntry(TextEntry* entry, SDL_Event e){
 			case SDLK_LSHIFT :
 			case SDLK_RSHIFT : {
 				entry->shift--;
+			}break;
+			case SDLK_LALT   :
+			case SDLK_RALT   : {
+				entry->alt--;
+			}break;
+			case SDLK_LCTRL  :
+			case SDLK_RCTRL  : {
+				entry->ctrl--;
 			}break;
 		}
 	}

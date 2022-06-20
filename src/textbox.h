@@ -44,7 +44,7 @@ typedef struct{
 
 typedef struct{
 	char	text[256];
-	int		shift, held, cursor;
+	int		shift, ctrl, alt, held, cursor;
 	char	latest;
 }TextEntry;
 
