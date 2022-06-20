@@ -132,6 +132,12 @@ int main(int ac, char** as){
 					case SDLK_7         : c = '7' ; break;
 					case SDLK_8         : c = '8' ; break;
 					case SDLK_9         : c = '9' ; break;
+					case SDLK_EXCLAIM   : c = '!' ; break;
+					case SDLK_QUESTION  : c = '?' ; break;
+					case SDLK_MINUS     : c = '-' ; break;
+					case SDLK_PLUS      : c = '+' ; break;
+					case SDLK_PERIOD    : c = '.' ; break;
+					case SDLK_COMMA     : c = ',' ; break;
 					case SDLK_SPACE     : c = ' ' ; break;
 					case SDLK_BACKSPACE : cursor--; break;
 				}
@@ -139,6 +145,7 @@ int main(int ac, char** as){
 					textline[cursor] = c;
 					cursor++;
 				}
+				for(int i = cursor; i < 128; i++) textline[i] = 0;
 			}
 		}
 		
