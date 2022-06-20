@@ -1,0 +1,13 @@
+TODO:
+* get text entry to properly support multiple lines
+* support read-only lines
+* upload text into document
+* annotations
+* cut/copy/past/highlighting
+* text search
+* find/replace
+* save/load annotations/files
+* html support
+* semantic hashes
+* text grouping
+* flows/links
