@@ -8,6 +8,7 @@
 #include "gui.h"
 #include "textbox.h"
 #include "util.h"
+#include "text.h"
 
 
 
@@ -70,6 +71,9 @@ int main(int ac, char** as){
 	b        = makeTextBox(g.h/12, g.w/8, 0, 0);
 	
 	TextEntry entry = makeTextEntry();
+	Document    doc = makeDocument (1024);
+	textToDocument(&doc, text, fsize);
+	Editor   editor = makeEditor   (doc);
 	
 	while(cont){
 		SDL_Event e;
@@ -103,7 +107,7 @@ int main(int ac, char** as){
 		//printTabs       (&bd, &b, tabs, tabct);
 		
 		//printText(&bd, &b, entry.text, 1, 1);
-		
+		drawEditor(&bd, &b, &editor);
 		drawTextBox (&g, &b);
 		
 		

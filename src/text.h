@@ -22,10 +22,11 @@ typedef struct{
 
 
 
-Document makeDocument(int);
-Editor   makeEditor  (Document);
-void     drawEditor  (TextBuilder*, TextBox*, Editor*);
-
+Document makeDocument	(int);
+Editor   makeEditor  	(Document);
+void     drawEditor  	(TextBuilder*, TextBox*, Editor*);
+void	 growDocument	(Document*, int);
+void	 textToDocument	(Document*, char*, int);
 
 
 typedef struct{

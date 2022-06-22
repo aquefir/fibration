@@ -36,6 +36,31 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 }
 
 
+void growDocument(Document* doc, int size){
+	if(size > doc->size){
+		Line*   ls = doc->lines;
+		doc->lines = malloc(sizeof(Line) * size);
+		for(int  i = 0; i < doc->fill; i++) ls[i] = doc->lines[i];
+		doc->size  = size;
+		free(ls);
+	}
+}
+
+
+void textToDocument(Document* doc, char* text, int len){
+	int  line = 0;
+	for(int i = 0; i < len; i++){
+		if(text[i] == '\n'){
+			line++;
+		}
+	}
+	growDocument(doc, line * 2);
+	for(int i = 0; i < line; i++){
+		doc->lines[i].text = "x";
+		doc->lines[i].len  = 1;
+	}
+	doc->fill = line;
+}
 
 
 
