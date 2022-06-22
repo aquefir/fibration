@@ -15,17 +15,18 @@
 
 /*
 	TODO:
-	* load and print files
+	x load and print files
 	* switch to SDL2
 	* build out editor
-		* text printing
+		x text printing
 		* text wrapping
 		* scroll wheel
 		* quotes
 		* highlighting
 		* cursor
-		* text entry
+		x text entry
 		* text edit
+		* undo/redo
 		* save/load
 		* hyperlinks
 	* visualization
