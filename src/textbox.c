@@ -49,6 +49,17 @@ int printText(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWrap)
 		if(txt[i] == '\n'){
 			bd->line++;
 			bd->column = 0;
+		}else if(txt[i] == '\t'){
+			bd->column += 4;
+			if(bd->column >= b->w){
+				if(!colWrap) return 0;
+				bd->column = 0;
+				bd->line++;
+				if(bd->line >= b->h){
+					if(!lineWrap) return 0;
+					bd->line = 0;
+				}
+			}
 		}else{
 			int ix = (bd->line * b->w) + bd->column;
 			b->text[ix] = txt[i];
