@@ -71,6 +71,13 @@ int printText(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWrap)
 	return 1;
 }
 
+int printTextSize(TextBuilder* bd, TextBox* b, char* txt, int len, int lineWrap, int colWrap){
+	char* text = alloca(sizeof(char) * (len+1));
+	for(int  i = 0; i < len; i++) text[i] = txt[i];
+	text[len]  = 0;
+	return printText(bd, b, text, lineWrap, colWrap);
+}
+
 
 void setTextColor(TextBuilder* bd, uint32_t bg, uint32_t fg){
 	bd->bg = bg;
@@ -296,6 +303,7 @@ void updateTextEntry(TextEntry* entry, SDL_Event e){
 				entry->text[entry->cursor] = c;
 				entry->cursor++;
 			}
+			entry->delta = 1;
 		}
 		for(int i = entry->cursor; i < 256; i++) entry->text[i] = 0;
 	}else if(e.type == SDL_KEYUP){

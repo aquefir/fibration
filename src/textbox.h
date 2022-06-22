@@ -45,13 +45,14 @@ typedef struct{
 typedef struct{
 	char	text[256];
 	int		shift, ctrl, alt, held, cursor;
-	char	latest;
+	char	latest, delta;
 }TextEntry;
 
 
 
 TextBox 	makeTextBox		(int, int, int, int);
 int 		printText		(TextBuilder*, TextBox*, char*, int, int);
+int			printTextSize	(TextBuilder*, TextBox*, char*, int, int, int);
 void		setTextColor	(TextBuilder*, uint32_t, uint32_t);
 void		resetLineColor	(TextBuilder*, TextBox*, uint32_t, uint32_t, int, int, int);
 void		resetColumnColor(TextBuilder*, TextBox*, uint32_t, uint32_t, int, int, int);
