@@ -97,6 +97,13 @@ int main(int ac, char** as){
 				}
 			}
 			
+			if(e.type == SDL_KEYDOWN){
+				switch(e.key.keysym.sym){
+					case SDLK_UP   : { editor.scroll--; } break;
+					case SDLK_DOWN : { editor.scroll++; } break;
+				}
+			}
+			
 			//updateTextEntry(&entry, e);
 		}
 		
