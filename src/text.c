@@ -7,6 +7,54 @@
 
 
 
+Document makeDocument(int size){
+	Document ret;
+	ret.lines  = malloc(sizeof(Line) * size);
+	ret.size   = size;
+	ret.fill   = 0;
+	return ret;
+}
+
+
+Editor makeEditor(Document doc){
+	Editor ret;
+	ret.doc    = doc;
+	ret.scroll = 0;
+	return ret;
+}
+
+void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
+	int  line = e->scroll;
+	for(int i = 0; i < b->h; i++){
+		if(line < e->doc.fill){
+			printTextSize(bd, b, e->doc.lines[line].text, e->doc.lines[line].len, 1, 1);
+			line++;
+		}else{
+			break;
+		}
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 WordTable initWordTable(int size, int bufferSize){
 	WordTable ret;

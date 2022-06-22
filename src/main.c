@@ -67,7 +67,7 @@ int main(int ac, char** as){
 	g.font   = SDL_LoadBMP( "font.bmp" );
 	g.w      = 1280;
 	g.h      =  720;
-	b        = makeTextBox(720/12, 1280/8, 0, 0);
+	b        = makeTextBox(g.h/12, g.w/8, 0, 0);
 	
 	TextEntry entry = makeTextEntry();
 	
@@ -92,7 +92,7 @@ int main(int ac, char** as){
 				}
 			}
 			
-			updateTextEntry(&entry, e);
+			//updateTextEntry(&entry, e);
 		}
 		
 		flushTextBox(&b);
@@ -102,7 +102,7 @@ int main(int ac, char** as){
 		//resetColumnColor(&bd, &b, 0x7f7f7f, 0       , 80, -1, -1);
 		//printTabs       (&bd, &b, tabs, tabct);
 		
-		printText(&bd, &b, entry.text, 1, 1);
+		//printText(&bd, &b, entry.text, 1, 1);
 		
 		drawTextBox (&g, &b);
 		

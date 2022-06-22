@@ -2,7 +2,7 @@
 #define __TEXT_HEADER__
 
 
-
+#include "textbox.h"
 
 typedef struct{
 	char*	text;
@@ -10,20 +10,21 @@ typedef struct{
 }Line;
 
 typedef struct{
-	Line	lines[64];
-	int		fill;
-	void	*last, *next;
-}LineGroup;
+	Line*	lines;
+	int		size, fill;
+}Document;
 
-/*
-	makeLines()
-	display()
-	insert()
-	remove()
-	cut()
-	copy()
-	paste()
- */
+typedef struct{
+	Document	doc;
+	int			scroll;
+}Editor;
+
+
+
+
+Document makeDocument(int);
+Editor   makeEditor  (Document);
+void     drawEditor  (TextBuilder*, TextBox*, Editor*);
 
 
 
