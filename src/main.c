@@ -112,7 +112,7 @@ int main(int ac, char** as){
 		
 		
 		SDL_Flip(g.screen);
-		SDL_Delay(15);
+		SDL_Delay(30);
 	}
 	SDL_Quit();
 	return 0;

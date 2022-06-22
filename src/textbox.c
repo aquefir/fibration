@@ -78,6 +78,21 @@ int printTextSize(TextBuilder* bd, TextBox* b, char* txt, int len, int lineWrap,
 	return printText(bd, b, text, lineWrap, colWrap);
 }
 
+int printNumber(TextBuilder* bd, TextBox* b, int n, int len, int lineWrap, int colWrap){
+	char* txt = alloca(sizeof(char) * (len+1));
+	txt[len]  = 0;
+	for(int i = 0;     i < len; i++) txt[i] = ' ';
+	for(int i = len-1; i >=  0; i--){
+		if(n == 0){
+			txt[i] = (i == len-1)? '0' : ' ';
+		}else{
+			txt[i] = '0' + (n % 10);
+			n      = n / 10;
+		}
+	}
+	return printText(bd, b, txt, lineWrap, colWrap);
+}
+
 
 void setTextColor(TextBuilder* bd, uint32_t bg, uint32_t fg){
 	bd->bg = bg;

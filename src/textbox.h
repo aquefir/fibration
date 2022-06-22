@@ -53,6 +53,7 @@ typedef struct{
 TextBox 	makeTextBox		(int, int, int, int);
 int 		printText		(TextBuilder*, TextBox*, char*, int, int);
 int			printTextSize	(TextBuilder*, TextBox*, char*, int, int, int);
+int			printNumber		(TextBuilder*, TextBox*, int, int, int, int);
 void		setTextColor	(TextBuilder*, uint32_t, uint32_t);
 void		resetLineColor	(TextBuilder*, TextBox*, uint32_t, uint32_t, int, int, int);
 void		resetColumnColor(TextBuilder*, TextBox*, uint32_t, uint32_t, int, int, int);

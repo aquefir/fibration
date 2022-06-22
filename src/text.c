@@ -24,10 +24,23 @@ Editor makeEditor(Document doc){
 }
 
 void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
+	int linew = 0;
+	int lines = e->doc.fill;
+	while(lines){
+		linew++;
+		lines /= 10;
+	}
+
 	int  line = e->scroll;
 	for(int i = 0; i < b->h; i++){
 		if(line < e->doc.fill){
+			setTextColor(bd, 0x3f3f3f, 0xffffff);
+			printNumber(bd, b, line+1, linew, 1, 1);
+			bd->column++;
+			setTextColor(bd,        0, 0xffffff);
 			printTextSize(bd, b, e->doc.lines[line].text, e->doc.lines[line].len, 1, 1);
+			bd->line++;
+			bd->column = 0;
 			line++;
 		}else{
 			break;
@@ -55,9 +68,17 @@ void textToDocument(Document* doc, char* text, int len){
 		}
 	}
 	growDocument(doc, line * 2);
-	for(int i = 0; i < line; i++){
-		doc->lines[i].text = "x";
-		doc->lines[i].len  = 1;
+	line = 0;
+	char*  ll = text;
+	int    lp = 0;
+	for(int i = 0; i < len; i++){
+		if(text[i] == '\n'){
+			doc->lines[line].text = ll;
+			doc->lines[line].len  = i-lp;
+			ll = &text[i+1];
+			lp = i+1;
+			line++;
+		}
 	}
 	doc->fill = line;
 }
