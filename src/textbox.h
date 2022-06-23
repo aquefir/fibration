@@ -6,10 +6,11 @@
 #include "stdio.h"
 #include "assert.h"
 
-#include "SDL/SDL.h"
+#include "SDL2/SDL.h"
 
 
 typedef struct{
+	SDL_Window*  window;
 	SDL_Surface* screen;
 	SDL_Surface* font;
 

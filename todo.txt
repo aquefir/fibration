@@ -1,7 +1,7 @@
 TODO:
-* get text entry to properly support multiple lines
+x get text entry to properly support multiple lines
 * support read-only lines
-* upload text into document
+x upload text into document
 * annotations
 * cut/copy/past/highlighting
 * text search

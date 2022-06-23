@@ -3,7 +3,7 @@
 #include "stdio.h"
 #include "assert.h"
 
-#include "SDL/SDL.h"
+#include "SDL2/SDL.h"
 
 #include "gui.h"
 #include "textbox.h"
@@ -16,11 +16,11 @@
 /*
 	TODO:
 	x load and print files
-	* switch to SDL2
+	x switch to SDL2
 	* build out editor
 		x text printing
 		* text wrapping
-		* scroll wheel
+		x scroll wheel
 		* quotes
 		* highlighting
 		* cursor
@@ -65,10 +65,16 @@ int main(int ac, char** as){
 	
 
 	SDL_Init(SDL_INIT_EVERYTHING);
-	g.screen = SDL_SetVideoMode(1280, 720, 32, 0);
-	g.font   = SDL_LoadBMP( "font.bmp" );
 	g.w      = 1280;
 	g.h      =  720;
+	g.window = SDL_CreateWindow("Fibration",
+				SDL_WINDOWPOS_UNDEFINED,
+				SDL_WINDOWPOS_UNDEFINED,
+				g.w,
+				g.h,
+				SDL_WINDOW_SHOWN);
+	g.screen = SDL_GetWindowSurface(g.window);
+	g.font   = SDL_LoadBMP("font.bmp");
 	b        = makeTextBox(g.h/12, g.w/8, 0, 0);
 	
 	TextEntry entry = makeTextEntry();
@@ -99,9 +105,21 @@ int main(int ac, char** as){
 			
 			if(e.type == SDL_KEYDOWN){
 				switch(e.key.keysym.sym){
-					case SDLK_UP   : { editor.scroll--; } break;
-					case SDLK_DOWN : { editor.scroll++; } break;
+					case SDLK_UP   : {
+						editor.scroll -= (editor.scroll >               0)? 1 : 0;
+					} break;
+					case SDLK_DOWN : {
+						editor.scroll += (editor.scroll < editor.doc.fill)? 1 : 0;
+					} break;
 				}
+			}else if(e.type == SDL_MOUSEWHEEL){
+				editor.scroll -= e.wheel.y;
+				editor.scroll = (editor.scroll <               0)
+					? 0
+					: editor.scroll;
+				editor.scroll = (editor.scroll > editor.doc.fill)
+					? editor.doc.fill
+					: editor.scroll;
 			}
 			
 			//updateTextEntry(&entry, e);
@@ -119,7 +137,7 @@ int main(int ac, char** as){
 		drawTextBox (&g, &b);
 		
 		
-		SDL_Flip(g.screen);
+		SDL_UpdateWindowSurface(g.window);
 		SDL_Delay(30);
 	}
 	SDL_Quit();
