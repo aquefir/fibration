@@ -4,9 +4,16 @@
 
 #include "textbox.h"
 
+typedef enum{
+	LF_NO_FLAGS		= 0x0000,
+	LF_READ_ONLY	= 0x0001,
+	LF_QUOTE		= 0x0002
+}LineFlags;
+
 typedef struct{
-	char*	text;
-	int		len, cap;
+	char*		text;
+	int			len, cap;
+	LineFlags	flags;
 }Line;
 
 typedef struct{

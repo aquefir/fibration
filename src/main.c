@@ -19,7 +19,7 @@
 	x switch to SDL2
 	* build out editor
 		x text printing
-		* text wrapping
+		x text wrapping
 		x scroll wheel
 		* quotes
 		* highlighting
@@ -43,26 +43,6 @@ int main(int ac, char** as){
 	TextBox b;
 	TextBuilder bd;
 	
-	/* rough prototyping code, though should eventually be shoved into tabs */
-	char* 		text;
-	int64_t	fsize;
-	
-	Tab tabs[32];
-	int tabct = ac-1;
-	{
-		int i;
-		for(i = 0; i < 32; i++){
-			strcpy(tabs[i].tabname, "new tab");
-			tabs[i].kind    = i % 3;
-		}
-	}
-	
-	
-	
-	if(ac > 1) loadFile(as[1], &text, &fsize);
-	printf("%s\n", text);
-	
-	
 
 	SDL_Init(SDL_INIT_EVERYTHING);
 	g.w      = 1280;
@@ -79,7 +59,7 @@ int main(int ac, char** as){
 	
 	TextEntry entry = makeTextEntry();
 	Document    doc = makeDocument (1024);
-	textToDocument(&doc, text, fsize);
+	textToDocument(&doc, "\n", 1);
 	Editor   editor = makeEditor   (doc);
 	
 	while(cont){
@@ -87,6 +67,7 @@ int main(int ac, char** as){
 		while(SDL_PollEvent(&e)){
 			if(e.type == SDL_QUIT) cont = 0;
 			
+			/*
 			if(e.type == SDL_MOUSEBUTTONDOWN){
 				int mx = e.motion.x /  8;
 				int my = e.motion.y / 12;
@@ -101,7 +82,7 @@ int main(int ac, char** as){
 						tabct--;
 					}
 				}
-			}
+			}*/
 			
 			if(e.type == SDL_KEYDOWN){
 				switch(e.key.keysym.sym){

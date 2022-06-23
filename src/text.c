@@ -61,7 +61,7 @@ void growDocument(Document* doc, int size){
 
 
 void textToDocument(Document* doc, char* text, int len){
-	int  line = 0;
+	int  line = 1;
 	for(int i = 0; i < len; i++){
 		if(text[i] == '\n'){
 			line++;
@@ -73,8 +73,9 @@ void textToDocument(Document* doc, char* text, int len){
 	int    lp = 0;
 	for(int i = 0; i < len; i++){
 		if(text[i] == '\n'){
-			doc->lines[line].text = ll;
-			doc->lines[line].len  = i-lp;
+			doc->lines[line].text  = ll;
+			doc->lines[line].len   = i-lp;
+			doc->lines[line].flags = LF_READ_ONLY;
 			ll = &text[i+1];
 			lp = i+1;
 			line++;
