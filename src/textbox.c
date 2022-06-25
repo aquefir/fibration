@@ -468,7 +468,7 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 			setTextColor(bd,        0, 0xffffff);
 			printTextSize(bd, b, e->doc.lines[line].text, e->doc.lines[line].len, 1, 1);
 			if((e->cursorLine == line) && ((e->timer / 16) & 1)){
-				int c = (e->cursorColumn >= e->doc.lines[line].len)? e->doc.lines[line].len-1 : e->cursorColumn;
+				int c = (e->cursorColumn >= e->doc.lines[line].len)? e->doc.lines[line].len : e->cursorColumn+1;
 				int y =  lin + ((col + c) / b->w);
 				int x = (col + c) % b->w;
 				b->text[(y * b->w) + x] = 177;
@@ -537,10 +537,10 @@ void insertLine(Document* doc, int l){
 		free(ls);
 	}
 	
-	for(int i = doc->fill; i > l; i--)
+	for(int i = doc->fill; i > l+1; i--)
 		doc->lines[i] = doc->lines[i-1];
 	doc->fill++;
-	doc->lines[l] = (Line){
+	doc->lines[l+1] = (Line){
 		.text   = malloc(sizeof(char) * 512),
 		.len    = 0,
 		.cap    = 512,
@@ -553,7 +553,11 @@ void insertChar(Document* doc, int l, int col, char c){
 	l = (l >= doc->fill)? doc->fill-1 : l;
 	
 	if(doc->lines[l].len+5 >= doc->lines[l].cap){
-		
+		char*   tx = doc->lines[l].text;
+		doc->lines[l].cap *= 2;
+		doc->lines[l].text = malloc(sizeof(char) * doc->lines[l].cap);
+		for(int i = 0; i < doc->lines[l].len; i++) doc->lines[l].text[i] = tx[i];
+		free(tx);
 	}
 	for(int i = doc->lines[l].len; i > col; i--)
 		doc->lines[l].text[i] = doc->lines[l].text[i-1];
@@ -639,9 +643,12 @@ void updateEditor(Editor* ed, SDL_Event e){
 		if(c){
 			if(ed->shift){
 				// insert C
+				insertChar(&ed->doc, ed->cursorLine, ed->cursorColumn, C);
 			}else{
 				// insert c
+				insertChar(&ed->doc, ed->cursorLine, ed->cursorColumn, c);
 			}
+			ed->cursorColumn++;
 		}
 	}else if(e.type == SDL_KEYUP){
 		switch(e.key.keysym.sym){
