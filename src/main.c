@@ -58,8 +58,7 @@ int main(int ac, char** as){
 	b        = makeTextBox(g.h/12, g.w/8, 0, 0);
 	
 	TextEntry entry = makeTextEntry();
-	Document    doc = makeDocument (1024);
-	textToDocument(&doc, "\n", 1);
+	Document    doc = makeBlankDocument(1024);
 	Editor   editor = makeEditor   (doc);
 	
 	while(cont){
@@ -84,18 +83,9 @@ int main(int ac, char** as){
 				}
 			}*/
 			
-			if(e.type == SDL_KEYDOWN){
-				switch(e.key.keysym.sym){
-					case SDLK_UP   : {
-						editor.scroll -= (editor.scroll >               0)? 1 : 0;
-					} break;
-					case SDLK_DOWN : {
-						editor.scroll += (editor.scroll < editor.doc.fill)? 1 : 0;
-					} break;
-				}
-			}else if(e.type == SDL_MOUSEWHEEL){
+			if(e.type == SDL_MOUSEWHEEL){
 				editor.scroll -= e.wheel.y;
-				editor.scroll = (editor.scroll <               0)
+				editor.scroll = (editor.scroll < 0)
 					? 0
 					: editor.scroll;
 				editor.scroll = (editor.scroll > editor.doc.fill)
@@ -103,7 +93,7 @@ int main(int ac, char** as){
 					: editor.scroll;
 			}
 			
-			//updateTextEntry(&entry, e);
+			updateEditor(&editor, e);
 		}
 		
 		flushTextBox(&b);

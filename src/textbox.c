@@ -425,6 +425,23 @@ Document makeDocument(int size){
 }
 
 
+Document makeBlankDocument(int size){
+	Document ret;
+	ret.lines	= malloc(sizeof(Line) * size);
+	for(int i = 0; i < size; i++){
+		ret.lines[i] = (Line){
+			.text   = malloc(sizeof(char) * 512),
+			.len    = 0,
+			.cap    = 512,
+			.flags  = LF_NO_FLAGS
+		};
+	}
+	ret.size	= size;
+	ret.fill	= 1;
+	return ret;
+}
+
+
 Editor makeEditor(Document doc){
 	Editor ret;
 	ret.doc    = doc;
@@ -508,9 +525,126 @@ void textToDocument(Document* doc, char* text, int len){
 }
 
 
+void insertLine(Document* doc, int l){
+	l = (l <          0)?           0 : l;
+	l = (l >= doc->fill)? doc->fill-1 : l;
+	
+	if(doc->fill+5 >= doc->size){
+		Line*   ls = doc->lines;
+		doc->size *= 2;
+		doc->lines = malloc(sizeof(Line) * doc->size);
+		for(int i = 0; i < doc->fill; i++) doc->lines[i] = ls[i];
+		free(ls);
+	}
+	
+	for(int i = doc->fill; i > l; i--)
+		doc->lines[i] = doc->lines[i-1];
+	doc->fill++;
+	doc->lines[l] = (Line){
+		.text   = malloc(sizeof(char) * 512),
+		.len    = 0,
+		.cap    = 512,
+		.flags  = LF_NO_FLAGS
+	};
+}
+
+
 
 void updateEditor(Editor* ed, SDL_Event e){
-	
-
+	if(e.type == SDL_KEYDOWN){
+		char c = 0, C = 0;
+		switch(e.key.keysym.sym){
+			case SDLK_a           : { c = 'a' ; C = 'A'; } break;
+			case SDLK_b           : { c = 'b' ; C = 'B'; } break;
+			case SDLK_c           : { c = 'c' ; C = 'C'; } break;
+			case SDLK_d           : { c = 'd' ; C = 'D'; } break;
+			case SDLK_e           : { c = 'e' ; C = 'E'; } break;
+			case SDLK_f           : { c = 'f' ; C = 'F'; } break;
+			case SDLK_g           : { c = 'g' ; C = 'G'; } break;
+			case SDLK_h           : { c = 'h' ; C = 'H'; } break;
+			case SDLK_i           : { c = 'i' ; C = 'I'; } break;
+			case SDLK_j           : { c = 'j' ; C = 'J'; } break;
+			case SDLK_k           : { c = 'k' ; C = 'K'; } break;
+			case SDLK_l           : { c = 'l' ; C = 'L'; } break;
+			case SDLK_m           : { c = 'm' ; C = 'M'; } break;
+			case SDLK_n           : { c = 'n' ; C = 'N'; } break;
+			case SDLK_o           : { c = 'o' ; C = 'O'; } break;
+			case SDLK_p           : { c = 'p' ; C = 'P'; } break;
+			case SDLK_q           : { c = 'q' ; C = 'Q'; } break;
+			case SDLK_r           : { c = 'r' ; C = 'R'; } break;
+			case SDLK_s           : { c = 's' ; C = 'S'; } break;
+			case SDLK_t           : { c = 't' ; C = 'T'; } break;
+			case SDLK_u           : { c = 'u' ; C = 'U'; } break;
+			case SDLK_v           : { c = 'v' ; C = 'V'; } break;
+			case SDLK_w           : { c = 'w' ; C = 'W'; } break;
+			case SDLK_x           : { c = 'x' ; C = 'X'; } break;
+			case SDLK_y           : { c = 'y' ; C = 'Y'; } break;
+			case SDLK_z           : { c = 'z' ; C = 'Z'; } break;
+			case SDLK_1           : { c = '1' ; C = '!'; } break;
+			case SDLK_2           : { c = '2' ; C = '@'; } break;
+			case SDLK_3           : { c = '3' ; C = '#'; } break;
+			case SDLK_4           : { c = '4' ; C = '$'; } break;
+			case SDLK_5           : { c = '5' ; C = '%'; } break;
+			case SDLK_6           : { c = '6' ; C = '^'; } break;
+			case SDLK_7           : { c = '7' ; C = '&'; } break;
+			case SDLK_8           : { c = '8' ; C = '*'; } break;
+			case SDLK_9           : { c = '9' ; C = '('; } break;
+			case SDLK_0           : { c = '0' ; C = ')'; } break;
+			case SDLK_MINUS       : { c = '-' ; C = '_'; } break;
+			case SDLK_EQUALS      : { c = '=' ; C = '+'; } break;
+			case SDLK_PERIOD      : { c = '.' ; C = '>'; } break;
+			case SDLK_COMMA       : { c = ',' ; C = '<'; } break;
+			case SDLK_LEFTBRACKET : { c = '[' ; C = '{'; } break;
+			case SDLK_RIGHTBRACKET: { c = ']' ; C = '}'; } break;
+			case SDLK_SEMICOLON   : { c = ';' ; C = ':'; } break;
+			case SDLK_QUOTE       : { c = '\''; C = '"'; } break;
+			case SDLK_SLASH       : { c = '/' ; C = '?'; } break;
+			case SDLK_BACKSLASH   : { c = '\\'; C = '|'; } break;
+			case SDLK_BACKQUOTE   : { c = '`' ; C = '~'; } break;
+			case SDLK_SPACE       : { c = ' ' ; C = ' '; } break;
+			case SDLK_RETURN      : {
+				// insert line
+				insertLine(&ed->doc, ed->cursorLine);
+				ed->cursorLine++;
+			}break;
+			case SDLK_LSHIFT      :
+			case SDLK_RSHIFT      : {
+				ed->shift++;
+			}break;
+			case SDLK_LALT        :
+			case SDLK_RALT        : {
+				ed->alt++;
+			}break;
+			case SDLK_LCTRL       :
+			case SDLK_RCTRL       : {
+				ed->ctrl++;
+			}break;
+			case SDLK_BACKSPACE   : {
+				// backspace
+			}break;
+		}
+		if(c){
+			if(ed->shift){
+				// insert C
+			}else{
+				// insert c
+			}
+		}
+	}else if(e.type == SDL_KEYUP){
+		switch(e.key.keysym.sym){
+			case SDLK_LSHIFT :
+			case SDLK_RSHIFT : {
+				ed->shift--;
+			}break;
+			case SDLK_LALT   :
+			case SDLK_RALT   : {
+				ed->alt--;
+			}break;
+			case SDLK_LCTRL  :
+			case SDLK_RCTRL  : {
+				ed->ctrl--;
+			}break;
+		}
+	}
 }
 

@@ -64,6 +64,11 @@ typedef struct{
 	LineFlags	flags;
 }Line;
 
+/*
+	This eventually needs to be made into a much more efficient data structure,
+	but the priority right now is building out features. We can add optimizations
+	later.
+*/
 typedef struct{
 	Line*	lines;
 	int		size, fill;
@@ -72,17 +77,19 @@ typedef struct{
 typedef struct{
 	Document	doc;
 	int			scroll, cursorLine, cursorColumn, timer;
+	char		alt, shift, ctrl;
 }Editor;
 
 
 
 
-Document makeDocument	(int);
-Editor   makeEditor  	(Document);
-void     drawEditor  	(TextBuilder*, TextBox*, Editor*);
-void	 growDocument	(Document*, int);
-void	 textToDocument	(Document*, char*, int);
-void	 updateEditor   (Editor*, SDL_Event);
+Document makeDocument		(int);
+Document makeBlankDocument	(int);
+Editor   makeEditor  		(Document);
+void     drawEditor  		(TextBuilder*, TextBox*, Editor*);
+void	 growDocument		(Document*, int);
+void	 textToDocument		(Document*, char*, int);
+void	 updateEditor   	(Editor*, SDL_Event);
 
 
 
