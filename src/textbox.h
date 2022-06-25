@@ -26,13 +26,14 @@ typedef enum{
 }Icon;
 
 typedef struct{
-	uint8_t*	text;
-	uint32_t	*bg, *fg, *func;
-	Icon		*icon;
+	uint8_t		*textA, *textB, *text;
+	uint32_t	*bgA, *bgB, *bg, *fgA, *fgB, *fg, *funcA, *funcB, *func;
+	Icon		*iconA, *iconB, *icon;
 	
 	int			h, w, x, y;
 	
 	int			hll_opn, hll_end, hlc_opn, hlc_end;
+	char		flip;
 }TextBox;
 
 

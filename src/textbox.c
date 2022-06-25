@@ -23,21 +23,41 @@ TextBox makeTextBox(int h, int w, int x, int y){
 	ret.w = w;
 	ret.x = x;
 	ret.y = y;
-	ret.text = malloc(sizeof(uint8_t ) * h * w);
-	ret.bg   = malloc(sizeof(uint32_t) * h * w);
-	ret.fg   = malloc(sizeof(uint32_t) * h * w);
-	ret.func = malloc(sizeof(uint32_t) * h * w);
-	ret.icon = malloc(sizeof(Icon    ) * h * w);
+	ret.textA = malloc(sizeof(uint8_t ) * h * w);
+	ret.bgA   = malloc(sizeof(uint32_t) * h * w);
+	ret.fgA   = malloc(sizeof(uint32_t) * h * w);
+	ret.funcA = malloc(sizeof(uint32_t) * h * w);
+	ret.iconA = malloc(sizeof(Icon    ) * h * w);
+	
+	ret.textB = malloc(sizeof(uint8_t ) * h * w);
+	ret.bgB   = malloc(sizeof(uint32_t) * h * w);
+	ret.fgB   = malloc(sizeof(uint32_t) * h * w);
+	ret.funcB = malloc(sizeof(uint32_t) * h * w);
+	ret.iconB = malloc(sizeof(Icon    ) * h * w);
+	
+	ret.text  = ret.textA;
+	ret.bg    = ret.bgA;
+	ret.fg    = ret.fgA;
+	ret.func  = ret.funcA;
+	ret.icon  = ret.iconA;
+	ret.flip  = 0;
+	
 	ret.hll_opn = -1;
 	ret.hll_end = -1;
 	ret.hlc_opn = -1;
 	ret.hlc_end = -1;
 	for(i = 0; i < (h * w); i++){
-		ret.text[i] = 0;
-		ret.bg  [i] = 0;
-		ret.fg  [i] = 0xffffff;
-		ret.func[i] = 0;
-		ret.icon[i] = ICON_VOID;
+		ret.textA[i] = 0;
+		ret.bgA  [i] = 0;
+		ret.fgA  [i] = 0xffffff;
+		ret.funcA[i] = 0;
+		ret.iconA[i] = ICON_VOID;
+		
+		ret.textB[i] = 0;
+		ret.bgB  [i] = 0;
+		ret.fgB  [i] = 0xffffff;
+		ret.funcB[i] = 0;
+		ret.iconB[i] = ICON_VOID;
 	}
 	return ret;
 }
@@ -224,31 +244,51 @@ void drawTextBox(Gfx* g, TextBox* b){
 			uint32_t fg = b->fg  [ix];
 			uint32_t fn = b->func[ix];
 			Icon   icon = b->icon[ix];
-		
-			int isHighlight = (i >= b->hll_opn) && (i <= b->hll_end) && (j >= b->hlc_opn) && (j <= b->hlc_end);
 			
-			int xi, yi;
-			for(yi = 0; yi < 12; yi++){
-				for(xi = 0; xi < 8; xi++){
-					int x, y, px, cx, cy, ci;
-					x = xi + b->x + (j *  8);
-					y = yi + b->y + (i * 12);
-					px= (y * g->w) + x;
+			if((b->textA[ix] != b->textB[ix])
+			|| (b->bgA  [ix] != b->bgB  [ix])
+			|| (b->fgA  [ix] != b->fgB  [ix])
+			|| (b->funcA[ix] != b->funcB[ix])
+			|| (b->iconA[ix] != b->iconB[ix])){
+				int isHighlight = (i >= b->hll_opn) && (i <= b->hll_end) && (j >= b->hlc_opn) && (j <= b->hlc_end);
+			
+				int xi, yi;
+				for(yi = 0; yi < 12; yi++){
+					for(xi = 0; xi < 8; xi++){
+						int x, y, px, cx, cy, ci;
+						x = xi + b->x + (j *  8);
+						y = yi + b->y + (i * 12);
+						px= (y * g->w) + x;
 					
-					cx= ((c % 16) *  8) + xi;
-					cy= ((c / 16) * 12) + yi;
-					ci= (cy * 128) + cx;
-					
-					pix[px] = (font[ci / 4] & (1l << ((ci % 4) * 8)))? bg : fg;
+						cx= ((c % 16) *  8) + xi;
+						cy= ((c / 16) * 12) + yi;
+						ci= (cy * 128) + cx;
+						
+						pix[px] = (font[ci / 4] & (1l << ((ci % 4) * 8)))? bg : fg;
+					}
 				}
 			}
 		}
 	}
+	
+	b->flip = ~b->flip;
+	if(!b->flip){
+		b->text = b->textA;
+		b->bg   = b->bgA;
+		b->fg   = b->fgA;
+		b->func = b->funcA;
+		b->icon = b->iconA;
+	}else{
+		b->text = b->textB;
+		b->bg   = b->bgB;
+		b->fg   = b->fgB;
+		b->func = b->funcB;
+		b->icon = b->iconB;
+	}
 }
 
 void flushTextBox(TextBox* b){
-	int i;
-	for(i = 0; i < (b->h * b->w); i++){
+	for(int i = 0; i < (b->h * b->w); i++){
 		b->text[i] = 0;
 		b->bg  [i] = 0;
 		b->fg  [i] = 0xffffff;
