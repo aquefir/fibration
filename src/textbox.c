@@ -548,6 +548,19 @@ void insertLine(Document* doc, int l){
 	};
 }
 
+void insertChar(Document* doc, int l, int col, char c){
+	l = (l <          0)?           0 : l;
+	l = (l >= doc->fill)? doc->fill-1 : l;
+	
+	if(doc->lines[l].len+5 >= doc->lines[l].cap){
+		
+	}
+	for(int i = doc->lines[l].len; i > col; i--)
+		doc->lines[l].text[i] = doc->lines[l].text[i-1];
+	doc->lines[l].len++;
+	doc->lines[l].text[col] = c;
+}
+
 
 
 void updateEditor(Editor* ed, SDL_Event e){
