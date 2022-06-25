@@ -406,8 +406,16 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 			setTextColor(bd, 0x3f3f3f, 0xffffff);
 			printNumber(bd, b, line+1, linew, 1, 1);
 			bd->column++;
+			int col = bd->column;
+			int lin = bd->line;
 			setTextColor(bd,        0, 0xffffff);
 			printTextSize(bd, b, e->doc.lines[line].text, e->doc.lines[line].len, 1, 1);
+			if((e->cursorLine == line) && ((e->timer / 16) & 1)){
+				int c = (e->cursorColumn >= e->doc.lines[line].len)? e->doc.lines[line].len-1 : e->cursorColumn;
+				int y =  lin + ((col + c) / b->w);
+				int x = (col + c) % b->w;
+				b->text[(y * b->w) + x] = 177;
+			}
 			bd->line++;
 			bd->column = 0;
 			line++;
@@ -460,4 +468,9 @@ void textToDocument(Document* doc, char* text, int len){
 }
 
 
+
+void updateEditor(Editor* ed, SDL_Event e){
+	
+
+}
 

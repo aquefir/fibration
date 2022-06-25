@@ -120,6 +120,7 @@ int main(int ac, char** as){
 		
 		SDL_UpdateWindowSurface(g.window);
 		SDL_Delay(30);
+		editor.timer++;
 	}
 	SDL_Quit();
 	return 0;

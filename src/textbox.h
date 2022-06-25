@@ -70,7 +70,7 @@ typedef struct{
 
 typedef struct{
 	Document	doc;
-	int			scroll, cursorLine, cursorColumn;
+	int			scroll, cursorLine, cursorColumn, timer;
 }Editor;
 
 
