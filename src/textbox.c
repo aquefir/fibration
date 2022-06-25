@@ -82,6 +82,28 @@ int printText(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWrap)
 	return 1;
 }
 
+int printSpace(TextBuilder* bd, TextBox* b, int len, int lineWrap, int colWrap){
+	for(int i = 0; i < len; i++){
+		int ix = (bd->line * b->w) + bd->column;
+		b->text[ix] = ' ';
+		b->bg  [ix] = bd->bg;
+		b->fg  [ix] = bd->fg;
+		b->icon[ix] = ICON_VOID;
+		
+		bd->column++;
+		if(bd->column >= b->w){
+			if(!colWrap) return 0;
+			bd->column = 0;
+			bd->line++;
+			if(bd->line >= b->h){
+				if(!lineWrap) return 0;
+				bd->line = 0;
+			}
+		}
+	}
+	return 1;
+}
+
 int printTextSize(TextBuilder* bd, TextBox* b, char* txt, int len, int lineWrap, int colWrap){
 	char* text = alloca(sizeof(char) * (len+1));
 	for(int  i = 0; i < len; i++) text[i] = txt[i];
@@ -349,5 +371,93 @@ void updateTextEntry(TextEntry* entry, SDL_Event e){
 		}
 	}
 }
+
+
+
+
+
+Document makeDocument(int size){
+	Document ret;
+	ret.lines  = malloc(sizeof(Line) * size);
+	ret.size   = size;
+	ret.fill   = 0;
+	return ret;
+}
+
+
+Editor makeEditor(Document doc){
+	Editor ret;
+	ret.doc    = doc;
+	ret.scroll = 0;
+	return ret;
+}
+
+void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
+	int linew = 0;
+	int lines = e->doc.fill;
+	while(lines){
+		linew++;
+		lines /= 10;
+	}
+
+	int  line = e->scroll;
+	for(int i = 0; i < b->h; i++){
+		if(line < e->doc.fill){
+			setTextColor(bd, 0x3f3f3f, 0xffffff);
+			printNumber(bd, b, line+1, linew, 1, 1);
+			bd->column++;
+			setTextColor(bd,        0, 0xffffff);
+			printTextSize(bd, b, e->doc.lines[line].text, e->doc.lines[line].len, 1, 1);
+			bd->line++;
+			bd->column = 0;
+			line++;
+		}else{
+			setTextColor(bd, 0x3f3f3f, 0xffffff);
+			printSpace(bd, b, linew, 1, 1);
+			bd->column++;
+			setTextColor(bd,        0, 0xffffff);
+			bd->line++;
+			bd->column = 0;
+			line++;
+		}
+	}
+}
+
+
+void growDocument(Document* doc, int size){
+	if(size > doc->size){
+		Line*   ls = doc->lines;
+		doc->lines = malloc(sizeof(Line) * size);
+		for(int  i = 0; i < doc->fill; i++) ls[i] = doc->lines[i];
+		doc->size  = size;
+		free(ls);
+	}
+}
+
+
+void textToDocument(Document* doc, char* text, int len){
+	int  line = 1;
+	for(int i = 0; i < len; i++){
+		if(text[i] == '\n'){
+			line++;
+		}
+	}
+	growDocument(doc, line * 2);
+	line = 0;
+	char*  ll = text;
+	int    lp = 0;
+	for(int i = 0; i < len; i++){
+		if(text[i] == '\n'){
+			doc->lines[line].text  = ll;
+			doc->lines[line].len   = i-lp;
+			doc->lines[line].flags = LF_READ_ONLY;
+			ll = &text[i+1];
+			lp = i+1;
+			line++;
+		}
+	}
+	doc->fill = line;
+}
+
 
 
