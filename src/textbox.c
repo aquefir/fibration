@@ -468,7 +468,7 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 			setTextColor(bd,        0, 0xffffff);
 			printTextSize(bd, b, e->doc.lines[line].text, e->doc.lines[line].len, 1, 1);
 			if((e->cursorLine == line) && ((e->timer / 16) & 1)){
-				int c = (e->cursorColumn >= e->doc.lines[line].len)? e->doc.lines[line].len : e->cursorColumn+1;
+				int c = (e->cursorColumn >= e->doc.lines[line].len)? e->doc.lines[line].len : e->cursorColumn;
 				int y =  lin + ((col + c) / b->w);
 				int x = (col + c) % b->w;
 				b->text[(y * b->w) + x] = 177;
@@ -624,6 +624,46 @@ void updateEditor(Editor* ed, SDL_Event e){
 				insertLine(&ed->doc, ed->cursorLine);
 				ed->cursorLine++;
 			}break;
+			case SDLK_LEFT        : {
+				ed->cursorColumn--;
+				if(ed->cursorColumn < 0){
+					ed->cursorLine--;
+					if(ed->cursorLine < 0){
+						ed->cursorLine   = 0;
+						ed->cursorColumn = 0;
+					}else{
+						ed->cursorColumn = ed->doc.lines[ed->cursorLine].len-1;
+					}
+				}
+			} break;
+			
+			case SDLK_RIGHT       : {
+				ed->cursorColumn++;
+				if(ed->cursorColumn >= ed->doc.lines[ed->cursorLine].len){
+					ed->cursorLine++;
+					if(ed->cursorLine >= ed->doc.fill){
+						ed->cursorLine   = ed->doc.fill-1;
+						ed->cursorColumn = ed->doc.lines[ed->doc.fill-1].len;
+					}
+				}
+			} break;
+			
+			case SDLK_UP          : {
+				ed->cursorLine--;
+				if(ed->cursorLine < 0){
+					ed->cursorLine   = 0;
+					ed->cursorColumn = 0;
+				}
+			}break;
+			
+			case SDLK_DOWN        : {
+				ed->cursorLine++;
+				if(ed->cursorColumn >= ed->doc.fill){
+					ed->cursorLine   = ed->doc.fill-1;
+					ed->cursorColumn = ed->doc.lines[ed->doc.fill-1].len;
+				}
+			}break;
+			
 			case SDLK_LSHIFT      :
 			case SDLK_RSHIFT      : {
 				ed->shift++;
