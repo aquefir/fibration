@@ -444,8 +444,14 @@ Document makeBlankDocument(int size){
 
 Editor makeEditor(Document doc){
 	Editor ret;
-	ret.doc    = doc;
-	ret.scroll = 0;
+	ret.doc          = doc;
+	ret.scroll       = 0;
+	ret.cursorLine   = 0;
+	ret.cursorColumn = 0;
+	ret.timer        = 0;
+	ret.alt          = 0;
+	ret.shift        = 0;
+	ret.ctrl         = 0;;
 	return ret;
 }
 
@@ -471,11 +477,11 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 				int c = (e->cursorColumn >= e->doc.lines[line].len)? e->doc.lines[line].len : e->cursorColumn;
 				int y =  lin + ((col + c) / b->w);
 				int x = (col + c) % b->w;
-				b->text[(y * b->w) + x] = 177;
+				if((x >= 0) && (x < b->w) && (y >= 0) && (y < b->h))
+					b->text[(y * b->w) + x] = 177;
 			}
 			bd->line++;
 			bd->column = 0;
-			line++;
 		}else{
 			setTextColor(bd, 0x3f3f3f, 0xffffff);
 			printSpace(bd, b, linew, 1, 1);
@@ -483,8 +489,8 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 			setTextColor(bd,        0, 0xffffff);
 			bd->line++;
 			bd->column = 0;
-			line++;
 		}
+		line++;
 	}
 }
 
@@ -537,15 +543,20 @@ void insertLine(Document* doc, int l){
 		free(ls);
 	}
 	
-	for(int i = doc->fill; i > l+1; i--)
+	for(int i = doc->fill; i > l-1; i--)
 		doc->lines[i] = doc->lines[i-1];
 	doc->fill++;
-	doc->lines[l+1] = (Line){
+	doc->lines[l] = (Line){
 		.text   = malloc(sizeof(char) * 512),
 		.len    = 0,
 		.cap    = 512,
 		.flags  = LF_NO_FLAGS
 	};
+	
+	printf("\n");
+	for(int i = 0; i < doc->fill; i++){
+		printf("%i : %p %i/%i\n", i, doc->lines[i].text, doc->lines[i].len, doc->lines[i].cap);
+	}
 }
 
 void insertChar(Document* doc, int l, int col, char c){
@@ -621,7 +632,7 @@ void updateEditor(Editor* ed, SDL_Event e){
 			case SDLK_SPACE       : { c = ' ' ; C = ' '; } break;
 			case SDLK_RETURN      : {
 				// insert line
-				insertLine(&ed->doc, ed->cursorLine);
+				insertLine(&ed->doc, ed->cursorLine+1);
 				ed->cursorLine++;
 			}break;
 			case SDLK_LEFT        : {
@@ -636,7 +647,6 @@ void updateEditor(Editor* ed, SDL_Event e){
 					}
 				}
 			} break;
-			
 			case SDLK_RIGHT       : {
 				ed->cursorColumn++;
 				if(ed->cursorColumn >= ed->doc.lines[ed->cursorLine].len){
@@ -647,7 +657,6 @@ void updateEditor(Editor* ed, SDL_Event e){
 					}
 				}
 			} break;
-			
 			case SDLK_UP          : {
 				ed->cursorLine--;
 				if(ed->cursorLine < 0){
@@ -655,15 +664,13 @@ void updateEditor(Editor* ed, SDL_Event e){
 					ed->cursorColumn = 0;
 				}
 			}break;
-			
 			case SDLK_DOWN        : {
 				ed->cursorLine++;
-				if(ed->cursorColumn >= ed->doc.fill){
+				if(ed->cursorLine >= ed->doc.fill){
 					ed->cursorLine   = ed->doc.fill-1;
 					ed->cursorColumn = ed->doc.lines[ed->doc.fill-1].len;
 				}
 			}break;
-			
 			case SDLK_LSHIFT      :
 			case SDLK_RSHIFT      : {
 				ed->shift++;

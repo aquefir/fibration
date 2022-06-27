@@ -57,7 +57,6 @@ int main(int ac, char** as){
 	g.font   = SDL_LoadBMP("font.bmp");
 	b        = makeTextBox(g.h/12, g.w/8, 0, 0);
 	
-	TextEntry entry = makeTextEntry();
 	Document    doc = makeBlankDocument(1024);
 	Editor   editor = makeEditor   (doc);
 	
