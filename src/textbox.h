@@ -44,13 +44,6 @@ typedef struct{
 }TextBuilder;
 
 
-typedef struct{
-	char	text[256];
-	int		shift, ctrl, alt, held, cursor;
-	char	latest, delta;
-}TextEntry;
-
-
 
 typedef enum{
 	LF_NO_FLAGS		= 0x0000,
@@ -105,9 +98,6 @@ void		resetTextBuilder(TextBuilder*);
 int 		printButton		(TextBuilder*, TextBox*, char*, int, int, uint32_t);
 void		drawTextBox		(Gfx*, TextBox*);
 void		flushTextBox	(TextBox*);
-
-TextEntry   makeTextEntry   ();
-void		updateTextEntry (TextEntry*, SDL_Event);
 
 
 #endif
