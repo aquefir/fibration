@@ -23,9 +23,12 @@ typedef struct{
 Rope* textToRope	(char*, int);
 void  printRope		(Rope*);
 int   ropeLineCount	(Rope*);
-Rope* ropeGetRange  (Rope*, int, int);
-void  ropeInsert    (Rope*, Rope*, int);
-void  ropeCutRange  (Rope*, int, int);
+int   ropeGetSize   (Rope*);
+int   ropeGotoLine  (Rope*, int);
+Rope* ropeCopyLine  (Rope*, int);
+void  ropeCutRange  (Rope*, int, int);		// Cut
+Rope* ropeCopyRange (Rope*, int, int);		// Copy
+void  ropePasteRange(Rope*, Rope*, int);	// Paste
 void  ropeAddChar   (Rope*, int, char);
 void  freeRope      (Rope*);
 

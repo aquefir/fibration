@@ -140,9 +140,115 @@ void printRope(Rope* rp){
 	}
 }
 
+
 int ropeLineCount(Rope* r){
 	return r->ll + r->rl;
 }
+
+
+
+int ropeGetSize(Rope* r){
+	return r->ls + r->rs;
+}
+
+
+int ropeGotoLine(Rope* r, int l){
+	// Recursively search for line #l
+	int    pre = 0;
+	Rope* head = r;
+	int   cont = 1;
+	while(cont){
+		/*
+			narrow in on range following ll and rl toward line #l
+		*/
+	}
+	
+	return 0;
+}
+
+
+Rope* ropeCopyLine(Rope* r, int l){
+	// Find line #l, copy its contents into a new rope
+	
+	int    pre = 0;
+	int   post = 0;
+	Rope* head = r;
+	char* line = NULL;
+	/*
+		Narrow in on range
+		Calculate line size
+		Copy line to buffer
+		Return textToRope(buffer)
+		Free buffer
+	*/
+	return NULL;
+}
+
+
+void  ropeCutRange(Rope* r, int start, int end){
+	// Remove rope contents between start and end
+	/*
+		Estimate amount of tree to be removed
+		Narrow in on range
+		Prune tree
+		Rebalance tree
+	*/
+}
+
+
+Rope* ropeCopyRange(Rope* r, int start, int end){
+	// Create a new rope with the contents between start and end
+	/*
+		Basically like ropeCopyLine, but using ls and rs instead of ll and rl
+	*/
+	return NULL;
+}
+
+
+void  ropePasteRange(Rope* r, Rope* p, int ix){
+	// Insert rope p into rope r at index ix
+	/*
+		Estimate new side of tree
+		Narrow in on location
+		Insert into tree
+		Rebalance tree
+	*/
+}
+
+
+void  ropeAddChar(Rope* r, int ix, char c){
+	// Insert char c into rope r at index ix
+	/*
+		Narrow in on index
+		Insert char into fragment
+		Create new fragment and rebalance tree if necessary
+	*/
+}
+
+
+void  freeRope(Rope* r){
+	if(r == NULL) return;
+	if(r->level == 1){
+		free(r->l);
+		free(r->r);
+	}else{
+		freeRope(r->l);
+		freeRope(r->r);
+		free(r->l);
+		free(r->r);
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
 
 
 
