@@ -54,6 +54,11 @@ Rope* textToRope(char* text, int len){
 		return ret;
 	}
 	
+	/*
+		The way in which this data structure is constructed is not very cache
+		friendly. It probably doesn't matter *too much*, but it would be nice
+		to fix that at some point. Would involve some more complex stack ops.
+	*/
 	int fill=l, refill=0;
 	Rope**  rs = (Rope**)ps;
 	for(int i  = 0; i < fill; i+=2){
@@ -134,6 +139,14 @@ void printRope(Rope* rp){
 		printRope(r);
 	}
 }
+
+int ropeLineCount(Rope* r){
+	return r->ll + r->rl;
+}
+
+
+
+
 
 
 
