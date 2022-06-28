@@ -2,7 +2,24 @@
 #define __TEXT_HEADER__
 
 
+#include "stdint.h"
+
 #include "textbox.h"
+
+
+static const int FRAGSIZE = 1024;
+
+typedef struct{
+	char	text[1024];
+	int16_t	fill;
+}Frag;
+
+typedef struct{
+	void	*l, *r;
+	int		ls, rs, ll, rl, level;
+}Rope;
+
+
 
 
 
