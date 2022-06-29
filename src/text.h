@@ -16,7 +16,7 @@ typedef struct{
 
 typedef struct{
 	void	*l, *r;
-	int		ls, rs, ll, rl, level;
+	int		ls, rs, ll, rl, level, fragct;
 }Rope;
 
 
@@ -24,6 +24,7 @@ Rope* textToRope	(char*, int);
 void  printRope		(Rope*);
 int   ropeLineCount	(Rope*);
 int   ropeGetSize   (Rope*);
+Rope* rebalanceRope (Rope*);
 int   ropeGotoLine  (Rope*, int);
 Rope* ropeCopyLine  (Rope*, int);
 void  ropeCutRange  (Rope*, int, int);		// Cut

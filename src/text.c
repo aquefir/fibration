@@ -44,12 +44,14 @@ Rope* textToRope(char* text, int len){
 	Rope* ret = NULL;
 	if(l == 1){
 		ret = malloc(sizeof(Rope));
-		ret->l  = fs[0];
-		ret->r  = NULL;
-		ret->ls = fs[0]->fill;
-		ret->rs = 0;
-		ret->ll = fragLines(fs[0]);
-		ret->rl = 0;
+		ret->l      = fs[0];
+		ret->r      = NULL;
+		ret->ls     = fs[0]->fill;
+		ret->rs     = 0;
+		ret->ll     = fragLines(fs[0]);
+		ret->rl     = 0;
+		ret->level  = 1;
+		ret->fragct = 0;
 		free(fs);
 		return ret;
 	}
@@ -67,13 +69,15 @@ Rope* textToRope(char* text, int len){
 		r->ls      = fs[i  ]->fill;
 		r->ll      = fragLines(fs[i  ]);
 		if(i+1 < fill){
-			r->r   = fs[i+1];
-			r->rs  = fs[i+1]->fill;
-			r->rl  = fragLines(fs[i+1]);
+			r->r      = fs[i+1];
+			r->rs     = fs[i+1]->fill;
+			r->rl     = fragLines(fs[i+1]);
+			r->fragct = 2;
 		}else{
-			r->r   = NULL;
-			r->rs  = 0;
-			r->rl  = 0;
+			r->r      = NULL;
+			r->rs     = 0;
+			r->rl     = 0;
+			r->fragct = 1;
 		}
 		r->level   = 1;
 		rs[refill] = r;
@@ -94,11 +98,13 @@ Rope* textToRope(char* text, int len){
 			r->l       = rs[i  ];
 			r->ls      = rs[i  ]->ls + rs[i  ]->rs;
 			r->ll      = rs[i  ]->ll + rs[i+1]->rl;
+			r->fragct  = rs[i  ]->fragct;
 			if(i+1 < fill){
 				r->r     = rs[i+1];
 				r->rs    = rs[i+1]->ls + rs[i+1]->rs;
 				r->rl    = rs[i+1]->ll + rs[i+1]->rl;
 				r->level = (rs[i]->level > rs[i+1]->level)? rs[i]->level+1 : rs[i+1]->level+1;
+				r->fragct= r->fragct + rs[i+1]->fragct;
 			}else{
 				r->r     = NULL;
 				r->rs    = 0;
@@ -149,6 +155,11 @@ int ropeLineCount(Rope* r){
 
 int ropeGetSize(Rope* r){
 	return r->ls + r->rs;
+}
+
+
+Rope* rebalanceRope(Rope* r){
+	return r;
 }
 
 
