@@ -125,18 +125,21 @@ Rope* textToRope(char* text, int len){
 }
 
 
+void printFrag(Frag* f){
+	char* text = alloca(sizeof(char) * (FRAGSIZE+1));
+	for(int i = 0; i < f->fill; i++) text[i] = f->text[i];
+	text[f->fill] = 0;
+	printf("%s", text);
+}
+
+
 void printRope(Rope* rp){
 	if(rp == NULL) return;
 	if(rp->level == 1){
-		char* text = alloca(sizeof(char) * (FRAGSIZE+1));
 		Frag* l = rp->l;
 		Frag* r = rp->r;
-		for(int i = 0; i < l->fill; i++) text[i] = l->text[i];
-		text[l->fill] = 0;
-		printf("%s", text);
-		for(int i = 0; i < r->fill; i++) text[i] = r->text[i];
-		text[r->fill] = 0;
-		printf("%s", text);
+		printFrag(l);
+		printFrag(r);
 	}else{
 		Rope *l, *r;
 		l = rp->l;
@@ -148,7 +151,7 @@ void printRope(Rope* rp){
 
 
 int ropeLineCount(Rope* r){
-	return r->ll + r->rl;
+	return r->ll + r->rl + 1;
 }
 
 
@@ -163,18 +166,63 @@ Rope* rebalanceRope(Rope* r){
 }
 
 
-int ropeGotoLine(Rope* r, int l){
-	// Recursively search for line #l
-	int    pre = 0;
-	Rope* head = r;
-	int   cont = 1;
-	while(cont){
-		/*
-			narrow in on range following ll and rl toward line #l
-		*/
+void printRopeNode(Rope* r, int pad){
+	leftpad(pad);
+	if(r == NULL){
+		printf("<NIL>\n");
+	}else if(r->level == 1){
+		Frag* fl = r->l;
+		Frag* fr = r->r;
+		printf("<%i || %i, %i | %i, %i>\n", r->level, r->ll, r->rl, r->ls, r->rs);
+		leftpad(pad+1); printFrag(fl); printf("\n");
+		leftpad(pad+1); printFrag(fr); printf("\n");
+	}else{
+		printf("<%i || %i, %i | %i, %i>\n", r->level, r->ll, r->rl, r->ls, r->rs);
+		printRopeNode(r->l, pad+1);
+		printRopeNode(r->r, pad+1);
 	}
-	
-	return 0;
+}
+
+
+int ropeLineIndex(Rope* r, int l){
+	// Recursively search for line #l
+	int   line = 0;
+	int  index = 0;
+	Rope* head = r;
+	if(l ==                0) return  0;
+	if(l >= ropeLineCount(r)) return -1;
+	if(l <                 0) return -1;
+	while(head->level > 1){
+		if(l <= head->ll+line){
+			head   = head->l;
+		}else{
+			line  += head->ll;
+			index += head->ls;
+			head   = head->r;
+		}
+	}
+
+	Frag* fl = head->l;
+	Frag* fr = head->r;
+	if(l <= head->ll+line){
+		for(int i = 0; i < fl->fill; i++){
+			if((fl->text[i] == '\n') || (fl->text[i] == '\v')){
+				line++;
+				if(line == l) return index + i;;
+			}
+		}
+	}else{
+		index += head->ls;
+		line  += head->ll;
+		for(int i = 0; i < fl->fill; i++){
+			if((fr->text[i] == '\n') || (fr->text[i] == '\v')){
+				line++;
+				if(line == l) return index + i;
+			}
+		}
+	}
+
+	return index;
 }
 
 

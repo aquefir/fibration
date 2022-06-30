@@ -7,10 +7,10 @@
 #include "textbox.h"
 
 
-static const int FRAGSIZE = 16;
+static const int FRAGSIZE = 32;
 
 typedef struct{
-	char	text[16];
+	char	text[32];
 	int16_t	fill;
 }Frag;
 
@@ -25,13 +25,14 @@ void  printRope		(Rope*);
 int   ropeLineCount	(Rope*);
 int   ropeGetSize   (Rope*);
 Rope* rebalanceRope (Rope*);
-int   ropeGotoLine  (Rope*, int);
+int   ropeLineIndex (Rope*, int);
 Rope* ropeCopyLine  (Rope*, int);
 void  ropeCutRange  (Rope*, int, int);		// Cut
 Rope* ropeCopyRange (Rope*, int, int);		// Copy
 void  ropePasteRange(Rope*, Rope*, int);	// Paste
 void  ropeAddChar   (Rope*, int, char);
 void  freeRope      (Rope*);
+void  printRopeNode (Rope*, int);
 
 
 
