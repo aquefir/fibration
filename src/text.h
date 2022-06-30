@@ -20,7 +20,7 @@ typedef struct{
 }Rope;
 
 
-Rope* textToRope	(char*, int);
+Rope* textToRope	(char*, int, int);
 void  printRope		(Rope*);
 int   ropeLineCount	(Rope*);
 int   ropeGetSize   (Rope*);

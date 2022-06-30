@@ -18,24 +18,27 @@ int fragLines(Frag* f){
 }
 
 
-Rope* textToRope(char* text, int len){
+Rope* textToRope(char* text, int len, int pad){
 	uint64_t l = len;
 	int  depth = 64-__builtin_clzl(l);
 	l		   = (len / FRAGSIZE) + ((len % FRAGSIZE) != 0);
 	l          = (l + 1) & ~1l;	// Make even
+	if(pad) l *= 2;
 	void**  ps = malloc(sizeof(void*) * l);
 	Frag**  fs = (Frag**)ps;
 	int     ix = 0;
+	
+	int   size = pad? FRAGSIZE/2 : FRAGSIZE;
 	for(int i  = 0; i < l; i++){
 		fs[i]  = malloc(sizeof(Frag ) * l);
-		if(ix + FRAGSIZE <= len){
-			for(int j = 0; j < FRAGSIZE; j++) fs[i]->text[j] = text[ix+j];
-			ix    += FRAGSIZE;
-			fs[i]->fill = FRAGSIZE;
+		if(ix + size <= len){
+			for(int j = 0; j < size; j++) fs[i]->text[j] = text[ix+j];
+			ix    += size;
+			fs[i]->fill = size;
 		}else if(ix <= len){
 			for(int j = 0; j < len-ix; j++) fs[i]->text[j] = text[ix+j];
 			fs[i]->fill = len-ix;
-			ix    += FRAGSIZE;
+			ix    += size;
 		}else{
 			fs[i]->fill = 0;
 		}
