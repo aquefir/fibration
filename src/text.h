@@ -7,10 +7,10 @@
 #include "textbox.h"
 
 
-static const int FRAGSIZE = 1024;
+static const int FRAGSIZE = 16;
 
 typedef struct{
-	char	text[1024];
+	char	text[16];
 	int16_t	fill;
 }Frag;
 

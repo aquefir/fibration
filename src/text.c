@@ -13,7 +13,7 @@
 
 int fragLines(Frag* f){
 	int ct = 0;
-	for(int i = 0; i < FRAGSIZE; i++) ct += ((f->text[i] == '\n') || (f->text[i] == '\v'));
+	for(int i = 0; i < f->fill; i++) ct += ((f->text[i] == '\n') || (f->text[i] == '\v'));
 	return ct;
 }
 
@@ -97,7 +97,7 @@ Rope* textToRope(char* text, int len){
 			Rope*    r = malloc(sizeof(Rope));
 			r->l       = rs[i  ];
 			r->ls      = rs[i  ]->ls + rs[i  ]->rs;
-			r->ll      = rs[i  ]->ll + rs[i+1]->rl;
+			r->ll      = rs[i  ]->ll + rs[i  ]->rl;
 			r->fragct  = rs[i  ]->fragct;
 			if(i+1 < fill){
 				r->r     = rs[i+1];
@@ -128,7 +128,7 @@ Rope* textToRope(char* text, int len){
 void printRope(Rope* rp){
 	if(rp == NULL) return;
 	if(rp->level == 1){
-		char text[17];
+		char* text = alloca(sizeof(char) * (FRAGSIZE+1));
 		Frag* l = rp->l;
 		Frag* r = rp->r;
 		for(int i = 0; i < l->fill; i++) text[i] = l->text[i];
