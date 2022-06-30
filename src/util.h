@@ -12,7 +12,7 @@ uint64_t rngseed    (uint64_t, uint64_t);
 int      loadFile   (char*, char**, int64_t*);
 uint64_t hashString (char*);
 uint64_t hashStrSize(char*, int);
-
+void     leftpad    (int);
 
 
 #endif

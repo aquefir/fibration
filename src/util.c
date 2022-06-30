@@ -81,3 +81,8 @@ uint64_t hashStrSize(char* text, int len){
 	ret = ret? ret : len;
 	return ret;
 }
+
+
+void leftpad(int pad){
+	for(int i = 0; i < pad; i++) printf("  ");
+}
