@@ -302,7 +302,29 @@ int ropeLineIndex(Rope* r, int l){
 
 
 char* ropeFlatRange(Rope* r, int start, int end){
-	return NULL;
+	if(start <             0 ) return NULL;
+	if(end   > ropeGetSize(r)) return NULL;
+	if(start >=           end) return NULL;
+	
+	
+	RopeIterator iter; ropeIterMake(&iter);
+	if(!ropeIterFind(r, &iter, start)) return NULL;
+	char* ret = malloc(sizeof(char) * (end-start));
+	int    ix = 0;
+	int  size = end - start;
+	int  skip = start - iter.index;
+	Frag*   f = getIterFrag(&iter);
+	for(int i = skip; i < f->fill; i++){ ret[ix] = f->text[i]; ix++; }
+	while(ix < size){
+		if(!ropeIterNext(r, &iter)){ free(ret); return NULL; }
+		Frag* f = getIterFrag(&iter);
+		for(int i = 0; (i < f->fill) && (ix < size); i++){
+			ret[ix] = f->text[i];
+			ix++;
+		}
+	}
+	
+	return ret;
 }
 
 
