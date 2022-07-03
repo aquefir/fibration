@@ -25,14 +25,13 @@ int ropeIterFind(Rope* rp, RopeIterator* iter, int ix){
 	iter->stk[0] = rp;
 	
 	Rope*   head = rp;
-	if(ix ==               0) return  0;
-	if(ix >= ropeGetSize(rp)) return -1;
-	if(ix <                0) return -1;
+	if(ix >= ropeGetSize(rp)) return  0;
+	if(ix <                0) return  0;
 	while(head->level > 1){
 		if(iter->depth >= 31) return 0;		// path longer than expected, tree needs to be rebalanced
 	
 		if(ix <= head->ls + iter->index){
-			head                   = head->r;
+			head                   = head->l;
 			iter->depth           += 1;
 			iter->stk[iter->depth] = head;
 			iter->path             = (iter->path << 1);
@@ -45,8 +44,6 @@ int ropeIterFind(Rope* rp, RopeIterator* iter, int ix){
 			iter->path             = (iter->path << 1) | 1;
 		}
 	}
-	Frag* fl = head->l;
-	Frag* fr = head->r;
 	if(ix <= head->ls + iter->index){
 		iter->depth++;
 		iter->path = (iter->path << 1);
@@ -57,6 +54,16 @@ int ropeIterFind(Rope* rp, RopeIterator* iter, int ix){
 		iter->path   = (iter->path << 1) | 1;
 	}
 	return 1;
+}
+
+
+Frag* getIterFrag(RopeIterator* iter){
+	if(iter->depth <= 0) return NULL;
+	if(iter->path & 1){
+		return iter->stk[iter->depth-1]->r;
+	}else{
+		return iter->stk[iter->depth-1]->l;
+	}
 }
 
 

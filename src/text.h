@@ -29,9 +29,11 @@ typedef struct{
 void  ropeIterMake  (RopeIterator*);
 int   ropeIterFind  (Rope*, RopeIterator*, int);
 int   ropeIterNext  (Rope*, RopeIterator*);
+Frag* getIterFrag   (RopeIterator*);
 
 Rope* textToRope	(char*, int, int);
 void  printRope		(Rope*);
+void  printFrag     (Frag*);
 int   ropeLineCount	(Rope*);
 int   ropeGetSize   (Rope*);
 Rope* rebalanceRope (Rope*);
