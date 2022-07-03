@@ -19,6 +19,16 @@ typedef struct{
 	int		ls, rs, ll, rl, level, fragct;
 }Rope;
 
+typedef struct{
+	Rope*		stk[32];
+	uint32_t	path;
+	int			depth, index, line;
+}RopeIterator;
+
+
+void  ropeIterMake  (RopeIterator*);
+int   ropeIterFind  (Rope*, RopeIterator*, int);
+int   ropeIterNext  (Rope*, RopeIterator*);
 
 Rope* textToRope	(char*, int, int);
 void  printRope		(Rope*);
@@ -26,6 +36,7 @@ int   ropeLineCount	(Rope*);
 int   ropeGetSize   (Rope*);
 Rope* rebalanceRope (Rope*);
 int   ropeLineIndex (Rope*, int);
+char* ropeFlatRange (Rope*, int, int);
 Rope* ropeCopyLine  (Rope*, int);
 void  ropeCutRange  (Rope*, int, int);		// Cut
 Rope* ropeCopyRange (Rope*, int, int);		// Copy

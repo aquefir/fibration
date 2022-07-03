@@ -9,6 +9,68 @@
 
 
 
+void ropeIterMake(RopeIterator* iter){
+	iter->path  = 0;
+	iter->depth = 0;
+	iter->index = 0;
+	iter->line  = 0;
+}
+
+
+int ropeIterFind(Rope* rp, RopeIterator* iter, int ix){
+	iter->  path = 0;
+	iter-> depth = 0;
+	iter-> index = 0;
+	iter->  line = 0;
+	iter->stk[0] = rp;
+	
+	Rope*   head = rp;
+	if(ix ==               0) return  0;
+	if(ix >= ropeGetSize(rp)) return -1;
+	if(ix <                0) return -1;
+	while(head->level > 1){
+		if(iter->depth >= 31) return 0;		// path longer than expected, tree needs to be rebalanced
+	
+		if(ix <= head->ls + iter->index){
+			head                   = head->r;
+			iter->depth           += 1;
+			iter->stk[iter->depth] = head;
+			iter->path             = (iter->path << 1);
+		}else{
+			iter->line            += head->ll;
+			iter->index           += head->ls;
+			head                   = head->r;
+			iter->depth           += 1;
+			iter->stk[iter->depth] = head;
+			iter->path             = (iter->path << 1) | 1;
+		}
+	}
+	Frag* fl = head->l;
+	Frag* fr = head->r;
+	if(ix <= head->ls + iter->index){
+		iter->depth++;
+		iter->path = (iter->path << 1);
+	}else{
+		iter->index += head->ls;
+		iter->line  += head->ll;
+		iter->depth++;
+		iter->path   = (iter->path << 1) | 1;
+	}
+	return 1;
+}
+
+
+int ropeIterNext(Rope* rp, RopeIterator* iter){
+	if(iter->depth == 0) return 0;
+	if(iter->index  < 0) return 0;
+	/*
+		figure out the next location to rewind to
+		some bitwise ops on path should be helpful
+	*/
+	return 0;
+}
+
+
 
 
 int fragLines(Frag* f){
@@ -226,6 +288,11 @@ int ropeLineIndex(Rope* r, int l){
 	}
 
 	return index;
+}
+
+
+char* ropeFlatRange(Rope* r, int start, int end){
+	return NULL;
 }
 
 
