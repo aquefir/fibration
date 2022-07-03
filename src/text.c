@@ -68,13 +68,16 @@ Frag* getIterFrag(RopeIterator* iter){
 
 
 int ropeIterNext(Rope* rp, RopeIterator* iter){
-	if(iter->depth == 0) return 0;
-	if(iter->index  < 0) return 0;
-	/*
-		figure out the next location to rewind to
-		some bitwise ops on path should be helpful
-	*/
-	return 0;
+	// This isn't a perfectly ideal approach, but it's good enough for now.
+	Frag* f;
+	if(iter->path & 1){
+		f = iter->stk[iter->depth-1]->r;
+	}else{
+		f = iter->stk[iter->depth-1]->l;
+	}
+	
+	int ix = iter->index + f->fill + 1;
+	return ropeIterFind(rp, iter, ix);
 }
 
 
