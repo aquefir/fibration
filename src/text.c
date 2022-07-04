@@ -328,21 +328,13 @@ char* ropeFlatRange(Rope* r, int start, int end){
 }
 
 
-Rope* ropeCopyLine(Rope* r, int l){
-	// Find line #l, copy its contents into a new rope
-	
-	int    pre = 0;
-	int   post = 0;
-	Rope* head = r;
-	char* line = NULL;
-	/*
-		Narrow in on range
-		Calculate line size
-		Copy line to buffer
-		Return textToRope(buffer)
-		Free buffer
-	*/
-	return NULL;
+int ropeCopyLine(Rope* r, int l, char** text){
+	int ls  = ropeLineCount(r);
+	int l0  = ropeLineIndex(r, l  );
+	int l1  = (l0+1 >= ls)? ropeGetSize(r) : ropeLineIndex(r, l+1);
+	int len = l1 - l0;
+	*text   = ropeFlatRange(r, l0, l1);
+	return len;
 }
 
 
@@ -358,20 +350,21 @@ void  ropeCutRange(Rope* r, int start, int end){
 
 
 Rope* ropeCopyRange(Rope* r, int start, int end){
-	// Create a new rope with the contents between start and end
-	/*
-		Basically like ropeCopyLine, but using ls and rs instead of ll and rl
-	*/
-	return NULL;
+	char* txt = ropeFlatRange(r, start, end);
+	if(txt == NULL) return NULL;
+	
+	Rope* ret = textToRope(txt, end-start, 1);
+	free(txt);
+	return ret;
 }
 
 
 void  ropePasteRange(Rope* r, Rope* p, int ix){
 	// Insert rope p into rope r at index ix
 	/*
-		Estimate new side of tree
-		Narrow in on location
-		Insert into tree
+		Split tree at ix -> A, B
+		Concat A, P -> C
+		Concat C, B -> R
 		Rebalance tree
 	*/
 }

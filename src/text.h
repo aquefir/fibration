@@ -39,7 +39,7 @@ int   ropeGetSize   (Rope*);
 Rope* rebalanceRope (Rope*);
 int   ropeLineIndex (Rope*, int);
 char* ropeFlatRange (Rope*, int, int);
-Rope* ropeCopyLine  (Rope*, int);
+int   ropeCopyLine  (Rope*, int, char**);
 void  ropeCutRange  (Rope*, int, int);		// Cut
 Rope* ropeCopyRange (Rope*, int, int);		// Copy
 void  ropePasteRange(Rope*, Rope*, int);	// Paste
