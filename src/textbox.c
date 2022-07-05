@@ -346,6 +346,7 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 		linew++;
 		lines /= 10;
 	}
+	lines = ropeLineCount(e->doc);
 
 	int  line = e->scroll;
 	for(int i = 0; i < b->h; i++){
