@@ -2,6 +2,7 @@
 #include "string.h"
 #include "stdio.h"
 #include "assert.h"
+#include "string.h"
 
 #include "SDL2/SDL.h"
 
@@ -38,6 +39,48 @@
 
 
 int main(int ac, char** as){
+	char* tx =
+"all the snow has turned to water.\n\
+christmas days have come and gone.\n\
+broken toys and faded colors\n\
+are all that's left to linger on.\n\
+i hate graveyards and old pawn shops\n\
+for they always bring me tears\n\
+i can't forgive the way they robbed me\n\
+of my childhood souvenirs.";
+	Rope* rp;
+	{
+		
+		rp = textToRope(tx, strlen(tx), 1);
+		printf("%i, %i, %lu\n", ropeLineCount(rp), ropeGetSize(rp), strlen(tx));
+		printRopeNode(rp, 0);
+		printf("\n");
+		
+		int ln = 0;
+		for(int i = 0; i < strlen(tx); i++){
+			if(tx[i] == '\n'){ ln++; printf("%i %i\n", ln, i); }
+		}
+		
+		for(int i = 0; i < 8; i++)
+			printf("%i ", ropeLineIndex(rp, i));
+		printf("\n");
+		
+		RopeIterator iter; ropeIterMake(&iter);
+		ropeIterFind(rp, &iter, 0);
+		for(int i = 0; i < 16; i++){
+			if(ropeIterNext(rp, &iter)){
+				printf("@ %i: ", i);
+				printFrag(getIterFrag(&iter));
+				printf(" [@%i]\n", iter.index);
+			}else{
+				printf("ITER ERROR\n");
+			}
+		}
+		
+		char* txt = ropeFlatRange(rp, 33, 97);
+		printf("%s\n", txt);
+	}
+
 	Gfx g;
 	int cont = 1;
 	TextBox b;
@@ -58,9 +101,11 @@ int main(int ac, char** as){
 	b        = makeTextBox(g.h/12, g.w/8, 0, 0);
 	
 	Document    doc = makeBlankDocument(1024);
-	Editor   editor = makeEditor   (doc);
+	Editor   editor = makeEditor(rp);
 	
 	while(cont){
+		int docSize = ropeLineCount(editor.doc);
+	
 		SDL_Event e;
 		while(SDL_PollEvent(&e)){
 			if(e.type == SDL_QUIT) cont = 0;
@@ -87,8 +132,8 @@ int main(int ac, char** as){
 				editor.scroll = (editor.scroll < 0)
 					? 0
 					: editor.scroll;
-				editor.scroll = (editor.scroll > editor.doc.fill)
-					? editor.doc.fill
+				editor.scroll = (editor.scroll > docSize)
+					? docSize
 					: editor.scroll;
 			}
 			

@@ -1,5 +1,6 @@
 #include "stdlib.h"
 #include "stdint.h"
+#include "stdio.h"
 
 #include "text.h"
 #include "util.h"

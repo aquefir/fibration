@@ -4,8 +4,6 @@
 
 #include "stdint.h"
 
-#include "textbox.h"
-
 
 static const int FRAGSIZE = 32;
 

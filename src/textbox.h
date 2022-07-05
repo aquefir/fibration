@@ -6,6 +6,8 @@
 #include "stdio.h"
 #include "assert.h"
 
+#include "text.h"
+
 #include "SDL2/SDL.h"
 
 
@@ -68,7 +70,7 @@ typedef struct{
 }Document;
 
 typedef struct{
-	Document	doc;
+	Rope*		doc;
 	int			scroll, cursorLine, cursorColumn, timer;
 	char		alt, shift, ctrl;
 }Editor;
@@ -78,7 +80,7 @@ typedef struct{
 
 Document makeDocument		(int);
 Document makeBlankDocument	(int);
-Editor   makeEditor  		(Document);
+Editor   makeEditor  		(Rope*);
 void     drawEditor  		(TextBuilder*, TextBox*, Editor*);
 void	 growDocument		(Document*, int);
 void	 textToDocument		(Document*, char*, int);
