@@ -284,7 +284,7 @@ int ropeLineIndex(Rope* r, int l){
 		for(int i = 0; i < fl->fill; i++){
 			if((fl->text[i] == '\n') || (fl->text[i] == '\v')){
 				line++;
-				if(line == l) return index + i;;
+				if(line == l) return index + i + 1;
 			}
 		}
 	}else{
@@ -293,7 +293,7 @@ int ropeLineIndex(Rope* r, int l){
 		for(int i = 0; i < fl->fill; i++){
 			if((fr->text[i] == '\n') || (fr->text[i] == '\v')){
 				line++;
-				if(line == l) return index + i;
+				if(line == l) return index + i + 1;
 			}
 		}
 	}
@@ -331,10 +331,11 @@ char* ropeFlatRange(Rope* r, int start, int end){
 
 int ropeCopyLine(Rope* r, int l, char** text){
 	int ls  = ropeLineCount(r);
-	int l0  = ropeLineIndex(r, l  );
-	int l1  = (l0+1 >= ls)? ropeGetSize(r) : ropeLineIndex(r, l+1);
+	int l0  = ropeLineIndex(r, l);
+	int l1  = (l+1 >= ls)? ropeGetSize(r) : ropeLineIndex(r, l+1);
 	int len = l1 - l0;
 	*text   = ropeFlatRange(r, l0, l1);
+	if((*text)[len-1] == '\n') len--;
 	return len;
 }
 
