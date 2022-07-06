@@ -335,7 +335,6 @@ int ropeCopyLine(Rope* r, int l, char** text){
 	int l1  = (l+1 >= ls)? ropeGetSize(r) : ropeLineIndex(r, l+1);
 	int len = l1 - l0;
 	*text   = ropeFlatRange(r, l0, l1);
-	if((*text)[len-1] == '\n') len--;
 	return len;
 }
 
@@ -379,6 +378,34 @@ void  ropeAddChar(Rope* r, int ix, char c){
 		Insert char into fragment
 		Create new fragment and rebalance tree if necessary
 	*/
+	RopeIterator iter;
+	if(!ropeIterFind(r, &iter, ix)) return;	// Fix this later
+	Frag* f = getIterFrag(&iter);
+	int offset = ix - iter.index;
+	if(f->fill+1 >= FRAGSIZE){
+		// This might get a little tricky
+	}
+	
+	for(int i = f->fill; i > offset; i--)
+		f->text[i] = f->text[i-1];
+	f->text[offset] = c;
+	f->fill++;
+	
+	int     level = 1;
+	uint32_t path = iter.path >> 1;
+	for(int i = iter.depth-1; i >= 0; i--){
+		// r->stk[i].ls / .rs should be updated
+		if(path & 1){
+			iter.stk[i]->rs++;
+		}else{
+			iter.stk[i]->ls++;
+		}
+		path >>= 1;
+		iter.stk[i]->level = (iter.stk[i]->level > level)? iter.stk[i]->level : level;
+		level++;
+	}
+	
+	// TODO: split fragment and rebalance if overflow
 }
 
 

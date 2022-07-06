@@ -359,6 +359,7 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 			setTextColor(bd,        0, 0xffffff);
 			char* ltext;
 			int llen = ropeCopyLine(e->doc, line, &ltext);
+			if(ltext[llen-1] == '\n') llen--;
 			printTextSize(bd, b, ltext, llen, 1, 1);
 			if((e->cursorLine == line) && ((e->timer / 16) & 1)){
 				int c = (e->cursorColumn >= llen)? llen : e->cursorColumn;
@@ -580,10 +581,12 @@ void updateEditor(Editor* ed, SDL_Event e){
 		if(c){
 			if(ed->shift){
 				// insert C
-				//insertChar(&ed->doc, ed->cursorLine, ed->cursorColumn, C);
+				int ix = ropeLineIndex(ed->doc, ed->cursorLine) + ed->cursorColumn;
+				ropeAddChar(ed->doc, ix, C);
 			}else{
 				// insert c
-				//insertChar(&ed->doc, ed->cursorLine, ed->cursorColumn, c);
+				int ix = ropeLineIndex(ed->doc, ed->cursorLine) + ed->cursorColumn;
+				ropeAddChar(ed->doc, ix, c);
 			}
 			ed->cursorColumn++;
 		}
