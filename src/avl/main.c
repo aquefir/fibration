@@ -1,164 +1,259 @@
-#include "stdlib.h"
 #include "stdint.h"
+#include "stdlib.h"
+#include "string.h"
 #include "stdio.h"
 
-
+/*
+	Goals:
+	* good cache locality
+	* fast insertion
+	* fast deletion
+	* fast line/character indexing
+	* fast iteration
+*/
+static const int FRAGSIZE = 32;
 typedef struct{
-	void *l, *r;
-	int size;
-	int val;
-}Node;
-
-typedef struct{
-	Node* root;
-}AVL;
+	char text[32];
+	void *last, *next;
+	int  linect, fill;
+}Frag;
 
 
-int getBalance(Node* n){
-	int l = (n->l == NULL)? 0 : ((Node*)n->l)->size;
-	int r = (n->r == NULL)? 0 : ((Node*)n->r)->size;
-	return l - r;
+
+
+
+void printTextTab(Frag* f){
+	Frag* h = f;
+	while(h != NULL){
+		char text[1025];
+		for(int i = 0; i < h->fill; i++) text[i] = h->text[i];
+		text[h->fill] = 0;
+		printf("%s", text);
+		h = h->next;
+	}
 }
 
-int recalcSize(Node* n){
-	int l = (n->l == NULL)? 0 : ((Node*)n->l)->size;
-	int r = (n->r == NULL)? 0 : ((Node*)n->r)->size;
-	return l + r;
+void printTextTabDebug(Frag* f){
+	Frag* h = f;
+	int   n = 0;
+	while(h != NULL){
+		char text[1025];
+		for(int i = 0; i < h->fill; i++) text[i] = h->text[i];
+		text[h->fill] = 0;
+		printf("[%i: %i %i] %s\n", n, h->fill, h->linect, text);
+		h = h->next;
+		n++;
+	}
 }
 
+Frag* textToTab(char* text, int len, int pad){
+	if(len < 0) return NULL;
+	
+	int fill = pad? FRAGSIZE/2 : FRAGSIZE;
+	Frag*  f = malloc(sizeof(Frag));
+	Frag*  h = f;
+	*f       = (Frag){.last=NULL, .next=NULL, .fill=0, .linect=0};
+	int lnct = 0;
+	for(int i = 0; i < len; i++){
+		h->text[h->fill] = text[i];
+		if((text[i] == '\n') || (text[i] == '\v')) h->linect++;
+		h->fill++;
+		if(h->fill >= fill){
+			Frag* n = malloc(sizeof(Frag));
+			*n      = (Frag){.last=h, .next=NULL, .fill=0, .linect=0};
+			h->next = n;
+			h       = n;
+		}
+	}
+	return f;
+}
 
-void insertAVL(AVL* t, int x){
-	if(t->root == NULL){
-		t->root       = malloc(sizeof(Node));
-		t->root->l    = NULL;
-		t->root->r    = NULL;
-		t->root->size = 1;
-		t->root->val  = x;
-	}else{
-		Node* path[128];	// This should be much larger than is necessary
-		Node* head = t->root;
-		int   cont = 1, depth = 0;
-		while(cont){
-			path[depth] = head;
-			depth++;
-			if      (x == head->val){
-				return;
-			}else if(x <  head->val){
-				if(head->l == NULL){
-					cont = 0;
-				}else{
-					head = head->l;
+Frag* optimizeTab(Frag* f){
+	Frag* r = f;
+	Frag* h = f;
+	Frag* l = NULL;
+	while(h != NULL){
+		if(l != NULL){
+			if((l->fill + h->fill) < ((FRAGSIZE * 3)/4)){
+				l->linect += h->linect;
+				for(int i = 0; i < h->fill; i++){
+					l->text[l->fill] = h->text[i];
+					l->fill++;
 				}
+				l->next = h->next;
+				if(l->next != NULL) ((Frag*)l->next)->last = l;
+				free(h);
+				h = l;
+			}
+		}
+		l = h;
+		h = h->next;
+	}
+	return r;
+}
+
+Frag* breakFrag(Frag* a, int ix){
+	if(ix <        0) return a;
+	if(a  ==    NULL) return a;
+	if(ix >= a->fill) return a;
+	Frag* f = malloc(sizeof(Frag));
+	*f      = (Frag){.last=a, .next=a->next, .linect=0, .fill=0};
+	a->next = f;
+	for(int i = ix; i < a->fill; i++){
+		f->text[i-ix] = a->text[i];
+		if((a->text[ix] == '\n') || (a->text[ix] == '\v')){
+			f->linect++;
+			a->linect--;
+		}
+	}
+	f->fill = a->fill-ix;
+	a->fill = ix;
+	return a;
+}
+
+
+Frag* concatTab(Frag* a, Frag* b){
+	if(a == NULL) return b;
+	if(b == NULL) return a;
+	Frag* f = a;
+	while(f->next != NULL) f = f->next;
+	f->next = b;
+	b->last = f;
+	return a;
+}
+
+Frag* splitTab(Frag* a, int split){
+	if(split < 0) return a;
+	int  ix = 0;
+	Frag* h = a;
+	while((ix < split) && (h != NULL)){
+		ix += h->fill;
+		if(ix > split){
+			breakFrag(h, h->fill-(ix-split));
+		}
+		h = h->next;
+	}
+	((Frag*)h->last)->next = NULL;
+	h->last = NULL;
+	return h;
+}
+
+// Copy text
+char* copyText(Frag* f, int start, int end){
+	if(start >= end) return NULL;
+	if(start <    0) return NULL;
+	int  size = end-start;
+	char* ret = malloc(sizeof(char) * size);
+	int  fill = 0;
+	int index = 0;
+	Frag*   h = f;
+	while(h  != NULL){
+		index += h->fill;
+		if(index >= start){
+			if((index - h->fill) < start){
+				index -= h->fill;
+				for(int i = start-index; i < h->fill; i++){
+					ret[fill] = h->text[i];
+					fill++;
+				}
+				index += h->fill;
 			}else{
-				if(head->r == NULL){
-					cont = 0;
-				}else{
-					head = head->r;
-				}
-			}
-		}
-		Node* n = malloc(sizeof(Node));
-		n->l    = NULL;
-		n->r    = NULL;
-		n->size = 1;
-		n->val  = x;
-		path[depth] = n;
-		if(x < head->val){
-			head->l = n;
-		}else{
-			head->r = n;
-		}
-		
-		for(int i = depth-1; i >= 0; i--){
-			path[i]->size++;
-			if(i+1 < depth){
-				if      (getBalance(path[i]) < -1){
-					Node* a = path[i];
-					Node* b = path[i+1];
-					Node* c = path[i+2];
-					Node* p = a;
-					if(getBalance(path[i+1]) >  0){
-						b->l    = c->r;
-						c->r    = b;
-						a->r    = c;
-						a->r    = c->l;
-						c->l    = a;
-						p       = c;
-					}else{
-						a->r    = b->l;
-						b->l    = a;
-						p       = b;
-					}
-					a->size = recalcSize(a);
-					b->size = recalcSize(b);
-					c->size = recalcSize(c);
-					if(i > 0){
-						if     (path[i-1]->l == a) path[i-1]->l = p;
-						else if(path[i-1]->r == a) path[i-1]->r = p;
-					}else{
-						t->root = c;
-					}
-				}else if(getBalance(path[i]) >  1){
-					Node* a = path[i];
-					Node* b = path[i+1];
-					Node* c = path[i+2];
-					Node* p = a;
-					if(getBalance(path[i+1]) <  0){
-						b->r    = c->l;
-						c->l    = b;
-						a->l    = c;
-						a->l    = c->r;
-						c->r    = a;
-						p       = c;
-					}else{
-						a->l    = b->r;
-						b->r    = a;
-						p       = b;
-					}
-					a->size = recalcSize(a);
-					b->size = recalcSize(b);
-					c->size = recalcSize(c);
-					if(i > 0){
-						if     (path[i-1]->l == a) path[i-1]->l = p;
-						else if(path[i-1]->r == a) path[i-1]->r = p;
-					}else{
-						t->root = c;
+				for(int i = 0; i < h->fill; i++){
+					ret[fill] = h->text[i];
+					fill++;
+					if(fill >= size){
+						ret[fill] = 0;
+						return ret;
 					}
 				}
 			}
 		}
+		h = h->next;
 	}
+	ret[fill] = 0;
+	return ret;
 }
 
-
-void leftpad(int pad){
-	for(int i = 0; i < pad; i++) printf("  ");
+// Get linepos
+int getLinePos(Frag* f, int line){
+	if(line <  0) return -1;
+	if(line == 0) return 0;
+	int lix = 0;
+	int lct = 0;
+	Frag* h = f;
+	while(h != NULL){
+		lix += h->fill;
+		lct += h->linect;
+		if(lct >= line){
+			lct -= h->linect;
+			lix -= h->fill;
+			for(int i = 0; i < h->fill; i++){
+				if((h->text[i] == '\n') || (h->text[i] == '\v')){
+					lct++;
+					if(lct == line) return lix + i + 1;
+				}
+			}
+		}
+		h    = h->next;
+	}
+	return -1;
 }
 
-void printNode(Node* n, int pad){
-	leftpad(pad);
-	if(n == NULL){ printf("NIL\n"); return; }
-	printf("%i %i (%i)\n", n->val, n->size, getBalance(n));
-	if(n->l != NULL){
-		leftpad(pad); printf("L:\n");
-		printNode(n->l, pad+1);
-	}
-	if(n->r != NULL){
-		leftpad(pad); printf("R:\n");
-		printNode(n->r, pad+1);
-	}
+// Remove frags
+void removeRange(Frag* a, int start, int end){
+	// split on start
+	// split on end-start
+	// free middle
+	// concat
 }
+
+// Insert frags
+void insertRange(Frag* a, Frag* b, int pos){
+	// split a on pos =: x, y
+	// concat x := x + b
+	// concat x y
+}
+
+// Cut
+
+// Copy
+
+// Paste
+
+// Insert char
+
+// Backspace
+
 
 
 
 
 int main(){
-	AVL avl;
-	for(int i = 0; i < 16; i++){
-		int x = (i * 7) % 16;
-		printf("-> %i\n", x);
-		insertAVL(&avl, x);
-		printNode(avl.root, 0);
-		printf("=======================\n");
+	char* text =
+"she's up against the register\n\
+with her apron and her spatula\n\
+yesterday's deliveries\n\
+tickets for the bachelors\n\
+she's a moving violation\n\
+from her conk down to her shoes\n\
+well it's just an invitation to the blues\n";
+	Frag* f = textToTab(text, strlen(text), 1);
+	printTextTabDebug(f);
+	/*
+	Frag* g = splitTab(f, 61);
+	
+	printf("=========F========\n");
+	printTextTabDebug(f);
+	printf("=========G========\n");
+	printTextTabDebug(g);*/
+	
+	int lastLine = 0;
+	for(int i = 0; i < 10; i++){
+		int   pos = getLinePos(f, i+1);
+		char* str = copyText(f, lastLine, pos);
+		printf("%i: %i | %s\n", i, pos, str);
+		free(str);
+		lastLine  = pos;
 	}
+
 }
