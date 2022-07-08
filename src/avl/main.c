@@ -68,6 +68,15 @@ Frag* textToTab(char* text, int len, int pad){
 	return f;
 }
 
+void freeTab(Frag* f){
+	Frag* h = f;
+	while(h != NULL){
+		Frag* g = h;
+		h = h->next;
+		free(g);
+	}
+}
+
 Frag* optimizeTab(Frag* f){
 	Frag* r = f;
 	Frag* h = f;
@@ -138,7 +147,7 @@ Frag* splitTab(Frag* a, int split){
 	return h;
 }
 
-// Copy text
+
 char* copyText(Frag* f, int start, int end){
 	if(start >= end) return NULL;
 	if(start <    0) return NULL;
@@ -174,7 +183,7 @@ char* copyText(Frag* f, int start, int end){
 	return ret;
 }
 
-// Get linepos
+
 int getLinePos(Frag* f, int line){
 	if(line <  0) return -1;
 	if(line == 0) return 0;
@@ -199,30 +208,85 @@ int getLinePos(Frag* f, int line){
 	return -1;
 }
 
-// Remove frags
-void removeRange(Frag* a, int start, int end){
-	// split on start
-	// split on end-start
-	// free middle
-	// concat
+
+Frag* removeRange(Frag* a, int start, int end){
+	if(start <     0) start = 0;
+	if(end   < start) return  a;
+	Frag *b, *c;
+	b = splitTab(a, start);
+	c = splitTab(b, end  );
+	freeTab(b);
+	return concatTab(a, c);
 }
 
-// Insert frags
-void insertRange(Frag* a, Frag* b, int pos){
-	// split a on pos =: x, y
-	// concat x := x + b
-	// concat x y
+
+Frag* insertRange(Frag* a, Frag* b, int pos){
+	if(pos <  0) pos = 0;
+	if(pos == 0) return concatTab(a, b);
+	Frag* c = splitTab (a, pos);
+	a       = concatTab(a, b);
+	return    concatTab(a, c);
 }
 
-// Cut
+int getLength(Frag* f){
+	int ret = 0;
+	Frag* h = f;
+	while(h != NULL){
+		h = h->next;
+		ret++;
+	}
+	return ret;
+}
 
-// Copy
+int getDocSize(Frag* f){
+	int ret = 0;
+	Frag* h = f;
+	while(h != NULL){
+		ret += h->fill;
+		h = h->next;
+	}
+	return ret;
+}
 
-// Paste
+int getLineCount(Frag* f){
+	int ret = 0;
+	Frag* h = f;
+	while(h != NULL){
+		ret += h->linect;
+		h = h->next;
+	}
+	return ret;
+}
 
-// Insert char
 
-// Backspace
+void insertChar(Frag* f, int pos, char c){
+	int  ix = 0;
+	Frag* h = f;
+	while(h != NULL){
+		ix += h->fill;
+		if(ix >= pos){
+			if(h->fill+1 >= FRAGSIZE){
+				// split and insert
+			}else{
+				// insert
+			}
+			return;
+		}
+		h = h->next;
+	}
+	// The position is past the end, just stick it on the end
+	
+}
+
+void backspaceChar(Frag* f, int pos){
+	int  ix = 0;
+	Frag* h = f;
+	while(h != NULL){
+		// Finish me
+		
+		h = h->next;
+	}
+}
 
 
 
@@ -247,13 +311,11 @@ well it's just an invitation to the blues\n";
 	printf("=========G========\n");
 	printTextTabDebug(g);*/
 	
-	int lastLine = 0;
-	for(int i = 0; i < 10; i++){
-		int   pos = getLinePos(f, i+1);
-		char* str = copyText(f, lastLine, pos);
-		printf("%i: %i | %s\n", i, pos, str);
-		free(str);
-		lastLine  = pos;
-	}
-
+	int l0 = getLinePos(f, 3);
+	int l1 = getLinePos(f, 4);
+	
+	char* altT = "goosetherumfoodle\n";
+	Frag* g = textToTab(altT, strlen(altT), 1);
+	insertRange(f, g, l0);
+	printTextTab(f);
 }
