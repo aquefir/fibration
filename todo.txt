@@ -1,13 +1,21 @@
-TODO:
-x get text entry to properly support multiple lines
-* support read-only lines
-x upload text into document
-* annotations
-* cut/copy/past/highlighting
-* text search
-* find/replace
-* save/load annotations/files
-* html support
-* semantic hashes
-* text grouping
-* flows/links
+Base features:
+* highlight		- text range, color
+* tag			- text range, tags
+* sequence		- position, last, next
+* link			- position, goto
+* position		- x, y, plot
+
+Interface:
+* text reader
+* text editor
+* file explorer
+* help menu
+* plotting
+* toolbar
+
+File structure:
+* hash-linked files
+* embedded files
+* blocks of text
+* structures
+
