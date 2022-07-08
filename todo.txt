@@ -20,3 +20,11 @@ File structure:
 * blocks of text
 * structures
 
+
+
+
+Specific features:
+
+Undo/Redo:
+* Circular buffer of recent changes
+* Consecutive char insertions/backspaces (not including whitespace) are fused into a single event to save space in the circ buffer and to improve user efficiency
