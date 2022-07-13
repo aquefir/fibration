@@ -28,3 +28,16 @@ Specific features:
 Undo/Redo:
 * Circular buffer of recent changes
 * Consecutive char insertions/backspaces (not including whitespace) are fused into a single event to save space in the circ buffer and to improve user efficiency
+
+
+
+Short term todo:
+* insert char / backspace
+* highlighting
+* improve cursor movement
+* cut / copy / paste
+* undo / redo
+* find / replace
+* push to Quindle
+
+
