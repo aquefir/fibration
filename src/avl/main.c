@@ -266,16 +266,42 @@ void insertChar(Frag* f, int pos, char c){
 		ix += h->fill;
 		if(ix >= pos){
 			if(h->fill+1 >= FRAGSIZE){
+				ix -= h->fill;
 				// split and insert
+				Frag* g = malloc(sizeof(Frag));
+				g->last = h;
+				g->next = h->next;
+				h->next = g;
+				int fill = h->fill - (h->fill / 2);
+				for(int i = fill; i < h->fill; i++)
+					g->text[i-fill] = h->text[i];
+				h->fill -= fill;
+				g->fill  = fill;
+				// decide where to insert
+				
 			}else{
 				// insert
+				
 			}
 			return;
 		}
-		h = h->next;
+		if(h->next != NULL){
+			h = h->next;
+		}else{
+			// The position is past the end, just stick it on the end
+			if(h->fill+1 >= FRAGSIZE){
+				Frag* g = malloc(sizeof(Frag));
+				h->next = g;
+				g->last = h;
+				g->fill = 1;
+				g->text[0] = c;		// We should probably balance this a little better
+			}else{
+				h->text[h->fill] = c;
+				h->fill++;
+			}
+			return;
+		}
 	}
-	// The position is past the end, just stick it on the end
-	
 }
 
 void backspaceChar(Frag* f, int pos){
