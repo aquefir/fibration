@@ -5,45 +5,34 @@
 #include "stdint.h"
 
 
-static const int FRAGSIZE = 32;
+static const int FRAGSIZE = 1024;
 
 typedef struct{
-	char	text[32];
-	int16_t	fill;
+	char  text[FRAGSIZE];
+	int   fill;
+	void *next, *last;
 }Frag;
 
-typedef struct{
-	void	*l, *r;
-	int		ls, rs, ll, rl, level, fragct;
-}Rope;
-
-typedef struct{
-	Rope*		stk[32];
-	uint32_t	path;
-	int			depth, index, line;
-}RopeIterator;
 
 
-void  ropeIterMake  (RopeIterator*);
-int   ropeIterFind  (Rope*, RopeIterator*, int);
-int   ropeIterNext  (Rope*, RopeIterator*);
-Frag* getIterFrag   (RopeIterator*);
 
-Rope* textToRope	(char*, int, int);
-void  printRope		(Rope*);
-void  printFrag     (Frag*);
-int   ropeLineCount	(Rope*);
-int   ropeGetSize   (Rope*);
-Rope* rebalanceRope (Rope*);
-int   ropeLineIndex (Rope*, int);
-char* ropeFlatRange (Rope*, int, int);
-int   ropeCopyLine  (Rope*, int, char**);
-void  ropeCutRange  (Rope*, int, int);		// Cut
-Rope* ropeCopyRange (Rope*, int, int);		// Copy
-void  ropePasteRange(Rope*, Rope*, int);	// Paste
-void  ropeAddChar   (Rope*, int, char);
-void  freeRope      (Rope*);
-void  printRopeNode (Rope*, int);
+
+Frag*	lastFrag		(Frag*);
+Frag*	headFrag		(Frag*);
+void	freeFrag		(Frag*);
+int		sizeFrag		(Frag*);
+int		linectFrag		(Frag*);
+Frag*	findFrag		(Frag*, int*);
+Frag*	breakFrag		(Frag*, int);
+Frag*	splitFrag		(Frag*, int);
+Frag*	concatFrag		(Frag*, Frag*);
+Frag*	copyFrag		(Frag*);
+Frag*	removeFrag		(Frag*, int, int);
+Frag*	insertFrag		(Frag*, Frag*, int);
+int		toText			(Frag*, char**);
+Frag*	toFrag			(char*, int, int);
+void	printFrag		(Frag*);
+void	printFragStats	(Frag*);
 
 
 

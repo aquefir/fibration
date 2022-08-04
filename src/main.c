@@ -48,38 +48,8 @@ i hate graveyards and old pawn shops\n\
 for they always bring me tears\n\
 i can't forgive the way they robbed me\n\
 of my childhood souvenirs.";
-	Rope* rp;
-	{
-		
-		rp = textToRope(tx, strlen(tx), 1);
-		printf("%i, %i, %lu\n", ropeLineCount(rp), ropeGetSize(rp), strlen(tx));
-		printRopeNode(rp, 0);
-		printf("\n");
-		
-		int ln = 0;
-		for(int i = 0; i < strlen(tx); i++){
-			if(tx[i] == '\n'){ ln++; printf("%i %i\n", ln, i); }
-		}
-		
-		for(int i = 0; i < 8; i++)
-			printf("%i ", ropeLineIndex(rp, i));
-		printf("\n");
-		
-		RopeIterator iter; ropeIterMake(&iter);
-		ropeIterFind(rp, &iter, 0);
-		for(int i = 0; i < 16; i++){
-			if(ropeIterNext(rp, &iter)){
-				printf("@ %i: ", i);
-				printFrag(getIterFrag(&iter));
-				printf(" [@%i]\n", iter.index);
-			}else{
-				printf("ITER ERROR\n");
-			}
-		}
-		
-		char* txt = ropeFlatRange(rp, 33, 97);
-		printf("%s\n", txt);
-	}
+	Frag* f;
+	f = toFrag(tx, strlen(tx), 1);
 
 	Gfx g;
 	int cont = 1;
@@ -101,10 +71,10 @@ of my childhood souvenirs.";
 	b        = makeTextBox(g.h/12, g.w/8, 0, 0);
 	
 	Document    doc = makeBlankDocument(1024);
-	Editor   editor = makeEditor(rp);
+	Editor   editor = makeEditor(f);
 	
 	while(cont){
-		int docSize = ropeLineCount(editor.doc);
+		int docSize = linectFrag(editor.doc);
 	
 		SDL_Event e;
 		while(SDL_PollEvent(&e)){

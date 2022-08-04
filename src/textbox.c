@@ -326,9 +326,9 @@ Document makeBlankDocument(int size){
 }
 
 
-Editor makeEditor(Rope* doc){
+Editor makeEditor(Frag* f){
 	Editor ret;
-	ret.doc          = doc;
+	ret.doc          = f;
 	ret.scroll       = 0;
 	ret.cursorLine   = 0;
 	ret.cursorColumn = 0;
@@ -341,12 +341,14 @@ Editor makeEditor(Rope* doc){
 
 void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 	int linew = 0;
-	int lines = ropeLineCount(e->doc);
-	while(lines){
-		linew++;
-		lines /= 10;
+	int lines = linectFrag(e->doc);
+	{
+		int linect = lines;
+		while(linect){
+			linew++;
+			linect /= 10;
+		}
 	}
-	lines = ropeLineCount(e->doc);
 
 	int  line = e->scroll;
 	for(int i = 0; i < b->h; i++){
@@ -358,7 +360,7 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 			int lin = bd->line;
 			setTextColor(bd,        0, 0xffffff);
 			char* ltext;
-			int llen = ropeCopyLine(e->doc, line, &ltext);
+			int llen = 0;//ropeCopyLine(e->doc, line, &ltext);
 			if(ltext[llen-1] == '\n') llen--;
 			printTextSize(bd, b, ltext, llen, 1, 1);
 			if((e->cursorLine == line) && ((e->timer / 16) & 1)){
@@ -581,12 +583,8 @@ void updateEditor(Editor* ed, SDL_Event e){
 		if(c){
 			if(ed->shift){
 				// insert C
-				int ix = ropeLineIndex(ed->doc, ed->cursorLine) + ed->cursorColumn;
-				ropeAddChar(ed->doc, ix, C);
 			}else{
 				// insert c
-				int ix = ropeLineIndex(ed->doc, ed->cursorLine) + ed->cursorColumn;
-				ropeAddChar(ed->doc, ix, c);
 			}
 			ed->cursorColumn++;
 		}

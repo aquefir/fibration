@@ -70,7 +70,7 @@ typedef struct{
 }Document;
 
 typedef struct{
-	Rope*		doc;
+	Frag*		doc;
 	int			scroll, cursorLine, cursorColumn, timer;
 	char		alt, shift, ctrl;
 }Editor;
@@ -80,7 +80,7 @@ typedef struct{
 
 Document makeDocument		(int);
 Document makeBlankDocument	(int);
-Editor   makeEditor  		(Rope*);
+Editor   makeEditor  		(Frag*);
 void     drawEditor  		(TextBuilder*, TextBox*, Editor*);
 void	 growDocument		(Document*, int);
 void	 textToDocument		(Document*, char*, int);
