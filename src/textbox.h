@@ -65,11 +65,6 @@ typedef struct{
 	later.
 */
 typedef struct{
-	Line*	lines;
-	int		size, fill;
-}Document;
-
-typedef struct{
 	Frag*		doc;
 	int			scroll, cursorLine, cursorColumn, timer;
 	char		alt, shift, ctrl;
@@ -78,12 +73,8 @@ typedef struct{
 
 
 
-Document makeDocument		(int);
-Document makeBlankDocument	(int);
 Editor   makeEditor  		(Frag*);
 void     drawEditor  		(TextBuilder*, TextBox*, Editor*);
-void	 growDocument		(Document*, int);
-void	 textToDocument		(Document*, char*, int);
 void	 updateEditor   	(Editor*, SDL_Event);
 
 

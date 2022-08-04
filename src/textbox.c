@@ -300,31 +300,6 @@ void flushTextBox(TextBox* b){
 
 
 
-Document makeDocument(int size){
-	Document ret;
-	ret.lines  = malloc(sizeof(Line) * size);
-	ret.size   = size;
-	ret.fill   = 0;
-	return ret;
-}
-
-
-Document makeBlankDocument(int size){
-	Document ret;
-	ret.lines	= malloc(sizeof(Line) * size);
-	for(int i = 0; i < size; i++){
-		ret.lines[i] = (Line){
-			.text   = malloc(sizeof(char) * 512),
-			.len    = 0,
-			.cap    = 512,
-			.flags  = LF_NO_FLAGS
-		};
-	}
-	ret.size	= size;
-	ret.fill	= 1;
-	return ret;
-}
-
 
 Editor makeEditor(Frag* f){
 	Editor ret;
@@ -383,89 +358,6 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 		}
 		line++;
 	}
-}
-
-
-void growDocument(Document* doc, int size){
-	if(size > doc->size){
-		Line*   ls = doc->lines;
-		doc->lines = malloc(sizeof(Line) * size);
-		for(int  i = 0; i < doc->fill; i++) ls[i] = doc->lines[i];
-		doc->size  = size;
-		free(ls);
-	}
-}
-
-
-void textToDocument(Document* doc, char* text, int len){
-	int  line = 1;
-	for(int i = 0; i < len; i++){
-		if(text[i] == '\n'){
-			line++;
-		}
-	}
-	growDocument(doc, line * 2);
-	line = 0;
-	char*  ll = text;
-	int    lp = 0;
-	for(int i = 0; i < len; i++){
-		if(text[i] == '\n'){
-			doc->lines[line].text  = ll;
-			doc->lines[line].len   = i-lp;
-			doc->lines[line].flags = LF_READ_ONLY;
-			ll = &text[i+1];
-			lp = i+1;
-			line++;
-		}
-	}
-	doc->fill = line;
-}
-
-
-void insertLine(Document* doc, int l){
-	l = (l <          0)?           0 : l;
-	l = (l >= doc->fill)? doc->fill-1 : l;
-	
-	if(doc->fill+5 >= doc->size){
-		Line*   ls = doc->lines;
-		doc->size *= 2;
-		doc->lines = malloc(sizeof(Line) * doc->size);
-		for(int i = 0; i < doc->fill; i++) doc->lines[i] = ls[i];
-		free(ls);
-	}
-	
-	for(int i = doc->fill; i > l; i--)
-		doc->lines[i] = doc->lines[i-1];
-	doc->fill++;
-	doc->lines[l] = (Line){
-		.text   = malloc(sizeof(char) * 512),
-		.len    = 0,
-		.cap    = 512,
-		.flags  = LF_NO_FLAGS
-	};
-	for(int i = 0; i < 512; i++) doc->lines[l].text[i] = 0;
-	
-	printf("\n");
-	for(int i = 0; i < doc->fill; i++){
-		printf("%i : %p %i/%i\n", i, doc->lines[i].text, doc->lines[i].len, doc->lines[i].cap);
-	}
-}
-
-void insertChar(Document* doc, int l, int col, char c){
-	l = (l <          0)?           0 : l;
-	l = (l >= doc->fill)? doc->fill-1 : l;
-	
-	if(doc->lines[l].len+5 >= doc->lines[l].cap){
-		char*   tx = doc->lines[l].text;
-		doc->lines[l].cap *= 2;
-		doc->lines[l].text = malloc(sizeof(char) * doc->lines[l].cap);
-		for(int i = 0; i < doc->lines[l].len; i++) doc->lines[l].text[i] = tx[i];
-		free(tx);
-	}
-	for(int i = doc->lines[l].len; i > col; i--)
-		doc->lines[l].text[i] = doc->lines[l].text[i-1];
-	doc->lines[l].len++;
-	doc->lines[l].text[col] = c;
 }
 
 

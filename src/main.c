@@ -70,7 +70,6 @@ of my childhood souvenirs.";
 	g.font   = SDL_LoadBMP("font.bmp");
 	b        = makeTextBox(g.h/12, g.w/8, 0, 0);
 	
-	Document    doc = makeBlankDocument(1024);
 	Editor   editor = makeEditor(f);
 	
 	while(cont){
