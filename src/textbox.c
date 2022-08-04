@@ -304,19 +304,21 @@ void flushTextBox(TextBox* b){
 Editor makeEditor(Frag* f){
 	Editor ret;
 	ret.doc          = f;
+	ret.head		 = f;
 	ret.scroll       = 0;
 	ret.cursorLine   = 0;
 	ret.cursorColumn = 0;
 	ret.timer        = 0;
 	ret.alt          = 0;
 	ret.shift        = 0;
-	ret.ctrl         = 0;;
+	ret.ctrl         = 0;
+	ret.linect       = linectFrag(f);
 	return ret;
 }
 
 void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 	int linew = 0;
-	int lines = linectFrag(e->doc);
+	int lines = e->linect;
 	{
 		int linect = lines;
 		while(linect){
@@ -324,8 +326,10 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 			linect /= 10;
 		}
 	}
-
 	int  line = e->scroll;
+
+	/*
+	
 	for(int i = 0; i < b->h; i++){
 		if(line < lines){
 			setTextColor(bd, 0x3f3f3f, 0xffffff);
@@ -357,7 +361,8 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 			bd->column = 0;
 		}
 		line++;
-	}
+	}*/
+	
 }
 
 

@@ -66,7 +66,8 @@ typedef struct{
 */
 typedef struct{
 	Frag*		doc;
-	int			scroll, cursorLine, cursorColumn, timer;
+	Frag*		head;
+	int			scroll, cursorLine, cursorColumn, timer, linect;
 	char		alt, shift, ctrl;
 }Editor;
 
