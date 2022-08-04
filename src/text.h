@@ -13,26 +13,30 @@ typedef struct{
 	void *next, *last;
 }Frag;
 
+typedef struct{
+	Frag* f;
+	int   ix;
+}FragIndex;
 
 
 
-
-Frag*	lastFrag		(Frag*);
-Frag*	headFrag		(Frag*);
-void	freeFrag		(Frag*);
-int		sizeFrag		(Frag*);
-int		linectFrag		(Frag*);
-Frag*	findFrag		(Frag*, int*);
-Frag*	breakFrag		(Frag*, int);
-Frag*	splitFrag		(Frag*, int);
-Frag*	concatFrag		(Frag*, Frag*);
-Frag*	copyFrag		(Frag*);
-Frag*	removeFrag		(Frag*, int, int);
-Frag*	insertFrag		(Frag*, Frag*, int);
-int		toText			(Frag*, char**);
-Frag*	toFrag			(char*, int, int);
-void	printFrag		(Frag*);
-void	printFragStats	(Frag*);
+FragIndex	getNextLine		(FragIndex);
+Frag*		lastFrag		(Frag*);
+Frag*		headFrag		(Frag*);
+void		freeFrag		(Frag*);
+int			sizeFrag		(Frag*);
+int			linectFrag		(Frag*);
+Frag*		findFrag		(Frag*, int*);
+Frag*		breakFrag		(Frag*, int);
+Frag*		splitFrag		(Frag*, int);
+Frag*		concatFrag		(Frag*, Frag*);
+Frag*		copyFrag		(Frag*);
+Frag*		removeFrag		(Frag*, int, int);
+Frag*		insertFrag		(Frag*, Frag*, int);
+int			toText			(Frag*, char**);
+Frag*		toFrag			(char*, int, int);
+void		printFrag		(Frag*);
+void		printFragStats	(Frag*);
 
 
 

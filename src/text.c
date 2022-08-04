@@ -62,6 +62,22 @@ int linectFrag(Frag* f){
 }
 
 
+// get next line
+FragIndex getNextLine(FragIndex f){
+	int  ix  = f.ix;
+	Frag* h  = f.f;
+	while(h != NULL){
+		for(int i = ix; i < h->fill; i++){
+			if((h->text[i] == '\n') || (h->text[i] == '\v'))
+				return (FragIndex){h, i+1};
+		}
+		ix = 0;
+		h  = h->next;
+	}
+	return (FragIndex){NULL, -1};
+}
+
+
 // find
 Frag* findFrag(Frag* f, int* ix){
 	if(f == NULL){ *ix = 0; return NULL; }
