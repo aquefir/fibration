@@ -1,6 +1,7 @@
 #include "stdlib.h"
 #include "stdint.h"
 #include "stdio.h"
+#include "assert.h"
 
 #include "text.h"
 #include "util.h"
@@ -197,6 +198,36 @@ int toText(Frag* f, char** text){
 	}
 	(*text)[len] = 0;
 	return  len;
+}
+
+// sliceToText
+int sliceToText(Frag* f, char** text, int start, int end){
+	assert(end > start);
+	int  len = end-start;
+	*text    = malloc(sizeof(char) * (len+1));
+	
+	int fill = 0;
+	int ix   = start;
+	Frag* h  = f;
+	h        = findFrag(h, &ix);
+	for(int i = start-ix; (i < h->fill) && (fill < end); i++){
+		(*text)[fill] = h->text[i];
+		fill++;
+	}
+	while(fill < end){
+		h = h->next;
+		if(h == NULL){
+			fill = end;
+		}else{
+			for(int i = 0; (i < h->fill) && (fill < end); i++){
+				(*text)[fill] = h->text[i];
+				fill++;
+			}
+		}
+	}
+	
+	text[len] = 0;
+	return len;
 }
 
 // toFrag

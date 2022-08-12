@@ -350,13 +350,26 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 	}
 	
 	int line = 0;
+	FragIndex ix = (FragIndex){e->doc, 0};
 	for(int i = 0; i < b->h; i++){
 		setTextColor(bd, 0x3f3f3f, 0xffffff);
 		printNumber(bd, b, line+1, linew, 1, 1);
+		bd->column++;
+		
+		int col = bd->column;
+		int lin = bd->line;
+		setTextColor(bd,        0, 0xffffff);
+		
+		char*  ltext = NULL;
+		FragIndex ln = getNextLine(ix);
+		int     llen = sliceToText(e->doc, &ltext, ix.ix, ln.ix);
+		
+		printTextSize(bd, b, ltext, llen, 1, 1);
 		
 		bd->line++;
 		bd->column = 0;
 		line++;
+		free(ltext);
 	}
 	
 	/*

@@ -34,6 +34,7 @@ Frag*		copyFrag		(Frag*);
 Frag*		removeFrag		(Frag*, int, int);
 Frag*		insertFrag		(Frag*, Frag*, int);
 int			toText			(Frag*, char**);
+int			sliceToText		(Frag*, char**, int, int);
 Frag*		toFrag			(char*, int, int);
 void		printFrag		(Frag*);
 void		printFragStats	(Frag*);
