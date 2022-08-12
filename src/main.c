@@ -39,17 +39,15 @@
 
 
 int main(int ac, char** as){
-	char* tx =
-"all the snow has turned to water.\n\
-christmas days have come and gone.\n\
-broken toys and faded colors\n\
-are all that's left to linger on.\n\
-i hate graveyards and old pawn shops\n\
-for they always bring me tears\n\
-i can't forgive the way they robbed me\n\
-of my childhood souvenirs.";
-	Frag* f;
-	f = toFrag(tx, strlen(tx), 1);
+
+	if(ac < 2){
+		printf("No files to load\n");
+		return -1;
+	}
+	char**   files = malloc(sizeof(char*   ) * (ac-1));
+	int64_t* sizes = malloc(sizeof(uint64_t) * (ac-1));
+	for(int i = 1; i < ac; i++)
+		if(!loadFile   (as[i], &files[i-1], &sizes[i-1])) return -1;
 
 	Gfx g;
 	int cont = 1;
@@ -70,7 +68,8 @@ of my childhood souvenirs.";
 	g.font   = SDL_LoadBMP("font.bmp");
 	b        = makeTextBox(g.h/12, g.w/8, 0, 0);
 	
-	Editor   editor = makeEditor(f);
+	Frag*      frag = toFrag(files[0], sizes[0], 1);
+	Editor   editor = makeEditor(frag);
 	
 	while(cont){
 		int docSize = linectFrag(editor.doc);

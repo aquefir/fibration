@@ -316,6 +316,28 @@ Editor makeEditor(Frag* f){
 	return ret;
 }
 
+void scrollEditor(Editor* e, int scroll){
+	if(scroll > 0){
+		/*
+			start at current scroll location,
+			for(0..scroll) skipLine()
+		*/
+	}else if(scroll < 0){
+		/*
+			start at beginning of block
+			count lines in block until scroll location
+			if lines > scroll
+				rewind to correct line
+			else
+				scroll -= lines
+				e->head = e->head->last
+				try again
+		*/
+	}
+}
+
+
+
 void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 	int linew = 0;
 	int lines = e->linect;
@@ -326,7 +348,24 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 			linect /= 10;
 		}
 	}
-	int  line = e->scroll;
+	
+	int line = 0;
+	for(int i = 0; i < b->h; i++){
+		setTextColor(bd, 0x3f3f3f, 0xffffff);
+		printNumber(bd, b, line+1, linew, 1, 1);
+		
+		bd->line++;
+		bd->column = 0;
+		line++;
+	}
+	
+	/*
+		Start at scroll point
+		Iterate over lines
+			Insert line number
+			Insert line contents with wrapping
+			Add cursor if on cursor line
+	*/
 
 	/*
 	
