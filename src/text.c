@@ -204,14 +204,15 @@ int toText(Frag* f, char** text){
 int sliceToText(Frag* f, char** text, int start, int end){
 	assert(end > start);
 	int  len = end-start;
-	*text    = malloc(sizeof(char) * (len+1));
+	
+	char* tx = malloc(sizeof(char) * (len+1));
 	
 	int fill = 0;
 	int ix   = start;
 	Frag* h  = f;
 	h        = findFrag(h, &ix);
 	for(int i = start-ix; (i < h->fill) && (fill < end); i++){
-		(*text)[fill] = h->text[i];
+		tx[fill] = h->text[i];
 		fill++;
 	}
 	while(fill < end){
@@ -220,13 +221,14 @@ int sliceToText(Frag* f, char** text, int start, int end){
 			fill = end;
 		}else{
 			for(int i = 0; (i < h->fill) && (fill < end); i++){
-				(*text)[fill] = h->text[i];
+				tx[fill] = h->text[i];
 				fill++;
 			}
 		}
 	}
 	
-	text[len] = 0;
+	tx[len] = 0;
+	*text = tx;
 	return len;
 }
 

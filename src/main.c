@@ -117,7 +117,8 @@ int main(int ac, char** as){
 		
 		//printText(&bd, &b, entry.text, 1, 1);
 		drawEditor(&bd, &b, &editor);
-		drawTextBox (&g, &b);
+		
+		drawTextBox(&g, &b);
 		
 		
 		SDL_UpdateWindowSurface(g.window);

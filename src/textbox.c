@@ -353,7 +353,7 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 	FragIndex ix = (FragIndex){e->doc, 0};
 	for(int i = 0; i < b->h; i++){
 		setTextColor(bd, 0x3f3f3f, 0xffffff);
-		printNumber(bd, b, line+1, linew, 1, 1);
+		printNumber (bd, b, line+1, linew, 1, 1);
 		bd->column++;
 		
 		int col = bd->column;
