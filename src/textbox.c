@@ -82,10 +82,14 @@ int printText(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWrap)
 			}
 		}else{
 			int ix = (bd->line * b->w) + bd->column;
-			b->text[ix] = txt[i];
-			b->bg  [ix] = bd->bg;
-			b->fg  [ix] = bd->fg;
-			b->icon[ix] = ICON_TEXT;
+			if( ix < (b ->h    * b->w)){
+				b->text[ix] = txt[i];
+				b->bg  [ix] = bd->bg;
+				b->fg  [ix] = bd->fg;
+				b->icon[ix] = ICON_TEXT;
+			}else{
+				return 1;
+			}
 		}
 		bd->column++;
 		if(bd->column >= b->w){
@@ -362,9 +366,10 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 		
 		char*  ltext = NULL;
 		FragIndex ln = getNextLine(ix);
-		int     llen = sliceToText(e->doc, &ltext, ix.ix, ln.ix);
+		int     llen = sliceToText(e->doc, &ltext, ix.ix, ln.ix)-1;
 		
 		printTextSize(bd, b, ltext, llen, 1, 1);
+		ix = ln;
 		
 		bd->line++;
 		bd->column = 0;
