@@ -79,6 +79,24 @@ FragIndex getNextLine(FragIndex f){
 }
 
 
+// get next line index
+int getNextLineIx(FragIndex f){
+	int pos  = 0;
+	int  ix  = f.ix;
+	Frag* h  = f.f;
+	while(h != NULL){
+		for(int i = ix; i < h->fill; i++){
+			if((h->text[i] == '\n') || (h->text[i] == '\v'))
+				return pos + i + 1;
+		}
+		ix   = 0;
+		pos += h->fill;
+		h    = h->next;
+	}
+	return -1;
+}
+
+
 // find
 Frag* findFrag(Frag* f, int* ix){
 	if(f == NULL){ *ix = 0; return NULL; }

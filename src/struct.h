@@ -1,0 +1,68 @@
+#ifndef __STRUCT_HEADER__
+#define __STRUCT_HEADER__
+
+
+#include "stdint.h"
+
+
+// Read-only text
+typedef struct{
+	char*	text;
+	int		len;
+}TextFile;
+
+// Annotations are based on a gap buffer
+typedef struct{
+	char*	text;
+	int		len, cap, cursor;
+}Annotation;
+
+// Highlight
+typedef struct{
+	int		file, start, end;
+	uint8_t	color;
+}Highlight;
+
+// Link
+typedef struct{
+	char*	linktext;
+	int		annotation, len;
+}Link;
+
+// Sequence
+typedef struct{
+	int		here, last, next;
+}Sequence;
+
+// Timestamp
+typedef struct{
+	int		time, here, timeline;
+}Timestamp;
+
+// Timeline
+typedef struct{
+	char*	title;
+	int		len;
+}Timeline;
+
+
+typedef struct{
+	Annotation*		annotations;
+	Highlight*		highlights;
+	Link*			links;
+	Sequence*		sequences;
+	Timestamp*		timestamps;
+	Timeline*		timelines;
+	
+	int				anct, ancap;
+	int				hict, hicap;
+	int				lkct, lkcap;
+	int				sqct, sqcap;
+	int				tsct, tscap;
+	int				tlct, tlcap;
+}Table;
+
+
+
+
+#endif

@@ -1,130 +1,34 @@
 #include "stdint.h"
-#include "string.h"
+#include "stdlib.h"
 #include "stdio.h"
-#include "assert.h"
-#include "string.h"
+
+#include "struct.h"
+#include "util.h"
 
 #include "SDL2/SDL.h"
 
-#include "gui.h"
-#include "textbox.h"
-#include "util.h"
-#include "text.h"
 
 
-
-
-/*
-	TODO:
-	x load and print files
-	x switch to SDL2
-	* build out editor
-		x text printing
-		x text wrapping
-		x scroll wheel
-		* quotes
-		* highlighting
-		* cursor
-		x text entry
-		* text edit
-		* undo/redo
-		* save/load
-		* hyperlinks
-	* visualization
-		* entropy
-		* semantic map
-		* stylistic map
-		* link distribution
-*/
-
-
-int main(int ac, char** as){
-
+int main(int ac, char** av){
+	/*
+		LOAD FILEs
+	*/
 	if(ac < 2){
 		printf("No files to load\n");
-		return -1;
+		return 0;
 	}
-	char**   files = malloc(sizeof(char*   ) * (ac-1));
-	int64_t* sizes = malloc(sizeof(uint64_t) * (ac-1));
-	for(int i = 1; i < ac; i++)
-		if(!loadFile   (as[i], &files[i-1], &sizes[i-1])) return -1;
-
-	Gfx g;
-	int cont = 1;
-	TextBox b;
-	TextBuilder bd;
 	
-
-	SDL_Init(SDL_INIT_EVERYTHING);
-	g.w      = 1280;
-	g.h      =  720;
-	g.window = SDL_CreateWindow("Fibration",
-				SDL_WINDOWPOS_UNDEFINED,
-				SDL_WINDOWPOS_UNDEFINED,
-				g.w,
-				g.h,
-				SDL_WINDOW_SHOWN);
-	g.screen = SDL_GetWindowSurface(g.window);
-	g.font   = SDL_LoadBMP("font.bmp");
-	b        = makeTextBox(g.h/12, g.w/8, 0, 0);
+	char** 		files = alloca(sizeof(char*  ) * ac);
+	int64_t*	sizes = alloca(sizeof(int64_t) * ac);
 	
-	Frag*      frag = toFrag(files[0], sizes[0], 1);
-	Editor   editor = makeEditor(frag);
-	
-	while(cont){
-		int docSize = linectFrag(editor.doc);
-	
-		SDL_Event e;
-		while(SDL_PollEvent(&e)){
-			if(e.type == SDL_QUIT) cont = 0;
-			
-			/*
-			if(e.type == SDL_MOUSEBUTTONDOWN){
-				int mx = e.motion.x /  8;
-				int my = e.motion.y / 12;
-				int ix = (my * 160) + mx;
-				
-				if(b.icon[ix] == ICON_BUTTON){
-					printf("BUTTON %i %i %i\n", b.func[ix], mx, my);
-					if(b.func[ix] == 1){
-						strcpy(tabs[tabct].tabname, "");
-						tabct++;
-					}else if(b.func[ix] == 3){
-						tabct--;
-					}
-				}
-			}*/
-			
-			if(e.type == SDL_MOUSEWHEEL){
-				editor.scroll -= e.wheel.y;
-				editor.scroll = (editor.scroll < 0)
-					? 0
-					: editor.scroll;
-				editor.scroll = (editor.scroll > docSize)
-					? docSize
-					: editor.scroll;
-			}
-			
-			updateEditor(&editor, e);
+	int loaded = 0;
+	for(int i = 1; i < ac; i++){
+		if(loadFile   (av[i], &files[i-1], &sizes[i])){
+			loaded++;
+		}else{
+			printf("File %s could not be loaded\n", av[i]);
 		}
-		
-		flushTextBox(&b);
-		resetTextBuilder(&bd);
-
-		//resetLineColor  (&bd, &b, 0x7f7f7f, 0       ,  0, -1, -1);
-		//resetColumnColor(&bd, &b, 0x7f7f7f, 0       , 80, -1, -1);
-		//printTabs       (&bd, &b, tabs, tabct);
-		
-		//printText(&bd, &b, entry.text, 1, 1);
-		drawEditor(&bd, &b, &editor);
-		
-		drawTextBox(&g, &b);
-		
-		
-		SDL_UpdateWindowSurface(g.window);
-		SDL_Delay(30);
-		editor.timer++;
 	}
-	SDL_Quit();
-	return 0;
+	
+	
 }

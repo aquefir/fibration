@@ -366,6 +366,7 @@ void drawEditor(TextBuilder* bd, TextBox* b, Editor* e){
 		
 		char*  ltext = NULL;
 		FragIndex ln = getNextLine(ix);
+		printf("%i %i\n", ix.ix, ln.ix);
 		int     llen = sliceToText(e->doc, &ltext, ix.ix, ln.ix)-1;
 		
 		printTextSize(bd, b, ltext, llen, 1, 1);

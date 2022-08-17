@@ -1,154 +1,88 @@
-/****************************************************************************\
- *                                Fibration.                                *
- *                                                                          *
- *       Copyright (C) 2021 Alexander Nicholi and Charles Rosenbauer.       *
- *                 Released under Artisan Software Licence.                 *
-\****************************************************************************/
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <uni/types/int.h>
+#include "stdint.h"
+#include "stdlib.h"
+#include "stdio.h"
 
 #include "util.h"
 
-u64 static RNGA = 358193710895781;
-u64 static RNGB = 937519872398117;
 
-u64 rng( )
-{
-	int rotA, rotB;
+uint64_t RNGSTATEA = 839157918718971;
+uint64_t RNGSTATEB = 999380912389113;
 
-	RNGA = ( RNGA * 777897198531 ) + 137598181687763;
-	RNGB = ( RNGB * 839107389077 ) + 839257819818897;
-
-	rotA = RNGA % 64;
-	rotB = RNGB % 64;
-
-	RNGB = ( RNGB << rotA ) | ( RNGB >> ( 64 - rotA ) );
-	RNGA = ( RNGA << rotB ) | ( RNGA >> ( 64 - rotB ) );
-
-	/* occasionally kick the thing */
-	RNGA = ( RNGB & 0xfff ) ? RNGA : RNGA - 39109357187051;
-
-	return RNGA ^ RNGB;
+uint64_t rng(){
+	int rot;
+	RNGSTATEA = (RNGSTATEA * 735189719777) - 38591739817981;
+	RNGSTATEB = (RNGSTATEB * 993851971897) ^ 83878838831753;
+	
+	rot       =  RNGSTATEA % 64;
+	RNGSTATEA = (RNGSTATEA >> rot) | (RNGSTATEA << (64-rot));
+	RNGSTATEB = (RNGSTATEB >>  17) ^ (RNGSTATEB <<  41);
+	
+	RNGSTATEB = (RNGSTATEA & 0x8f91)? RNGSTATEB : RNGSTATEB - RNGSTATEA;
+	return RNGSTATEA ^ RNGSTATEB;
 }
 
-u64 str_hash( char * str )
-{
-	int ix  = 0;
-	u64 ret = 132751890371089;
-
-	while( str[ix] )
-	{
-		int rot = str[ix] % 64;
-		ret += str[ix];
-		ret = ( ret << rot ) | ( ret >> ( 64 - rot ) );
-		ret ^= 888753891798317891;
-	}
-	return ret;
+uint64_t rngseed(uint64_t a, uint64_t b){
+	uint64_t x = rng();
+	RNGSTATEB ^= b;
+	x         += rng();
+	RNGSTATEA ^= a;
+	return x + rng();
 }
 
-u64 strlen_hash( char * str, int len )
-{
-	u64 ret = 132751890371089;
-	int i;
 
-	for( i = 0; i < len; i++ )
-	{
-		int rot = str[i] % 64;
-		ret += str[i];
-		ret = ( ret << rot ) | ( ret >> ( 64 - rot ) );
-		ret ^= 888753891798317891;
-	}
 
-	return ret;
-}
-
-int load_file( char * fname, u8 ** buffer, ptri * fsize )
-{
-	FILE * pFile = fopen( fname, "r" );
+int loadFile(char* fname, char** buffer, int64_t* fsize){
+	FILE*  pFile = fopen (fname,"r");
 	size_t result;
-
-	if( pFile == NULL )
-	{
-		printf( "Cannot locate file %s.\n", fname );
-		return 1;
-	}
-
-	fseek( pFile, 0, SEEK_END );
-	*fsize = (ptri)ftell( pFile );
-	rewind( pFile );
+	if (pFile == NULL){ printf("Cannot locate file %s.\n", fname); return 0; }
+	fseek (pFile , 0 , SEEK_END);
+	*fsize = ftell (pFile);
+	rewind (pFile);
 
 	/* allocate memory to contain the whole file: */
-	*buffer = malloc( sizeof( u8 ) * ( *fsize ) );
-	if( buffer == NULL )
-	{
-		printf( "Memory error\n", stderr );
-		return 2;
-	}
+	*buffer = malloc((sizeof(char)*(*fsize)) + 4);
+	if (buffer == NULL) { printf("Memory error\n"); exit(2); }
 
 	/* copy the file into the buffer: */
-	result = fread( *buffer, 1, ( *fsize ), pFile );
-	if( result != ( *fsize ) )
-	{
-		printf( "Reading error\n", stderr );
-		return 3;
-	}
-
-	fclose( pFile );
-
-	return 0;
+	result = fread (*buffer,1,(*fsize),pFile);
+	if (result != (*fsize)) { printf("Reading error\n"); exit(3); }
+	
+	fclose(pFile);
+	return 1;
 }
 
-int get_lines( u8 * text, ptri ** lineIxs, ptri fsize, ptri columnct )
-{
+
+
+
+uint64_t hashString(char* text){
+	uint8_t* txt = (uint8_t*)text;
+	int        i = 0;
+	uint64_t ret = 93798170789;
+	while(txt[i]){
+		int rot = (txt[i] ^ ret) % 64;
+		ret     = (ret >> rot) | (ret << (64-rot));
+		ret    -= (txt[i] * 356189466161110287) + (517846210013319283 ^ i);
+        i++;
+	}
+	ret = ret? ret : i;
+	return ret;
+}
+
+
+uint64_t hashStrSize(char* text, int len){
+	uint8_t* txt = (uint8_t*)text;
+	uint64_t ret = 93798170789;
 	int i;
-	int linect = 1;
-	int lineIx = 1;
-	int colnct = 0;
-	int colnIx = 0;
-
-	for( i = 0; i < fsize; i++ )
-	{
-		if( text[i] == '\n' )
-		{
-			linect++;
-			colnct = 0;
-		}
-		else
-		{
-			colnct++;
-			if( colnct > columnct )
-			{
-				colnct = 0;
-				linect++;
-			}
-		}
+	for(i = 0; i < len; i++){
+		int rot = (txt[i] ^ ret) % 64;
+		ret     = (ret >> rot) | (ret << (64-rot));
+		ret    -= (txt[i] * 356189466161110287) + (517846210013319283 ^ i);
 	}
+	ret = ret? ret : len;
+	return ret;
+}
 
-	i           = 0;
-	*lineIxs    = malloc( sizeof( ptri ) * ( linect + 2 ) );
-	*lineIxs[0] = 0;
-	for( i = 0; i < fsize; i++ )
-	{
-		if( text[i] == '\n' )
-		{
-			( *lineIxs )[lineIx] = i + 1;
-			lineIx++;
-			colnIx = 0;
-		}
-		else
-		{
-			colnIx += ( text[i] == '\t' ) ? 4 : 1;
-			if( colnIx > columnct )
-			{
-				( *lineIxs )[lineIx] = i + 1;
-				colnIx               = 0;
-				lineIx++;
-			}
-		}
-	}
-	/**lineIxs[linect] = fsize;*/
 
-	return linect;
+void leftpad(int pad){
+	for(int i = 0; i < pad; i++) printf("  ");
 }
