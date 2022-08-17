@@ -3,18 +3,12 @@
 #include "stdio.h"
 
 #include "struct.h"
+#include "textbox.h"
 #include "util.h"
 
 #include "SDL2/SDL.h"
 
 
-typedef struct{
-	SDL_Window*  window;
-	SDL_Surface* screen;
-	SDL_Surface* font;
-
-	int h, w;
-}Gfx;
 
 
 int main(int ac, char** av){
