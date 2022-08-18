@@ -1,0 +1,90 @@
+#include "stdint.h"
+#include "stdlib.h"
+#include "stdio.h"
+
+#include "util.h"
+#include "struct.h"
+
+
+
+
+
+
+FibreTable makeFibreTable(int filect){
+	FibreTable ret;
+	ret.files			= malloc(sizeof(TextFile	) * filect);
+	ret.annotations		= malloc(sizeof(Annotation	) * filect * 1024);
+	ret.highlights		= malloc(sizeof(Highlight	) * filect * 1024);
+	ret.links			= malloc(sizeof(Link		) * filect *  512);
+	ret.sequences		= malloc(sizeof(Sequence	) * filect *  256);
+	ret.timestamps		= malloc(sizeof(Timestamp	) * filect *  256);
+	ret.timelines		= malloc(sizeof(Timeline	) * filect *    4);
+	
+	ret.flct = 0;	ret.flcap = filect;
+	ret.anct = 0;	ret.ancap = filect * 1024;
+	ret.hict = 0;	ret.hicap = filect * 1024;
+	ret.lkct = 0;	ret.lkcap = filect *  512;
+	ret.sqct = 0;	ret.sqcap = filect *  256;
+	ret.tsct = 0;	ret.tscap = filect *  256;
+	ret.tlct = 0;	ret.tlcap = filect *    4;
+	return ret;
+}
+
+
+void growFibreTable(FibreTable* tab, int fl, int an, int hi, int lk, int sq, int ts, int tl){
+	if(fl > tab->flcap){
+		TextFile* tmp = tab->files;
+		tab->files    = malloc(sizeof(TextFile	) * fl);
+		for(int i = 0; i < tab->flct; i++) tab->files[i] = tmp[i];
+		free(tmp);
+		tab->flcap = fl;
+	}
+	
+	if(an > tab->ancap){
+		Annotation* tmp 	= tab->annotations;
+		tab->annotations    = malloc(sizeof(Annotation) * an);
+		for(int i = 0; i < tab->anct; i++) tab->annotations[i] = tmp[i];
+		free(tmp);
+		tab->ancap = an;
+	}
+	
+	if(hi > tab->hicap){
+		Highlight* tmp 	= tab->highlights;
+		tab->highlights = malloc(sizeof(Highlight) * hi);
+		for(int i = 0; i < tab->hict; i++) tab->highlights[i] = tmp[i];
+		free(tmp);
+		tab->hicap = hi;
+	}
+	
+	if(lk > tab->lkcap){
+		Link* tmp 	= tab->links;
+		tab->links  = malloc(sizeof(Link	) * lk);
+		for(int i = 0; i < tab->lkct; i++) tab->links[i] = tmp[i];
+		free(tmp);
+		tab->lkcap = lk;
+	}
+	
+	if(sq > tab->sqcap){
+		Sequence* tmp  = tab->sequences;
+		tab->sequences = malloc(sizeof(Sequence	) * sq);
+		for(int i = 0; i < tab->sqct; i++) tab->sequences[i] = tmp[i];
+		free(tmp);
+		tab->sqcap = sq;
+	}
+	
+	if(ts > tab->tscap){
+		Timestamp* tmp  = tab->timestamps;
+		tab->timestamps = malloc(sizeof(Timestamp	) * ts);
+		for(int i = 0; i < tab->tsct; i++) tab->timestamps[i] = tmp[i];
+		free(tmp);
+		tab->tscap = ts;
+	}
+	
+	if(tl > tab->tlcap){
+		Timeline* tmp  = tab->timelines;
+		tab->timelines = malloc(sizeof(Timeline	) * tl);
+		for(int i = 0; i < tab->tlct; i++) tab->timelines[i] = tmp[i];
+		free(tmp);
+		tab->tlcap = tl;
+	}
+}

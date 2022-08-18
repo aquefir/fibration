@@ -47,6 +47,7 @@ typedef struct{
 
 
 typedef struct{
+	TextFile*		files;
 	Annotation*		annotations;
 	Highlight*		highlights;
 	Link*			links;
@@ -54,13 +55,24 @@ typedef struct{
 	Timestamp*		timestamps;
 	Timeline*		timelines;
 	
+	int				flct, flcap;
 	int				anct, ancap;
 	int				hict, hicap;
 	int				lkct, lkcap;
 	int				sqct, sqcap;
 	int				tsct, tscap;
 	int				tlct, tlcap;
-}Table;
+}FibreTable;
+
+
+
+FibreTable	makeFibreTable		(int);
+void		growFibreTable		(FibreTable*, int, int, int, int, int, int, int);
+
+
+
+
+
 
 
 

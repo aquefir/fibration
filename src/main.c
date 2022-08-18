@@ -32,6 +32,8 @@ int main(int ac, char** av){
 		}
 	}
 	
+	FibreTable ftab = makeFibreTable(ac + 8);
+	
 	/*
 		INIT SDL
 	*/
