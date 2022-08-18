@@ -88,3 +88,41 @@ void growFibreTable(FibreTable* tab, int fl, int an, int hi, int lk, int sq, int
 		tab->tlcap = tl;
 	}
 }
+
+
+
+
+
+
+/*
+	TODO:
+	* load text files
+	* draw text
+	* scroll/highlight text
+	* add annotation
+	* annotation text entry
+	* add link
+	* add sequence
+	* add timeline
+	* add timestamp
+	* follow link/sequence
+	* search string in file
+	* search string in annotations
+	* write annotations to file
+	* load annotations
+	* MVP
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
