@@ -47,8 +47,9 @@ int main(int ac, char** av){
 				SDL_WINDOW_SHOWN);
 	g.screen = SDL_GetWindowSurface(g.window);
 	g.font   = SDL_LoadBMP("font.bmp");
-
-
+	
+	TextBuilder bd;
+	TextBox b = makeTextBox(g.h/12, g.w/8, 0, 0);
 
 	int cont = 1;
 	while(cont){
@@ -57,7 +58,16 @@ int main(int ac, char** av){
 			if(e.type == SDL_QUIT) cont = 0;
 		}
 		
+		flushTextBox(&b);
+		resetTextBuilder(&bd);
 		
+		resetLineColor  (&bd, &b, 0x7f7f7f, 0       ,  0, -1, -1);
+		resetColumnColor(&bd, &b, 0x7f7f7f, 0       , 80, -1, -1);
+		
+		drawTextBox(&g, &b);
+		
+		
+		SDL_UpdateWindowSurface(g.window);
 		SDL_Delay(16);
 	}
 	SDL_Quit();
