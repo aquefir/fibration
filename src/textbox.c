@@ -235,10 +235,12 @@ int printButton(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWra
 
 
 
-void drawTextBox(Gfx* g, TextBox* b){
+void drawTextBox(Gfx* g){
 	int i, j;
 	uint32_t* pix  = g->screen->pixels;
 	uint32_t* font = g->font  ->pixels;
+
+	TextBox* b = &g->b;
 
 	for(i = 0; i < b->h; i++){
 		for(j = 0; j < b->w; j++){

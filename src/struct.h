@@ -4,11 +4,13 @@
 
 #include "stdint.h"
 
+#include "textbox.h"
+
 
 // Read-only text
 typedef struct{
 	char*	text;
-	int		len;
+	int64_t	len;
 }TextFile;
 
 // Annotations are based on a gap buffer
@@ -68,8 +70,8 @@ typedef struct{
 
 FibreTable	makeFibreTable		(int);
 void		growFibreTable		(FibreTable*, int, int, int, int, int, int, int);
-
-
+int			loadFibreTabFiles	(FibreTable*, char**, int);
+void		drawFibration		(Gfx*, FibreTable*);
 
 
 

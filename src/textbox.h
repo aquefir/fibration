@@ -9,14 +9,6 @@
 #include "SDL2/SDL.h"
 
 
-typedef struct{
-	SDL_Window*  window;
-	SDL_Surface* screen;
-	SDL_Surface* font;
-
-	int h, w;
-}Gfx;
-
 typedef enum{
 	ICON_VOID,
 	ICON_TEXT,
@@ -44,6 +36,18 @@ typedef struct{
 }TextBuilder;
 
 
+typedef struct{
+	SDL_Window*  window;
+	SDL_Surface* screen;
+	SDL_Surface* font;
+	
+	TextBox		 b;
+	TextBuilder	 bd;
+
+	int h, w;
+}Gfx;
+
+
 TextBox 	makeTextBox		(int, int, int, int);
 int 		printText		(TextBuilder*, TextBox*, char*, int, int);
 int			printSpace		(TextBuilder*, TextBox*, int, int, int);
@@ -54,7 +58,7 @@ void		resetLineColor	(TextBuilder*, TextBox*, uint32_t, uint32_t, int, int, int)
 void		resetColumnColor(TextBuilder*, TextBox*, uint32_t, uint32_t, int, int, int);
 void		resetTextBuilder(TextBuilder*);
 int 		printButton		(TextBuilder*, TextBox*, char*, int, int, uint32_t);
-void		drawTextBox		(Gfx*, TextBox*);
+void		drawTextBox		(Gfx*);
 void		flushTextBox	(TextBox*);
 
 

@@ -4,6 +4,7 @@
 
 #include "util.h"
 #include "struct.h"
+#include "textbox.h"
 
 
 
@@ -90,7 +91,34 @@ void growFibreTable(FibreTable* tab, int fl, int an, int hi, int lk, int sq, int
 }
 
 
+int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
+	growFibreTable(tab, filect, 0, 0, 0, 0, 0, 0);
+	
+	int loaded = 0;
+	for(int i = 0; i < filect; i++){
+		if(loadFile(filepaths[i], &tab->files[i].text, &tab->files[i].len)){
+			loaded++;
+		}else{
+			printf("File %s could not be loaded\n", filepaths[i]);
+		}
+	}
+	
+	return loaded;
+}
 
+
+
+void drawFibration(Gfx* g, FibreTable* tab){
+	TextBox*     b  = &g->b;
+	TextBuilder* bd = &g->bd;
+	
+	flushTextBox(b);
+	resetTextBuilder(bd);
+		
+	resetLineColor  (bd, b, 0x7f7f7f, 0       ,  0, -1, -1);
+	resetColumnColor(bd, b, 0x7f7f7f, 0       , 80, -1, -1);
+	
+}
 
 
 
