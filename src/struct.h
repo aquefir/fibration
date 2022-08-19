@@ -11,6 +11,7 @@
 typedef struct{
 	char*	text;
 	int64_t	len;
+	int64_t scroll;
 }TextFile;
 
 // Annotations are based on a gap buffer
@@ -49,6 +50,7 @@ typedef struct{
 
 
 typedef struct{
+	// Data structures
 	TextFile*		files;
 	Annotation*		annotations;
 	Highlight*		highlights;
@@ -56,7 +58,6 @@ typedef struct{
 	Sequence*		sequences;
 	Timestamp*		timestamps;
 	Timeline*		timelines;
-	
 	int				flct, flcap;
 	int				anct, ancap;
 	int				hict, hicap;
@@ -64,6 +65,12 @@ typedef struct{
 	int				sqct, sqcap;
 	int				tsct, tscap;
 	int				tlct, tlcap;
+	
+	// Interface
+	int				viewFile;
+	int				viewAnnotation;
+	
+	int				cont;
 }FibreTable;
 
 
@@ -72,7 +79,7 @@ FibreTable	makeFibreTable		(int);
 void		growFibreTable		(FibreTable*, int, int, int, int, int, int, int);
 int			loadFibreTabFiles	(FibreTable*, char**, int);
 void		drawFibration		(Gfx*, FibreTable*);
-
+void		updateFibration		(FibreTable*);
 
 
 

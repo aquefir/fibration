@@ -5,6 +5,7 @@
 #include "util.h"
 #include "struct.h"
 #include "textbox.h"
+#include "analysis.h"
 
 
 
@@ -13,6 +14,7 @@
 
 FibreTable makeFibreTable(int filect){
 	FibreTable ret;
+	// Data structures
 	ret.files			= malloc(sizeof(TextFile	) * filect);
 	ret.annotations		= malloc(sizeof(Annotation	) * filect * 1024);
 	ret.highlights		= malloc(sizeof(Highlight	) * filect * 1024);
@@ -28,6 +30,13 @@ FibreTable makeFibreTable(int filect){
 	ret.sqct = 0;	ret.sqcap = filect *  256;
 	ret.tsct = 0;	ret.tscap = filect *  256;
 	ret.tlct = 0;	ret.tlcap = filect *    4;
+	
+	// Interface
+	ret.viewFile		= 0;
+	ret.viewAnnotation	= 0;
+	
+	ret.cont			= 1;
+	
 	return ret;
 }
 
@@ -97,6 +106,7 @@ int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
 	int loaded = 0;
 	for(int i = 0; i < filect; i++){
 		if(loadFile(filepaths[i], &tab->files[i].text, &tab->files[i].len)){
+			tab->files[i].scroll = 0;
 			loaded++;
 		}else{
 			printf("File %s could not be loaded\n", filepaths[i]);
@@ -118,7 +128,36 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	resetLineColor  (bd, b, 0x7f7f7f, 0       ,  0, -1, -1);
 	resetColumnColor(bd, b, 0x7f7f7f, 0       , 80, -1, -1);
 	
+	bd->line = 1;
+	int vf   = tab->viewFile;
+	int lnix = nextLine(tab->files[vf], tab->files[vf].scroll);
+	
+	printText(bd, b, &tab->files[vf].text[lnix], 1, 1);
 }
+
+
+void updateFibration(FibreTable* tab){
+	SDL_Event e;
+	while(SDL_PollEvent(&e)){
+		switch(e.type){
+			case SDL_QUIT : tab->cont = 0; break;
+		
+			case SDL_MOUSEWHEEL: {
+				// This is definitely not correct, but is close enough for now
+				int line = 0;
+				line -= e.wheel.y;
+				line = ( line < 0 ) ? 0 : line;
+				line = ( line > tab->files[tab->viewFile].len )
+					? tab->files[tab->viewFile].len
+					: line;
+				tab->files[tab->viewFile].scroll += line;
+				printf("SCROLL=%i\n", tab->files[tab->viewFile].scroll);
+			}
+			break;
+		}
+	}
+}
+
 
 
 

@@ -41,12 +41,8 @@ int main(int ac, char** av){
 	
 	g.b = makeTextBox(g.h/12, g.w/8, 0, 0);
 
-	int cont = 1;
-	while(cont){
-		SDL_Event e;
-		while(SDL_PollEvent(&e)){
-			if(e.type == SDL_QUIT) cont = 0;
-		}
+	while(ftab.cont){
+		updateFibration(&ftab);
 		
 		
 		drawFibration(&g, &ftab);
