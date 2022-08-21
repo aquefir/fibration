@@ -10,7 +10,8 @@
 // Read-only text
 typedef struct{
 	char*	text;
-	int64_t	len;
+	int*	lines;
+	int64_t	len, linect;
 	int64_t scroll;
 }TextFile;
 

@@ -10,7 +10,8 @@
 
 
 
-int nextLine(TextFile, int);
+int 		nextLine		(TextFile, int);
+int 		getLineTable	(TextFile*);
 
 
 #endif

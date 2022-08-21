@@ -107,6 +107,7 @@ int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
 	for(int i = 0; i < filect; i++){
 		if(loadFile(filepaths[i], &tab->files[i].text, &tab->files[i].len)){
 			tab->files[i].scroll = 0;
+			getLineTable(&tab->files[i]);
 			loaded++;
 		}else{
 			printf("File %s could not be loaded\n", filepaths[i]);
@@ -130,7 +131,7 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	
 	bd->line = 1;
 	int vf   = tab->viewFile;
-	int lnix = nextLine(tab->files[vf], tab->files[vf].scroll);
+	int lnix = tab->files[vf].lines[tab->files[vf].scroll];
 	
 	printText(bd, b, &tab->files[vf].text[lnix], 1, 1);
 }
@@ -143,15 +144,14 @@ void updateFibration(FibreTable* tab){
 			case SDL_QUIT : tab->cont = 0; break;
 		
 			case SDL_MOUSEWHEEL: {
-				// This is definitely not correct, but is close enough for now
-				int line = 0;
+				int line = tab->files[tab->viewFile].scroll;
 				line -= e.wheel.y;
 				line = ( line < 0 ) ? 0 : line;
-				line = ( line > tab->files[tab->viewFile].len )
-					? tab->files[tab->viewFile].len
+				line = ( line > tab->files[tab->viewFile].linect )
+					? tab->files[tab->viewFile].linect
 					: line;
-				tab->files[tab->viewFile].scroll += line;
-				printf("SCROLL=%i\n", tab->files[tab->viewFile].scroll);
+				tab->files[tab->viewFile].scroll = line;
+				//printf("SCROLL=%i\n", tab->files[tab->viewFile].scroll);
 			}
 			break;
 		}
@@ -163,9 +163,9 @@ void updateFibration(FibreTable* tab){
 
 /*
 	TODO:
-	* load text files
-	* draw text
-	* scroll/highlight text
+	x load text files
+	x draw text
+	+ scroll/highlight text
 	* add annotation
 	* annotation text entry
 	* add link
