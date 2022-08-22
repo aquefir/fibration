@@ -114,6 +114,8 @@ int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
 		}
 	}
 	
+	tab->flct = filect;
+	
 	return loaded;
 }
 
@@ -129,15 +131,31 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	resetLineColor  (bd, b, 0x7f7f7f, 0       ,  0, -1, -1);
 	resetColumnColor(bd, b, 0x7f7f7f, 0       , 80, -1, -1);
 	
-	bd->line = 1;
-	int vf   = tab->viewFile;
-	int lnix = tab->files[vf].lines[tab->files[vf].scroll];
+	bd->bg   = 0x3f3f3f;
+	if(tab->viewFile <= 0) bd->fg = 0x7f7f7f;
+	bd->line = 0; bd->column = 1;
+	printButton(bd, b, "[\x11]", 0, 0, 1);
+	bd->fg = 0xffffff;
+	
+	if(tab->viewFile+1 >= tab->flct) bd->fg = 0x7f7f7f;
+	bd->line = 0; bd->column = 76;
+	printButton(bd, b, "[\x10]", 0, 0, 2);
+	bd->bg   = 0;
+	bd->fg = 0xffffff;
+	
+	bd->line   = 0;
+	bd->column = 0;
+	int vf     = tab->viewFile;
+	int lnix   = tab->files[vf].lines[tab->files[vf].scroll];
 	
 	printText(bd, b, &tab->files[vf].text[lnix], 1, 1);
 }
 
 
-void updateFibration(FibreTable* tab){
+void updateFibration(Gfx* g, FibreTable* tab){
+	TextBox*     b  = &g->b;
+	TextBuilder* bd = &g->bd;
+
 	SDL_Event e;
 	while(SDL_PollEvent(&e)){
 		switch(e.type){
@@ -152,6 +170,30 @@ void updateFibration(FibreTable* tab){
 					: line;
 				tab->files[tab->viewFile].scroll = line;
 				//printf("SCROLL=%i\n", tab->files[tab->viewFile].scroll);
+			}
+			break;
+			
+			case SDL_MOUSEBUTTONDOWN: {
+				if( e.button.button == SDL_BUTTON_LEFT ){
+					int x  = e.button.x /  8;
+					int y  = e.button.y / 12;
+					
+					int ix = (y * g->w) + x;
+					if(b->icon[ix] == ICON_BUTTON){
+						int fn = b->func[ix];
+						
+						switch(fn){
+							case 1 : {
+								tab->viewFile--;
+								if(tab->viewFile < 0) tab->viewFile = 0;
+							} break;
+							case 2 : {
+								tab->viewFile++;
+								if(tab->viewFile >= tab->flct) tab->viewFile = tab->flct-1;
+							} break;
+						}
+					}
+				}
 			}
 			break;
 		}

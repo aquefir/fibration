@@ -80,7 +80,7 @@ FibreTable	makeFibreTable		(int);
 void		growFibreTable		(FibreTable*, int, int, int, int, int, int, int);
 int			loadFibreTabFiles	(FibreTable*, char**, int);
 void		drawFibration		(Gfx*, FibreTable*);
-void		updateFibration		(FibreTable*);
+void		updateFibration		(Gfx*, FibreTable*);
 
 
 
