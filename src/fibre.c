@@ -32,10 +32,14 @@ FibreTable makeFibreTable(int filect){
 	ret.tlct = 0;	ret.tlcap = filect *    4;
 	
 	// Interface
-	ret.viewFile		= 0;
-	ret.viewAnnotation	= 0;
+	ret.viewFile		=  0;
+	ret.viewAnnotation	=  0;
 	
-	ret.cont			= 1;
+	ret.hl_opn			= -1;
+	ret.hl_end			= -1;
+	ret.hc_opn			= -1;
+	ret.hc_end			= -1;
+	ret.cont			=  1;
 	
 	return ret;
 }
