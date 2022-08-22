@@ -19,12 +19,13 @@ int nextLine(TextFile f, int ix){
 
 
 int getLineTable(TextFile* f){
-	f->linect = 0;
-	for(int i = 0; i < f->len; i++)
+	f->linect   = 1;
+	for(int i   = 0; i < f->len; i++)
 		if(f->text[i] == '\n') f->linect++;
-	f->lines  = malloc(sizeof(int) * f->linect);
-	f->linect = 0;
-	for(int i = 0; i < f->len; i++){
+	f->lines    = malloc(sizeof(int) * f->linect);
+	f->linect   = 1;
+	f->lines[0] = 0;
+	for(int i   = 0; i < f->len; i++){
 		if(f->text[i] == '\n'){
 			f->lines[f->linect] = i;
 			f->linect++;
