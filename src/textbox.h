@@ -24,7 +24,6 @@ typedef struct{
 	
 	int			h, w, x, y;
 	
-	int			hll_opn, hll_end, hlc_opn, hlc_end;
 	char		flip;
 }TextBox;
 

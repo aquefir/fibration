@@ -42,10 +42,6 @@ TextBox makeTextBox(int h, int w, int x, int y){
 	ret.icon  = ret.iconA;
 	ret.flip  = 0;
 	
-	ret.hll_opn = -1;
-	ret.hll_end = -1;
-	ret.hlc_opn = -1;
-	ret.hlc_end = -1;
 	for(i = 0; i < (h * w); i++){
 		ret.textA[i] = 0;
 		ret.bgA  [i] = 0;
@@ -306,7 +302,6 @@ void drawTextBox(Gfx* g){
 			|| (b->fgA  [ix] != b->fgB  [ix])
 			|| (b->funcA[ix] != b->funcB[ix])
 			|| (b->iconA[ix] != b->iconB[ix])){
-				int isHighlight = (i >= b->hll_opn) && (i <= b->hll_end) && (j >= b->hlc_opn) && (j <= b->hlc_end);
 			
 				int xi, yi;
 				for(yi = 0; yi < 12; yi++){
