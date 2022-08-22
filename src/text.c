@@ -33,3 +33,10 @@ int getLineTable(TextFile* f){
 	}
 	return f->linect;
 }
+
+
+void preprocessText(TextFile* f){
+	for(int i = 0; i < f->len; i++){
+		if((f->text[i] > 0x7f) || (f->text[i] < 0)) f->text[i] = 0xfe;
+	}
+}

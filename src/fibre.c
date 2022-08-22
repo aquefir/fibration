@@ -111,7 +111,8 @@ int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
 	for(int i = 0; i < filect; i++){
 		if(loadFile(filepaths[i], &tab->files[i].text, &tab->files[i].len)){
 			tab->files[i].scroll = 0;
-			getLineTable(&tab->files[i]);
+			getLineTable  (&tab->files[i]);
+			preprocessText(&tab->files[i]);
 			loaded++;
 		}else{
 			printf("File %s could not be loaded\n", filepaths[i]);

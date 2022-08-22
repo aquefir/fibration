@@ -12,6 +12,6 @@
 
 int 		nextLine		(TextFile, int);
 int 		getLineTable	(TextFile*);
-
+void		preprocessText	(TextFile*);
 
 #endif
