@@ -106,6 +106,56 @@ int printText(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWrap)
 	return 1;
 }
 
+
+int printTextRect(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWrap, Rect r){
+	int i = 0;
+	bd->line   = r.y;
+	bd->column = r.x;
+	
+	int cstop  = r.x + r.w;
+	int lstop  = r.y + r.h;
+	while(txt[i]){
+		if(txt[i] == '\n'){
+			bd->line++;
+			bd->column = r.x;
+		}else if(txt[i] == '\t'){
+			bd->column += 4;
+			if(bd->column >= cstop){
+				if(!colWrap) return 0;
+				bd->column = r.x;
+				bd->line++;
+				if(bd->line >= lstop){
+					if(!lineWrap) return 0;
+					bd->line = r.y;
+				}
+			}
+		}else{
+			int ix = (bd->line * b->w) + bd->column;
+			if( ix < (b ->h    * b->w)){
+				b->text[ix] = txt[i];
+				b->bg  [ix] = bd->bg;
+				b->fg  [ix] = bd->fg;
+				b->icon[ix] = ICON_TEXT;
+			}else{
+				return 1;
+			}
+		}
+		bd->column++;
+		if(bd->column >= cstop){
+			if(!colWrap) return 0;
+			bd->column = r.x;
+			bd->line++;
+			if(bd->line >= lstop){
+				if(!lineWrap) return 0;
+				bd->line = r.y;
+			}
+		}
+		i++;
+	}
+	return 1;
+}
+
+
 int printSpace(TextBuilder* bd, TextBox* b, int len, int lineWrap, int colWrap){
 	for(int i = 0; i < len; i++){
 		int ix = (bd->line * b->w) + bd->column;

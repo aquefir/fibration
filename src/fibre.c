@@ -148,7 +148,8 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	int vf     = tab->viewFile;
 	int lnix   = tab->files[vf].lines[tab->files[vf].scroll];
 	
-	printText(bd, b, &tab->files[vf].text[lnix], 1, 1);
+	Rect r = (Rect){.x=1, .y=1, .h=b->h-1, .w=(b->w/2)-1};
+	printTextRect(bd, b, &tab->files[vf].text[lnix], 1, 1, r);
 }
 
 

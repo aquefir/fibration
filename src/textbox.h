@@ -35,6 +35,10 @@ typedef struct{
 	int			line, column;
 }TextBuilder;
 
+typedef struct{
+	int			h, w, x, y;
+}Rect;
+
 
 typedef struct{
 	SDL_Window*  window;
@@ -50,6 +54,7 @@ typedef struct{
 
 TextBox 	makeTextBox		(int, int, int, int);
 int 		printText		(TextBuilder*, TextBox*, char*, int, int);
+int			printTextRect	(TextBuilder*, TextBox*, char*, int, int, Rect);
 int			printSpace		(TextBuilder*, TextBox*, int, int, int);
 int			printTextSize	(TextBuilder*, TextBox*, char*, int, int, int);
 int			printNumber		(TextBuilder*, TextBox*, int, int, int, int);
