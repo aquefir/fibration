@@ -171,8 +171,8 @@ void updateFibration(Gfx* g, FibreTable* tab){
 				int line = tab->files[tab->viewFile].scroll;
 				line -= e.wheel.y;
 				line = ( line < 0 ) ? 0 : line;
-				line = ( line > tab->files[tab->viewFile].linect )
-					? tab->files[tab->viewFile].linect
+				line = ( line >= tab->files[tab->viewFile].linect )
+					? tab->files[tab->viewFile].linect-1
 					: line;
 				tab->files[tab->viewFile].scroll = line;
 				//printf("SCROLL=%i\n", tab->files[tab->viewFile].scroll);
@@ -197,6 +197,11 @@ void updateFibration(Gfx* g, FibreTable* tab){
 								tab->viewFile++;
 								if(tab->viewFile >= tab->flct) tab->viewFile = tab->flct-1;
 							} break;
+						}
+					}else if(b->icon[ix] == ICON_TEXT){
+						if(x < 80){
+							int line = y + tab->files[tab->viewFile].scroll;
+							// TODO: fix this so that it accounts for line wrapping
 						}
 					}
 				}
