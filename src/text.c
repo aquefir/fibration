@@ -23,7 +23,11 @@ int getLineTable(TextFile* f){
 	f->dlinect  = 1;
 	int  fill   = 0;
 	for(int i   = 0; i < f->len; i++){
-		if(f->text[i] == '\n') f->linect++;
+		if(f->text[i] == '\n'){
+			f-> linect++;
+			f->dlinect++;
+			fill = 0;
+		}
 		fill++;
 		if(fill >= 78){
 			f->dlinect++;
@@ -39,8 +43,11 @@ int getLineTable(TextFile* f){
 	fill            = 0;
 	for(int i       = 0; i < f->len; i++){
 		if(f->text[i] == '\n'){
-			f->lines[f->linect] = i;
-			f->linect++;
+			f->    lines[f-> linect] = i;
+			f-> linect++;
+			f->drawlines[f->dlinect] = i;
+			f->dlinect++;
+			fill = 0;
 		}
 		fill++;
 		if(fill >= 78){
