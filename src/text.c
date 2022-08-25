@@ -19,7 +19,7 @@ int nextLine(TextFile f, int ix){
 
 
 int getLineTable(TextFile* f){
-	f-> linect   = 1;
+	f-> linect  = 1;
 	f->dlinect  = 1;
 	int  fill   = 0;
 	for(int i   = 0; i < f->len; i++){
@@ -29,7 +29,7 @@ int getLineTable(TextFile* f){
 			fill = 0;
 		}
 		fill++;
-		if(fill >= 78){
+		if(fill >= 80){
 			f->dlinect++;
 			fill = 0;
 		}
@@ -50,7 +50,7 @@ int getLineTable(TextFile* f){
 			fill = 0;
 		}
 		fill++;
-		if(fill >= 78){
+		if(fill >= 80){
 			f->drawlines[f->dlinect] = i;
 			f->dlinect++;
 			fill = 0;
@@ -68,9 +68,12 @@ void preprocessText(TextFile* f){
 
 
 int highlightPos(TextFile* f, int l, int c){
-	
-	
-	return 0;
+	int line = f->scroll + l;
+	if( line > f->dlinect ) return f->len-1;
+	if( line <          0 ) return 0;		// this case shouldn't arise, but just in case
+	int pos  = f->drawlines[line] + c;
+	if( pos >= f->len     ) return f->len-1;
+	return pos;
 }
 
 

@@ -13,5 +13,6 @@
 int 		nextLine		(TextFile, int);
 int 		getLineTable	(TextFile*);
 void		preprocessText	(TextFile*);
+int			highlightPos	(TextFile*, int, int);
 
 #endif

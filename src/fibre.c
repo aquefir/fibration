@@ -37,8 +37,6 @@ FibreTable makeFibreTable(int filect){
 	
 	ret.hl_opn			= -1;
 	ret.hl_end			= -1;
-	ret.hc_opn			= -1;
-	ret.hc_end			= -1;
 	ret.cont			=  1;
 	
 	return ret;
@@ -153,7 +151,7 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	int vf     = tab->viewFile;
 	int lnix   = tab->files[vf].drawlines[tab->files[vf].scroll];
 	
-	Rect r = (Rect){.x=1, .y=1, .h=b->h-1, .w=(b->w/2)-1};
+	Rect r = (Rect){.x=1, .y=1, .h=b->h-1, .w=(b->w/2)-1, .opn=tab->hl_opn, .end=tab->hl_end};
 	printTextRect(bd, b, &tab->files[vf].text[lnix], 1, 1, r);
 }
 
@@ -176,8 +174,7 @@ void updateFibration(Gfx* g, FibreTable* tab){
 					: line;
 				tab->files[tab->viewFile].scroll = line;
 				//printf("SCROLL=%i\n", tab->files[tab->viewFile].scroll);
-			}
-			break;
+			} break;
 			
 			case SDL_MOUSEBUTTONDOWN: {
 				if( e.button.button == SDL_BUTTON_LEFT ){
@@ -200,13 +197,39 @@ void updateFibration(Gfx* g, FibreTable* tab){
 						}
 					}else if(b->icon[ix] == ICON_TEXT){
 						if(x < 80){
-							int line = y + tab->files[tab->viewFile].scroll;
-							// TODO: fix this so that it accounts for line wrapping
+							int ny    = y-1;
+							int line  = ny + tab->files[tab->viewFile].scroll;
+							int pos   = highlightPos(&tab->files[tab->viewFile], line, x);
+							tab->hl_opn = pos;
+							tab->hl_end = -1;
 						}
 					}
 				}
-			}
-			break;
+			} break;
+			
+			case SDL_MOUSEBUTTONUP: {
+				if( e.button.button == SDL_BUTTON_LEFT ) {
+					int x  = e.button.x /  8;
+					int y  = e.button.y / 12;
+					
+					int ix = (y * g->w) + x;
+					if(b->icon[ix] == ICON_TEXT){
+						int ny   = y-1;
+						int nx   = (x >= 80)? 79 : x;
+						int line = ny + tab->files[tab->viewFile].scroll;
+						int pos  = highlightPos(&tab->files[tab->viewFile], line, nx);
+						
+						if(tab->hl_opn != -1){
+							tab->hl_end = pos;
+							if(tab->hl_end < tab->hl_opn){
+								int tmp     = tab->hl_opn;
+								tab->hl_opn = tab->hl_end;
+								tab->hl_end = tmp;
+							}
+						}
+					}
+				}
+			} break;
 		}
 	}
 }

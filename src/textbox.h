@@ -36,6 +36,8 @@ typedef struct{
 
 typedef struct{
 	int			h, w, x, y;
+	
+	int			opn, end;	// FIXME: remove these later
 }Rect;
 
 
