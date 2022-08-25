@@ -11,7 +11,9 @@
 typedef struct{
 	char*	text;
 	int*	lines;
-	int64_t	len, linect;
+	int*	drawlines;
+	int64_t	 len,  linect;
+	int64_t	dlen, dlinect;
 	int64_t scroll;
 }TextFile;
 
