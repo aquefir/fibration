@@ -152,6 +152,11 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	int lnix   = tab->files[vf].drawlines[tab->files[vf].scroll];
 	
 	Rect r = (Rect){.x=1, .y=1, .h=b->h-1, .w=(b->w/2)-1, .opn=tab->hl_opn, .end=tab->hl_end};
+	if(tab->hl_on && (tab->hl_opn > tab->hl_end) && (tab->hl_end != -1) && (tab->hl_opn != -1)){
+		int tmp = r.opn;
+		r.opn   = r.end;
+		r.end   = tmp;
+	}
 	printTextRect(bd, b, &tab->files[vf].text[lnix], 1, 1, r);
 }
 
@@ -181,6 +186,8 @@ void updateFibration(Gfx* g, FibreTable* tab){
 					int x  = e.button.x /  8;
 					int y  = e.button.y / 12;
 					
+					printf("v %i %i\n", x, y);
+					
 					int ix = (y * g->w) + x;
 					if(b->icon[ix] == ICON_BUTTON){
 						int fn = b->func[ix];
@@ -195,16 +202,30 @@ void updateFibration(Gfx* g, FibreTable* tab){
 								if(tab->viewFile >= tab->flct) tab->viewFile = tab->flct-1;
 							} break;
 						}
-					}else if(b->icon[ix] == ICON_TEXT){
-						if(x < 80){
-							int ny    = y-1;
-							int line  = ny + tab->files[tab->viewFile].scroll;
-							int pos   = highlightPos(&tab->files[tab->viewFile], line, x);
-							tab->hl_opn = pos;
-							tab->hl_end = -1;
-						}
+					}else if((x < 80) && (y >= 1)){
+						int ny    = y-1;
+						int line  = ny + tab->files[tab->viewFile].scroll;
+						int pos   = highlightPos(&tab->files[tab->viewFile], line, x);
+						tab->hl_opn = pos;
+						tab->hl_end = -1;
+						tab->hl_on  =  1;
 					}
 				}
+			} break;
+			
+			case SDL_MOUSEMOTION:{
+				int x  = e.button.x /  8;
+				int y  = e.button.y / 12;
+				
+				if(tab->hl_on){
+					int ny   = y-1;
+					int nx   = (x >= 80)? 79 : x;
+					int line = ny + tab->files[tab->viewFile].scroll;
+					int pos  = highlightPos(&tab->files[tab->viewFile], line, nx);
+				
+					tab->hl_end = pos;
+				}
+			
 			} break;
 			
 			case SDL_MOUSEBUTTONUP: {
@@ -212,20 +233,23 @@ void updateFibration(Gfx* g, FibreTable* tab){
 					int x  = e.button.x /  8;
 					int y  = e.button.y / 12;
 					
+					printf("^ %i %i\n", x, y);
+					
 					int ix = (y * g->w) + x;
-					if(b->icon[ix] == ICON_TEXT){
+					if((x < 80) && (y >= 1)){
 						int ny   = y-1;
 						int nx   = (x >= 80)? 79 : x;
 						int line = ny + tab->files[tab->viewFile].scroll;
 						int pos  = highlightPos(&tab->files[tab->viewFile], line, nx);
 						
-						if(tab->hl_opn != -1){
+						if(tab->hl_on){
 							tab->hl_end = pos;
 							if(tab->hl_end < tab->hl_opn){
 								int tmp     = tab->hl_opn;
 								tab->hl_opn = tab->hl_end;
 								tab->hl_end = tmp;
 							}
+							tab->hl_on = 0;
 						}
 					}
 				}
