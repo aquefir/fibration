@@ -37,6 +37,7 @@ FibreTable makeFibreTable(int filect){
 	
 	ret.hl_opn			= -1;
 	ret.hl_end			= -1;
+	ret.hl_on			=  0;
 	ret.cont			=  1;
 	
 	return ret;
@@ -183,10 +184,8 @@ void updateFibration(Gfx* g, FibreTable* tab){
 			
 			case SDL_MOUSEBUTTONDOWN: {
 				if( e.button.button == SDL_BUTTON_LEFT ){
-					int x  = e.button.x /  8;
-					int y  = e.button.y / 12;
-					
-					printf("v %i %i\n", x, y);
+					int x  = (e.button.x-4) /  8;
+					int y  =  e.button.y    / 12;
 					
 					int ix = (y * g->w) + x;
 					if(b->icon[ix] == ICON_BUTTON){
@@ -214,12 +213,12 @@ void updateFibration(Gfx* g, FibreTable* tab){
 			} break;
 			
 			case SDL_MOUSEMOTION:{
-				int x  = e.button.x /  8;
-				int y  = e.button.y / 12;
+				int x  = (e.button.x-4) /  8;
+				int y  =  e.button.y    / 12;
 				
 				if(tab->hl_on){
 					int ny   = y-1;
-					int nx   = (x >= 80)? 79 : x;
+					int nx   = (x >= 80)? 79 : x-1;
 					int line = ny + tab->files[tab->viewFile].scroll;
 					int pos  = highlightPos(&tab->files[tab->viewFile], line, nx);
 				
@@ -233,12 +232,10 @@ void updateFibration(Gfx* g, FibreTable* tab){
 					int x  = e.button.x /  8;
 					int y  = e.button.y / 12;
 					
-					printf("^ %i %i\n", x, y);
-					
 					int ix = (y * g->w) + x;
 					if((x < 80) && (y >= 1)){
 						int ny   = y-1;
-						int nx   = (x >= 80)? 79 : x;
+						int nx   = (x >= 80)? 79 : x-1;
 						int line = ny + tab->files[tab->viewFile].scroll;
 						int pos  = highlightPos(&tab->files[tab->viewFile], line, nx);
 						
