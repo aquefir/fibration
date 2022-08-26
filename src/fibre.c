@@ -152,7 +152,7 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	int vf     = tab->viewFile;
 	int lnix   = tab->files[vf].drawlines[tab->files[vf].scroll];
 	
-	Rect r = (Rect){.x=1, .y=1, .h=b->h-1, .w=(b->w/2)-1, .opn=tab->hl_opn, .end=tab->hl_end};
+	Rect r = (Rect){.x=1, .y=1, .h=b->h-1, .w=(b->w/2)-1, .opn=tab->hl_opn, .end=tab->hl_end, .index=lnix};
 	if(tab->hl_on && (tab->hl_opn > tab->hl_end) && (tab->hl_end != -1) && (tab->hl_opn != -1)){
 		int tmp = r.opn;
 		r.opn   = r.end;
