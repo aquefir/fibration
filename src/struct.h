@@ -7,14 +7,25 @@
 #include "textbox.h"
 
 
+
+// Highlight
+typedef struct{
+	int		start, end;
+	uint8_t	color;
+}Highlight;
+
 // Read-only text
 typedef struct{
-	char*	text;
-	int*	lines;
-	int*	drawlines;
-	int64_t	 len,  linect;
-	int64_t	dlen, dlinect;
-	int64_t scroll;
+	char*		text;
+	int*		lines;
+	int*		drawlines;
+	
+	Highlight*	hls;
+	int			hlct, hlcap;
+	
+	int64_t		 len,  linect;
+	int64_t		dlen, dlinect;
+	int64_t 	scroll;
 }TextFile;
 
 // Annotations are based on a gap buffer
@@ -22,12 +33,6 @@ typedef struct{
 	char*	text;
 	int		len, cap, cursor;
 }Annotation;
-
-// Highlight
-typedef struct{
-	int		file, start, end;
-	uint8_t	color;
-}Highlight;
 
 // Link
 typedef struct{
@@ -56,7 +61,6 @@ typedef struct{
 	// Data structures
 	TextFile*		files;
 	Annotation*		annotations;
-	Highlight*		highlights;
 	Link*			links;
 	Sequence*		sequences;
 	Timestamp*		timestamps;
@@ -81,7 +85,7 @@ typedef struct{
 
 
 FibreTable	makeFibreTable		(int);
-void		growFibreTable		(FibreTable*, int, int, int, int, int, int, int);
+void		growFibreTable		(FibreTable*, int, int, int, int, int, int);
 int			loadFibreTabFiles	(FibreTable*, char**, int);
 void		drawFibration		(Gfx*, FibreTable*);
 void		updateFibration		(Gfx*, FibreTable*);

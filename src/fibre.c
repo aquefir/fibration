@@ -17,7 +17,6 @@ FibreTable makeFibreTable(int filect){
 	// Data structures
 	ret.files			= malloc(sizeof(TextFile	) * filect);
 	ret.annotations		= malloc(sizeof(Annotation	) * filect * 1024);
-	ret.highlights		= malloc(sizeof(Highlight	) * filect * 1024);
 	ret.links			= malloc(sizeof(Link		) * filect *  512);
 	ret.sequences		= malloc(sizeof(Sequence	) * filect *  256);
 	ret.timestamps		= malloc(sizeof(Timestamp	) * filect *  256);
@@ -44,7 +43,7 @@ FibreTable makeFibreTable(int filect){
 }
 
 
-void growFibreTable(FibreTable* tab, int fl, int an, int hi, int lk, int sq, int ts, int tl){
+void growFibreTable(FibreTable* tab, int fl, int an, int lk, int sq, int ts, int tl){
 	if(fl > tab->flcap){
 		TextFile* tmp = tab->files;
 		tab->files    = malloc(sizeof(TextFile	) * fl);
@@ -59,14 +58,6 @@ void growFibreTable(FibreTable* tab, int fl, int an, int hi, int lk, int sq, int
 		for(int i = 0; i < tab->anct; i++) tab->annotations[i] = tmp[i];
 		free(tmp);
 		tab->ancap = an;
-	}
-	
-	if(hi > tab->hicap){
-		Highlight* tmp 	= tab->highlights;
-		tab->highlights = malloc(sizeof(Highlight) * hi);
-		for(int i = 0; i < tab->hict; i++) tab->highlights[i] = tmp[i];
-		free(tmp);
-		tab->hicap = hi;
 	}
 	
 	if(lk > tab->lkcap){
@@ -104,7 +95,7 @@ void growFibreTable(FibreTable* tab, int fl, int an, int hi, int lk, int sq, int
 
 
 int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
-	growFibreTable(tab, filect, 0, 0, 0, 0, 0, 0);
+	growFibreTable(tab, filect, 0, 0, 0, 0, 0);
 	
 	int loaded = 0;
 	for(int i = 0; i < filect; i++){
