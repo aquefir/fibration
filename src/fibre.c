@@ -34,11 +34,6 @@ FibreTable makeFibreTable(int filect){
 	ret.viewFile		=  0;
 	ret.viewAnnotation	=  0;
 	
-	//ret.hl_opn			= -1;
-	//ret.hl_end			= -1;
-	//ret.hl_on			=  0;
-	//ret.cont			=  1;
-	
 	return ret;
 }
 
@@ -176,7 +171,20 @@ void updateFibration(Gfx* g, FibreTable* tab){
 					int y  =  e.button.y    / 12;
 					
 					int ix = (y * g->w) + x;
-					
+					if(b->icon[ix] == ICON_BUTTON){
+						int fn = b->func[ix];
+						
+						switch(fn){
+							case 1 : {
+								tab->viewFile--;
+								if(tab->viewFile < 0) tab->viewFile = 0;
+							} break;
+							case 2 : {
+								tab->viewFile++;
+								if(tab->viewFile >= tab->flct) tab->viewFile = tab->flct-1;
+							} break;
+						}
+					}
 				}
 			} break;
 			
@@ -195,7 +203,6 @@ void updateFibration(Gfx* g, FibreTable* tab){
 					int y  = e.button.y / 12;
 					
 					int ix = (y * g->w) + x;
-					
 				}
 			} break;
 		}
