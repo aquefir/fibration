@@ -132,9 +132,6 @@ int printTextRect(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colW
 				b->bg  [ix] = bd->bg;
 				b->fg  [ix] = bd->fg;
 				b->icon[ix] = ICON_TEXT;
-				if((i+r.index >= r.opn) && (i+r.index <= r.end)){
-					b->bg[ix] = 0x7f7f;
-				}
 			}else{
 				return 1;
 			}

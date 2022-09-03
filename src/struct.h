@@ -77,8 +77,6 @@ typedef struct{
 	int				viewFile;
 	int				viewAnnotation;
 	
-	int				hl_opn, hl_end, hl_on;
-	
 	int				cont;
 }FibreTable;
 
