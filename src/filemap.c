@@ -1,0 +1,14 @@
+#include "stdint.h"
+#include "stdlib.h"
+#include "stdio.h"
+
+#include "struct.h"
+
+
+
+/*
+	The filemap is going to need to be able to read through the files on the
+	harddrive, list files in the local project, and add files to the project.
+
+	It should only list directories, .txt, .html, and other supported files.
+*/

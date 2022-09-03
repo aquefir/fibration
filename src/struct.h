@@ -58,6 +58,12 @@ typedef struct{
 
 
 typedef struct{
+	uint32_t*	map;
+	int			zoom, zx, zy;
+}Heatmap;
+
+
+typedef struct{
 	// Data structures
 	TextFile*		files;
 	Annotation*		annotations;
