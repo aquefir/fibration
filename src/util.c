@@ -5,6 +5,72 @@
 #include "util.h"
 
 
+
+IntList makeIntList(int size){
+	IntList ret;
+	ret.xs  = malloc(sizeof(int) * size);
+	ret.len = 0;
+	ret.cap = size;
+	return ret;
+}
+
+int growIntList(IntList* lst, int size){
+	if(lst->cap < size){
+		int* xs = lst->xs;
+		lst->xs = malloc(sizeof(int) * size);
+		for(int i = 0; i < lst->len; i++) lst->xs[i] = xs[i];
+		lst->cap  = size;
+		free(xs);
+	}
+	return lst->cap;
+}
+
+int appendIntList(IntList* lst, int x){
+	if(lst->len+5 >= lst->cap) growIntList(lst, lst->cap * 2);
+	lst->xs[lst->len] = x;
+	lst->len++;
+	return lst->len-1;
+}
+
+
+uint64_t hashU64(uint64_t val){
+	uint64_t hash = val;
+	hash  = (hash * 5159830179831) - 3511938889975819;
+	hash ^= (hash >> 37) ^ (hash << 11);
+	return hash;
+}
+
+
+int checkBloom128(Bloom128 b, uint64_t hash){
+	hash = hashU64(hash);
+	uint64_t x = 1l << ((hash >>  5) % 64);
+	uint64_t y = 1l << ((hash >> 17) % 64);
+	return (b.x & x) | (b.y & y);
+}
+
+
+void insertBloom128(Bloom128* b, uint64_t hash){
+	hash = hashU64(hash);
+	uint64_t x = 1l << ((hash >>  5) % 64);
+	uint64_t y = 1l << ((hash >> 17) % 64);
+	b->x  |= x;
+	b->y  |= y;
+}
+
+
+int bloom128Fill(Bloom128 b){
+	return __builtin_popcountl(b.x) + __builtin_popcount(b.y);
+}
+
+
+int		matchLSH(LSH256 a, LSH256 b){
+	int ret = 0;
+	for(int i = 0; i < 4; i++)
+		ret += __builtin_popcountl(a.bits[i] ^ b.bits[i]);
+	return ret;
+}
+
+
 uint64_t RNGSTATEA = 839157918718971;
 uint64_t RNGSTATEB = 999380912389113;
 

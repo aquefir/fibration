@@ -18,3 +18,11 @@
 	
 	There should be multiple timelines/maps supported as an MVP.
 */
+
+void updateTimelineTab(){
+
+}
+
+void drawTimelineTab(){
+
+}

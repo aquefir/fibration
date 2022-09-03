@@ -3,6 +3,7 @@
 #include "stdio.h"
 
 #include "struct.h"
+#include "analysis.h"
 
 
 
@@ -22,3 +23,12 @@
 	* zigzag
 	* hilbert
 */
+
+
+void updateHeatmapTab(){
+
+}
+
+void drawHeatmapTab(){
+
+}

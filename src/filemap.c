@@ -12,3 +12,11 @@
 
 	It should only list directories, .txt, .html, and other supported files.
 */
+
+void updateFilemapTab(){
+
+}
+
+void drawFilemapTab(){
+
+}

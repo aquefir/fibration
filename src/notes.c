@@ -18,3 +18,12 @@
 	
 	Rather than a single large file, this is based on many smaller notes.
 */
+
+
+void updateNotesTab(){
+
+}
+
+void drawNotesTab(){
+
+}
