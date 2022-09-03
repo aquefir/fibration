@@ -158,14 +158,16 @@ void updateFibration(Gfx* g, FibreTable* tab){
 			case SDL_QUIT : tab->cont = 0; break;
 		
 			case SDL_MOUSEWHEEL: {
-				int line = tab->files[tab->viewFile].scroll;
-				line -= e.wheel.y;
-				line = ( line < 0 ) ? 0 : line;
-				line = ( line >= tab->files[tab->viewFile].linect )
-					? tab->files[tab->viewFile].linect-1
-					: line;
-				tab->files[tab->viewFile].scroll = line;
-				//printf("SCROLL=%i\n", tab->files[tab->viewFile].scroll);
+				if(tab->mx < 80){
+					int line = tab->files[tab->viewFile].scroll;
+					line -= e.wheel.y;
+					line = ( line < 0 ) ? 0 : line;
+					line = ( line >= tab->files[tab->viewFile].linect )
+						? tab->files[tab->viewFile].linect-1
+						: line;
+					tab->files[tab->viewFile].scroll = line;
+					//printf("SCROLL=%i\n", tab->files[tab->viewFile].scroll);
+				}
 			} break;
 			
 			case SDL_MOUSEBUTTONDOWN: {
@@ -182,7 +184,8 @@ void updateFibration(Gfx* g, FibreTable* tab){
 				int x  = (e.button.x-4) /  8;
 				int y  =  e.button.y    / 12;
 				
-				
+				tab->mx = x;
+				tab->my = y;
 			
 			} break;
 			
