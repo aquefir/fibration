@@ -4,6 +4,7 @@
 
 #include "struct.h"
 #include "textbox.h"
+#include "project.h"
 #include "util.h"
 
 #include "SDL2/SDL.h"
