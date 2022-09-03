@@ -34,6 +34,8 @@ FibreTable makeFibreTable(int filect){
 	ret.viewFile		=  0;
 	ret.viewAnnotation	=  0;
 	
+	ret.mode = 0;
+	
 	return ret;
 }
 
@@ -130,7 +132,63 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	if(tab->viewFile+1 >= tab->flct) bd->fg = 0x7f7f7f;
 	bd->line = 0; bd->column = 76;
 	printButton(bd, b, "[\x10]", 0, 0, 2);
-	bd->bg   = 0;
+	bd->fg = 0xffffff;
+	
+	if(tab->mode == 0) bd->fg = 0x7f7f7f;
+	bd->line = 0; bd->column = 84;
+	printButton(bd, b, "[NOTES]", 0, 0, 3);
+	bd->fg = 0xffffff;
+	
+	if(tab->mode == 1) bd->fg = 0x7f7f7f;
+	bd->line = 0; bd->column = 104;
+	printButton(bd, b, "[HEATMAP]", 0, 0, 4);
+	bd->fg = 0xffffff;
+	
+	if(tab->mode == 2) bd->fg = 0x7f7f7f;
+	bd->line = 0; bd->column = 124;
+	printButton(bd, b, "[TIMELINE]", 0, 0, 5);
+	bd->fg = 0xffffff;
+	
+	if(tab->mode == 3) bd->fg = 0x7f7f7f;
+	bd->line = 0; bd->column = 144;
+	printButton(bd, b, "[FILES]", 0, 0, 6);
+	bd->fg = 0xffffff;
+	
+	switch(tab->mode){
+		case 0 : {
+			// notes
+			bd->bg   = 0x3f3f3f;
+			bd->fg   = 0xffffff;
+			bd->line = 2; bd->column = 84;
+			printButton(bd, b, "[+ NOTE]", 0, 0, 7);
+		}break;
+	
+		case 1 : {
+			// heatmaps
+			bd->bg   = 0x3f3f3f;
+			bd->fg   = 0xffffff;
+			bd->line = 2; bd->column = 84;
+			printButton(bd, b, "[+ HEAT]", 0, 0, 7);
+		}break;
+		
+		case 2 : {
+			// timelines
+			bd->bg   = 0x3f3f3f;
+			bd->fg   = 0xffffff;
+			bd->line = 2; bd->column = 84;
+			printButton(bd, b, "[+ TIME]", 0, 0, 7);
+		}break;
+		
+		case 3 : {
+			// files
+			bd->bg   = 0x3f3f3f;
+			bd->fg   = 0xffffff;
+			bd->line = 2; bd->column = 84;
+			printButton(bd, b, "[+ FILE]", 0, 0, 7);
+		}break;
+	}
+	
+	bd->bg = 0;
 	bd->fg = 0xffffff;
 	
 	bd->line   = 0;
@@ -183,6 +241,10 @@ void updateFibration(Gfx* g, FibreTable* tab){
 								tab->viewFile++;
 								if(tab->viewFile >= tab->flct) tab->viewFile = tab->flct-1;
 							} break;
+							case 3 : tab->mode = 0; break;
+							case 4 : tab->mode = 1; break;
+							case 5 : tab->mode = 2; break;
+							case 6 : tab->mode = 3; break;
 						}
 					}
 				}
