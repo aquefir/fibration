@@ -157,34 +157,22 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	switch(tab->mode){
 		case 0 : {
 			// notes
-			bd->bg   = 0x3f3f3f;
-			bd->fg   = 0xffffff;
-			bd->line = 2; bd->column = 84;
-			printButton(bd, b, "[+ NOTE]", 0, 0, 7);
+			drawNotesTab(g, tab);
 		}break;
 	
 		case 1 : {
 			// heatmaps
-			bd->bg   = 0x3f3f3f;
-			bd->fg   = 0xffffff;
-			bd->line = 2; bd->column = 84;
-			printButton(bd, b, "[+ HEAT]", 0, 0, 7);
+			drawHeatmapTab(g, tab);
 		}break;
 		
 		case 2 : {
 			// timelines
-			bd->bg   = 0x3f3f3f;
-			bd->fg   = 0xffffff;
-			bd->line = 2; bd->column = 84;
-			printButton(bd, b, "[+ TIME]", 0, 0, 7);
+			drawTimelineTab(g, tab);
 		}break;
 		
 		case 3 : {
 			// files
-			bd->bg   = 0x3f3f3f;
-			bd->fg   = 0xffffff;
-			bd->line = 2; bd->column = 84;
-			printButton(bd, b, "[+ FILE]", 0, 0, 7);
+			drawFilemapTab(g, tab);
 		}break;
 	}
 	

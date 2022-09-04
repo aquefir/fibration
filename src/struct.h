@@ -99,7 +99,10 @@ void		updateFibration		(Gfx*, FibreTable*);
 
 
 
-
+void		drawNotesTab		(Gfx*, FibreTable*);
+void		drawHeatmapTab		(Gfx*, FibreTable*);
+void		drawTimelineTab		(Gfx*, FibreTable*);
+void		drawFilemapTab		(Gfx*, FibreTable*);
 
 
 #endif

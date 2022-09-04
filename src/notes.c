@@ -24,6 +24,12 @@ void updateNotesTab(){
 
 }
 
-void drawNotesTab(){
-
+void drawNotesTab(Gfx* g, FibreTable* ftab){
+	TextBox*     b  = &g->b;
+	TextBuilder* bd = &g->bd;
+	
+	bd->bg   = 0x3f3f3f;
+	bd->fg   = 0xffffff;
+	bd->line = 2; bd->column = 84;
+	printButton(bd, b, "[+ NOTE]", 0, 0, 7);
 }
