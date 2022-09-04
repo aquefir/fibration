@@ -35,6 +35,9 @@ TextBox makeTextBox(int h, int w, int x, int y){
 	ret.funcB = malloc(sizeof(uint32_t) * h * w);
 	ret.iconB = malloc(sizeof(Icon    ) * h * w);
 	
+	ret.overlay = malloc(sizeof(uint32_t) * h * 12 * w * 8);
+	for(int i = 0; i < (h*12*w*8); i++) ret.overlay[i] = ((i / 8) % 3)? 0xff00ff : 0x00ff00;
+	
 	ret.text  = ret.textA;
 	ret.bg    = ret.bgA;
 	ret.fg    = ret.fgA;
@@ -208,7 +211,7 @@ void fillOverlayBox(TextBox* b, int x, int y, int h, int w){
 		for(int j = 0; j < w; j++){
 			int ax = x + j;
 			int ay = y + i;
-			int ai = (ay * b->h) + ay;
+			int ai = (ay * b->w) + ax;
 			b->icon[ai] = ICON_OVERLAY;
 		}
 	}
@@ -339,7 +342,7 @@ void drawTextBox(Gfx* g){
 						y = yi + b->y + (i * 12);
 						px= (y * g->w) + x;
 						
-						pix[px] = g->overlay[px];
+						pix[px] = b->overlay[px];
 					}
 				}
 			}

@@ -37,4 +37,6 @@ void drawHeatmapTab(Gfx* g, FibreTable* ftab){
 	bd->fg   = 0xffffff;
 	bd->line = 2; bd->column = 84;
 	printButton(bd, b, "[+ HEAT]", 0, 0, 8);
+	
+	fillOverlayBox(b, 96, 20, 22, 32);
 }

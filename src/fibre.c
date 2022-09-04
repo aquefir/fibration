@@ -35,6 +35,7 @@ FibreTable makeFibreTable(int filect){
 	ret.viewAnnotation	=  0;
 	
 	ret.mode = 0;
+	ret.cont = 1;
 	
 	return ret;
 }

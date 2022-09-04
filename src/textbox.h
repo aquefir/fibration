@@ -25,6 +25,8 @@ typedef struct{
 	
 	int			h, w, x, y;
 	
+	uint32_t*	overlay;
+	
 	char		flip;
 }TextBox;
 
@@ -44,8 +46,6 @@ typedef struct{
 	SDL_Window*  window;
 	SDL_Surface* screen;
 	SDL_Surface* font;
-	
-	uint32_t*	 overlay;
 	
 	TextBox		 b;
 	TextBuilder	 bd;
@@ -67,7 +67,7 @@ void		resetTextBuilder(TextBuilder*);
 int 		printButton		(TextBuilder*, TextBox*, char*, int, int, uint32_t);
 void		drawTextBox		(Gfx*);
 void		flushTextBox	(TextBox*);
-
+void		fillOverlayBox	(TextBox*, int, int, int, int);
 
 
 #endif
