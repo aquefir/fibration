@@ -14,7 +14,8 @@ typedef enum{
 	ICON_TEXT,
 	ICON_BUTTON,	/* Inactive button */
 	ICON_ACTIVE,	/* Active button   */
-	ICON_LINK		/* Hyperlink; like button when clicked, can be highlighted like text */
+	ICON_LINK,		/* Hyperlink; like button when clicked, can be highlighted like text */
+	ICON_OVERLAY
 }Icon;
 
 typedef struct{
@@ -43,6 +44,8 @@ typedef struct{
 	SDL_Window*  window;
 	SDL_Surface* screen;
 	SDL_Surface* font;
+	
+	uint32_t*	 overlay;
 	
 	TextBox		 b;
 	TextBuilder	 bd;
