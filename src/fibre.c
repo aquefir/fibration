@@ -261,7 +261,7 @@ void updateFibration(Gfx* g, FibreTable* tab){
 							case 9 : printf("+time\n"); break;
 							case 10: printf("+file\n"); break;
 							
-							case 11: {tab->hmap.hilbert = !tab->hmap.hilbert; }break;
+							case 11: {tab->hmap.hilbert = !tab->hmap.hilbert; tab->hmap.drawmode++; }break;
 							
 							default : printf("Unknown button function : %i\n", fn); break;
 						}
@@ -289,28 +289,6 @@ void updateFibration(Gfx* g, FibreTable* tab){
 		}
 	}
 }
-
-
-
-
-/*
-	TODO:
-	x load text files
-	x draw text
-	+ scroll/highlight text
-	* add annotation
-	* annotation text entry
-	* add link
-	* add sequence
-	* add timeline
-	* add timestamp
-	* follow link/sequence
-	* search string in file
-	* search string in annotations
-	* write annotations to file
-	* load annotations
-	* MVP
-*/
 
 
 

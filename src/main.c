@@ -12,6 +12,51 @@
 
 
 
+/*
+	TODO:
+	x load text files
+	
+	TEXT
+	x draw text
+	x scroll text
+	* scroll bar
+	* highlight text
+	* add bookmark
+	* text search
+	
+	NOTE
+	* add annotation
+	* text entry
+	* scroll annotations
+	* links
+	* text search
+	* sequences
+	
+	HEAT
+	x word density heatmap
+	x hilbert/zigzag modes
+	* entropy
+	* text similarity
+	* text match
+	* annotation density
+	
+	TIME
+	* add timestamps
+	* add timeline drawing
+	* add multiple timelines
+	* zoom in/out
+	
+	FILE
+	* file map
+	* project map
+	* file lookup
+	* add files
+	* remove files
+	* save project
+	* load project
+*/
+
+
 int main(int ac, char** av){
 	/*
 		LOAD FILEs
