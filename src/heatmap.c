@@ -41,6 +41,7 @@ void wordDensityHmap(FibreTable* ftab){
 	int ix     = 0;
 	int stride = txt->len / 65536;
 	stride     = (stride > 20)? stride : 20;
+	int skip   = 65536 / (txt->len / stride);
 	
 	for(int i  = 0; i < 65536; i++){
 		ws[i] = 0;
@@ -55,7 +56,18 @@ void wordDensityHmap(FibreTable* ftab){
 	mx = (mx < 1)? 1 : mx;
 	int scale = 0xff00 / mx;
 	
-	for(int i = 0; i < 65536; i++) ftab->hmap.map[i] = (((ws[i] * scale) & 0xff00) >> 8) * 0x010101;
+	if(skip > 0){
+		ix = 0;
+		for(int i = 0; i < 65536; i++){
+			for(int j = 0; j < skip; j++)
+				ftab->hmap.map[ix+j] = (((ws[i] * scale) & 0xff00) >> 8) * 0x010101;
+			ix += skip;
+			if(ix > 65536) i = 65536;
+		}
+	}else{
+		for(int i = 0; i < 65536; i++)
+			ftab->hmap.map[i] = (((ws[i] * scale) & 0xff00) >> 8) * 0x010101;
+	}
 	
 	// This is kinda broken
 	int lnix = txt->drawlines[txt->scroll];
