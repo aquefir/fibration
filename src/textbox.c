@@ -36,7 +36,7 @@ TextBox makeTextBox(int h, int w, int x, int y){
 	ret.iconB = malloc(sizeof(Icon    ) * h * w);
 	
 	ret.overlay = malloc(sizeof(uint32_t) * h * 12 * w * 8);
-	for(int i = 0; i < (h*12*w*8); i++) ret.overlay[i] = ((i / 8) % 3)? 0xff00ff : 0x00ff00;
+	for(int i = 0; i < (h*12*w*8); i++) ret.overlay[i] = 0;//((i / 8) % 3)? 0xff00ff : 0x00ff00;
 	
 	ret.text  = ret.textA;
 	ret.bg    = ret.bgA;

@@ -37,14 +37,16 @@ FibreTable makeFibreTable(int filect){
 	ret.cont = 1;
 	
 	// Tabs
-	ret.hmap  = (Heatmap){
-		.map  = malloc(sizeof(uint32_t) * 256 * 256),
-		.zoom = 1,
-		.zx   = 0,
-		.zy   = 0,
-		.file = -1,
-		.mode = HMM_WORD_DENS,
-		.view = HMM_WORD_DENS
+	ret.hmap     = (Heatmap){
+		.map     = malloc(sizeof(uint32_t) * 256 * 256),
+		.zoom    = 1,
+		.zx      = 0,
+		.zy      = 0,
+		.file    = -1,
+		.mode    = HMM_WORD_DENS,
+		.view    = HMM_WORD_DENS,
+		
+		.hilbert = 1
 	};
 	
 	return ret;
@@ -234,7 +236,7 @@ void updateFibration(Gfx* g, FibreTable* tab){
 					int x  = (e.button.x-4) /  8;
 					int y  =  e.button.y    / 12;
 					
-					int ix = (y * g->w) + x;
+					int ix = (y * (g->w / 8)) + x;
 					if(b->icon[ix] == ICON_BUTTON){
 						int fn = b->func[ix];
 						
@@ -251,6 +253,15 @@ void updateFibration(Gfx* g, FibreTable* tab){
 							case 4 : tab->mode = 1; break;
 							case 5 : tab->mode = 2; break;
 							case 6 : tab->mode = 3; break;
+							
+							case 7 : printf("+note\n"); break;
+							case 8 : printf("+hmap\n"); break;
+							case 9 : printf("+time\n"); break;
+							case 10: printf("+file\n"); break;
+							
+							case 11: {tab->hmap.hilbert = !tab->hmap.hilbert; }break;
+							
+							default : printf("Unknown button function : %i\n", fn); break;
 						}
 					}
 				}

@@ -75,6 +75,8 @@ typedef struct{
 	int			file;
 	HeatmapMode mode;
 	HeatmapMode view;
+	
+	int			hilbert;
 }Heatmap;
 
 
