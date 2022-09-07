@@ -4,6 +4,8 @@
 
 #include "struct.h"
 
+#include "SDL2/SDL.h"
+
 
 
 /*
@@ -13,7 +15,7 @@
 	It should only list directories, .txt, .html, and other supported files.
 */
 
-void updateFilemapTab(){
+void updateFilemapTab(FibreTable* ftab, SDL_Event e){
 
 }
 

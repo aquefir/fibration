@@ -5,6 +5,8 @@
 #include "struct.h"
 #include "analysis.h"
 
+#include "SDL2/SDL.h"
+
 
 
 /*
@@ -25,7 +27,7 @@
 */
 
 
-void updateHeatmapTab(){
+void updateHeatmapTab(FibreTable* ftab, SDL_Event e){
 
 }
 

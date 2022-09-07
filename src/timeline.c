@@ -4,6 +4,8 @@
 
 #include "struct.h"
 
+#include "SDL2/SDL.h"
+
 
 
 /*
@@ -19,7 +21,7 @@
 	There should be multiple timelines/maps supported as an MVP.
 */
 
-void updateTimelineTab(){
+void updateTimelineTab(FibreTable* ftab, SDL_Event e){
 
 }
 

@@ -6,6 +6,8 @@
 
 #include "textbox.h"
 
+#include "SDL2/SDL.h"
+
 
 
 // Highlight
@@ -103,6 +105,11 @@ void		drawNotesTab		(Gfx*, FibreTable*);
 void		drawHeatmapTab		(Gfx*, FibreTable*);
 void		drawTimelineTab		(Gfx*, FibreTable*);
 void		drawFilemapTab		(Gfx*, FibreTable*);
+
+void		updateNotesTab		(FibreTable*, SDL_Event);
+void		updateHeatmapTab	(FibreTable*, SDL_Event);
+void		updateTimelineTab	(FibreTable*, SDL_Event);
+void		updateFilemapTab	(FibreTable*, SDL_Event);
 
 
 #endif

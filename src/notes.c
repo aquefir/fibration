@@ -4,6 +4,8 @@
 
 #include "struct.h"
 
+#include "SDL2/SDL.h"
+
 
 
 /*
@@ -20,7 +22,7 @@
 */
 
 
-void updateNotesTab(){
+void updateNotesTab(FibreTable* ftab, SDL_Event e){
 
 }
 
