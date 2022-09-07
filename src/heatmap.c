@@ -37,16 +37,31 @@ void wordDensityHmap(FibreTable* ftab){
 
 	int ws[65536];
 
+	int mx     = 0;
 	int ix     = 0;
 	int stride = txt->len / 65536;
+	stride     = (stride > 20)? stride : 20;
+	
 	for(int i  = 0; i < 65536; i++){
 		ws[i] = 0;
 		for(int j = 0; j < stride; j++){
-			if(ix > 0)
+			if((ix > 0) && (ix < txt->len))
 				if((txt->text[ix-1] <= 32) && (txt->text[ix] > 32)) ws[i]++;
 			ix++;
 		}
+		mx = (mx > ws[i])? mx : ws[i];
 	}
+	
+	mx = (mx < 1)? 1 : mx;
+	int scale = 0xff00 / mx;
+	
+	for(int i = 0; i < 65536; i++) ftab->hmap.map[i] = (((ws[i] * scale) & 0xff00) >> 8) * 0x010101;
+	
+	// This is kinda broken
+	int lnix = txt->drawlines[txt->scroll];
+	ftab->hmap.map[(lnix / stride)-1] = 0xff00ff;
+	ftab->hmap.map[(lnix / stride)  ] = 0xff00ff;
+	ftab->hmap.map[(lnix / stride)+1] = 0xff00ff;
 }
 
 
@@ -71,6 +86,7 @@ void updateHeatmapView(FibreTable* ftab){
 
 
 void updateHeatmapTab(FibreTable* ftab, SDL_Event e){
+	updateHeatmapView(ftab);
 	
 }
 
@@ -83,5 +99,17 @@ void drawHeatmapTab(Gfx* g, FibreTable* ftab){
 	bd->line = 2; bd->column = 84;
 	printButton(bd, b, "[+ HEAT]", 0, 0, 8);
 	
-	fillOverlayBox(b, 96, 20, 22, 32);
+	int hx = 96;
+	int hy = 20;
+	fillOverlayBox(b, hx, hy, 22, 32);
+	
+	int ix = (hy * 12 * g->w) + (hx * 8);
+	for(int i = 0; i < 256; i++){
+		for(int j = 0; j < 256; j++)
+			b->overlay[ix+j] = ftab->hmap.map[(i*256)+j];
+		ix += g->w;
+	}
+	
+	
+	
 }
