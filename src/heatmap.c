@@ -26,6 +26,30 @@
 	* hilbert
 */
 
+void annotDensityHmap(FibreTable* ftab){
+	TextFile* txt = &ftab->files[ftab->hmap.file];
+	
+	
+}
+
+void wordDensityHmap(FibreTable* ftab){
+	TextFile* txt = &ftab->files[ftab->hmap.file];
+
+	int ws[65536];
+
+	int ix     = 0;
+	int stride = txt->len / 65536;
+	for(int i  = 0; i < 65536; i++){
+		ws[i] = 0;
+		for(int j = 0; j < stride; j++){
+			if(ix > 0)
+				if((txt->text[ix-1] <= 32) && (txt->text[ix] > 32)) ws[i]++;
+			ix++;
+		}
+	}
+}
+
+
 
 void updateHeatmapView(FibreTable* ftab){
 	if((ftab->viewFile  != ftab->hmap.file)
@@ -34,8 +58,8 @@ void updateHeatmapView(FibreTable* ftab){
 		ftab->hmap.mode = ftab->hmap.view;
 		
 		switch(ftab->hmap.mode){
-			case HMM_ANOT_DENS : {} break;
-			case HMM_WORD_DENS : {} break;
+			case HMM_ANOT_DENS : {annotDensityHmap(ftab);} break;
+			case HMM_WORD_DENS : {wordDensityHmap (ftab);} break;
 			case HMM_WORD_LNGT : {} break;
 			case HMM_ENTROP_TX : {} break;
 			case HMM_SIM_SAMPL : {} break;
