@@ -59,9 +59,22 @@ typedef struct{
 }Timeline;
 
 
+typedef enum{
+	HMM_ANOT_DENS,
+	HMM_WORD_DENS,
+	HMM_WORD_LNGT,
+	HMM_ENTROP_TX,
+	HMM_SIM_SAMPL,
+	HMM_MTX_SAMPL,
+	HMM_LSH_CATEG
+}HeatmapMode;
+
 typedef struct{
 	uint32_t*	map;
 	int			zoom, zx, zy;
+	int			file;
+	HeatmapMode mode;
+	HeatmapMode view;
 }Heatmap;
 
 
@@ -84,9 +97,11 @@ typedef struct{
 	// Interface
 	int				viewFile;
 	int				viewAnnotation;
-	
 	int				mx, my;
 	int				mode;
+	
+	// Tabs
+	Heatmap			hmap;
 	
 	int				cont;
 }FibreTable;

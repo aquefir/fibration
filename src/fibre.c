@@ -33,9 +33,19 @@ FibreTable makeFibreTable(int filect){
 	// Interface
 	ret.viewFile		=  0;
 	ret.viewAnnotation	=  0;
-	
 	ret.mode = 0;
 	ret.cont = 1;
+	
+	// Tabs
+	ret.hmap  = (Heatmap){
+		.map  = malloc(sizeof(uint32_t) * 256 * 256),
+		.zoom = 1,
+		.zx   = 0,
+		.zy   = 0,
+		.file = 0,
+		.mode = HMM_WORD_LNGT,
+		.view = HMM_WORD_LNGT
+	};
 	
 	return ret;
 }

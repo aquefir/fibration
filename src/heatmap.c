@@ -27,8 +27,27 @@
 */
 
 
-void updateHeatmapTab(FibreTable* ftab, SDL_Event e){
+void updateHeatmapView(FibreTable* ftab){
+	if((ftab->viewFile  != ftab->hmap.file)
+	|| (ftab->hmap.view != ftab->hmap.mode)){
+		ftab->hmap.file = ftab->viewFile;
+		ftab->hmap.mode = ftab->hmap.view;
+		
+		switch(ftab->hmap.mode){
+			case HMM_ANOT_DENS : {} break;
+			case HMM_WORD_DENS : {} break;
+			case HMM_WORD_LNGT : {} break;
+			case HMM_ENTROP_TX : {} break;
+			case HMM_SIM_SAMPL : {} break;
+			case HMM_MTX_SAMPL : {} break;
+			case HMM_LSH_CATEG : {} break;
+		}
+	}
+}
 
+
+void updateHeatmapTab(FibreTable* ftab, SDL_Event e){
+	
 }
 
 void drawHeatmapTab(Gfx* g, FibreTable* ftab){
