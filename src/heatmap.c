@@ -63,6 +63,7 @@ void annotDensityHmap(FibreTable* ftab){
 
 void wordDensityHmap(FibreTable* ftab){
 	TextFile* txt = &ftab->files[ftab->hmap.file];
+	ftab->hmap.drawmode++;
 
 	int ws[65536];
 
@@ -145,17 +146,20 @@ void drawHeatmapTab(Gfx* g, FibreTable* ftab){
 	fillOverlayBox(b, hx, hy, 22, 32);
 	bd->line = hy-2; bd->column = hx;
 	if(ftab->hmap.hilbert)
-		printButton(bd, b, "[HILBERT ON ]", 0, 0, 11);
+		printButton(bd, b, "[HILBERT]", 0, 0, 11);
 	else
-		printButton(bd, b, "[HILBERT OFF]", 0, 0, 11);
+		printButton(bd, b, "[ZIG ZAG]", 0, 0, 11);
 	
-	int ix = (hy * 12 * g->w) + (hx * 8);
-	for(int i = 0; i < 256; i++){
-		for(int j = 0; j < 256; j++){
-			int x = j, y = i;
-			if(ftab->hmap.hilbert) hilbert(256, (i*256)+j, &x, &y);
-			b->overlay[ix+(y * g->w)+x] = ftab->hmap.map[(i*256)+j];
+	if(ftab->drawmode != ftab->hmap.drawmode){
+		int ix = (hy * 12 * g->w) + (hx * 8);
+		for(int i = 0; i < 256; i++){
+			for(int j = 0; j < 256; j++){
+				int x = j, y = i;
+				if(ftab->hmap.hilbert) hilbert(256, (i*256)+j, &x, &y);
+				b->overlay[ix+(y * g->w)+x] = ftab->hmap.map[(i*256)+j];
+			}
 		}
+		ftab->drawmode = ftab->hmap.drawmode;
 	}
 	
 	

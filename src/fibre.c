@@ -35,6 +35,7 @@ FibreTable makeFibreTable(int filect){
 	ret.viewAnnotation	=  0;
 	ret.mode = 0;
 	ret.cont = 1;
+	ret.drawmode = 0;
 	
 	// Tabs
 	ret.hmap     = (Heatmap){
@@ -46,7 +47,8 @@ FibreTable makeFibreTable(int filect){
 		.mode    = HMM_WORD_DENS,
 		.view    = HMM_WORD_DENS,
 		
-		.hilbert = 1
+		.hilbert = 1,
+		.drawmode= 0
 	};
 	
 	return ret;

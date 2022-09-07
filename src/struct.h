@@ -75,6 +75,7 @@ typedef struct{
 	int			file;
 	HeatmapMode mode;
 	HeatmapMode view;
+	uint64_t	drawmode;
 	
 	int			hilbert;
 }Heatmap;
@@ -105,6 +106,8 @@ typedef struct{
 	// Tabs
 	Heatmap			hmap;
 	
+	
+	uint64_t		drawmode;
 	int				cont;
 }FibreTable;
 
