@@ -69,7 +69,7 @@ int printText(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWrap)
 			bd->line++;
 			bd->column = 0;
 		}else if(txt[i] == '\t'){
-			bd->column += 4;
+			bd->column += 2;
 			if(bd->column >= b->w){
 				if(!colWrap) return 0;
 				bd->column = 0;
@@ -118,7 +118,7 @@ int printTextRect(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colW
 			bd->line++;
 			bd->column = r.x;
 		}else if(txt[i] == '\t'){
-			bd->column += 4;
+			bd->column += 2;
 			if(bd->column >= cstop){
 				if(!colWrap) return 0;
 				bd->column = r.x;

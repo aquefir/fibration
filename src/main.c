@@ -19,7 +19,8 @@
 	TEXT
 	x draw text
 	x scroll text
-	* scroll bar
+	x scroll bar draw
+	* interactive scroll bar
 	* highlight text
 	* add bookmark
 	* text search

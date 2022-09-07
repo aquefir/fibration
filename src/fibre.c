@@ -137,6 +137,7 @@ void drawFibration(Gfx* g, FibreTable* tab){
 		
 	resetLineColor  (bd, b, 0x7f7f7f, 0       ,  0, -1, -1);
 	resetColumnColor(bd, b, 0x7f7f7f, 0       , 80, -1, -1);
+	fillOverlayBox(b, 80, 1, 59, 1);
 	
 	bd->bg   = 0x3f3f3f;
 	if(tab->viewFile <= 0) bd->fg = 0x7f7f7f;
@@ -198,6 +199,14 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	bd->column = 0;
 	int vf     = tab->viewFile;
 	int lnix   = tab->files[vf].drawlines[tab->files[vf].scroll];
+	
+	int scrollPos = ((g->h - 12) * lnix / tab->files[vf].len) + 12;
+	for(int i = 12; i < g->h; i++){
+		for(int j = 0; j < 8; j++){
+			int ix = (i * g->w) + j + 640;
+			b->overlay[ix] = (((i - scrollPos) < 4) && ((scrollPos - i) < 4))? 0xffffff : 0x7f7f7f;
+		}
+	}
 	
 	Rect r = (Rect){.x=1, .y=1, .h=b->h-1, .w=(b->w/2)-1};
 	printTextRect(bd, b, &tab->files[vf].text[lnix], 1, 1, r);
