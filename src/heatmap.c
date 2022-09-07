@@ -26,6 +26,35 @@
 	* hilbert
 */
 
+void hilbertRot(int n, int *x, int* y, int rx, int ry){
+	if(ry == 0){
+		if(rx == 1){
+			*x = (n-1) - *x;
+			*y = (n-1) - *y;
+		}
+		int tmp = *x;
+		*x = *y;
+		*y = tmp;
+	}
+}
+
+void hilbert(int n, int d, int* x, int* y){
+	int rx, ry, t=d;
+	*x = 0;
+	*y = 0;
+	for(int i = 1; i < n; i *= 2){
+		rx = 1 & (t/2);
+		ry = 1 & (t ^ rx);
+		hilbertRot(i, x, y, rx, ry);
+		*x += i * rx;
+		*y += i * ry;
+		t  /= 4;
+	}
+}
+
+
+
+
 void annotDensityHmap(FibreTable* ftab){
 	TextFile* txt = &ftab->files[ftab->hmap.file];
 	
@@ -40,7 +69,7 @@ void wordDensityHmap(FibreTable* ftab){
 	int mx     = 0;
 	int ix     = 0;
 	int stride = txt->len / 65536;
-	stride     = (stride > 20)? stride : 20;
+	stride     = (stride > 32)? stride : 32;
 	int skip   = 65536 / (txt->len / stride);
 	
 	for(int i  = 0; i < 65536; i++){
@@ -117,9 +146,11 @@ void drawHeatmapTab(Gfx* g, FibreTable* ftab){
 	
 	int ix = (hy * 12 * g->w) + (hx * 8);
 	for(int i = 0; i < 256; i++){
-		for(int j = 0; j < 256; j++)
-			b->overlay[ix+j] = ftab->hmap.map[(i*256)+j];
-		ix += g->w;
+		for(int j = 0; j < 256; j++){
+			int x = j, y = i;
+			hilbert(256, (i*256)+j, &x, &y);
+			b->overlay[ix+(y * g->w)+x] = ftab->hmap.map[(i*256)+j];
+		}
 	}
 	
 	

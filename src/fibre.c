@@ -42,7 +42,7 @@ FibreTable makeFibreTable(int filect){
 		.zoom = 1,
 		.zx   = 0,
 		.zy   = 0,
-		.file = 0,
+		.file = -1,
 		.mode = HMM_WORD_DENS,
 		.view = HMM_WORD_DENS
 	};
