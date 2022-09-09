@@ -54,7 +54,8 @@ FibreTable makeFibreTable(int filect){
 		.anct	 = 0,
 		.andem	 = 0,
 		.ancap	 = filect * 1024,
-		.scroll	 = 0
+		.scroll	 = 0,
+		.select  = 0
 	};
 	
 	
