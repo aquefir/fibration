@@ -218,6 +218,18 @@ void fillOverlayBox(TextBox* b, int x, int y, int h, int w){
 }
 
 
+void fillColorBox(TextBox* b, uint32_t bg, int x, int y, int h, int w){
+	for(int i = 0; i < h; i++){
+		for(int j = 0; j < w; j++){
+			int ax = x + j;
+			int ay = y + i;
+			int ai = (ay * b->w) + ax;
+			b->bg[ai] = bg;
+		}
+	}
+}
+
+
 void resetLineColor(TextBuilder* bd, TextBox* b, uint32_t bg, uint32_t fg, int line, int max, int min){
 	int ix = line * b->w;
 	int i;

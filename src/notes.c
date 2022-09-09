@@ -22,6 +22,24 @@
 	Rather than a single large file, this is based on many smaller notes.
 */
 
+int drawAnnotation(Gfx* g, int line, Annotation anot){
+	if(anot.text == NULL) return 0;
+	
+	TextBox*     b  = &g->b;
+	TextBuilder* bd = &g->bd;
+	
+	int x = 82;
+	int y = line;
+	int h = 2;
+	int w = 76;
+	fillColorBox(b, 0x3f3f3f, x, y, h, w);
+	Rect r = (Rect){.h=2, .w=74, .x=83, .y=y};
+	char text[256];
+	strcpy(text, anot.text);
+	printTextRect(bd, b, text, 0, 0, r);
+	return 3;
+}
+
 
 
 void newAnnotation(Notes* nt){
@@ -74,12 +92,8 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 	bd->line   = 4; bd->column = 83;
 	int scroll = ftab->note.scroll;
 	for(int i  = scroll; i < ftab->note.anct; i++){
-		int  y = 4 + ((i - scroll) * 2);
-		Rect r = (Rect){.h=2, .w=74, .x=83, .y=y};
-		char text[256];
-		strcpy(text, ftab->note.annots[i].text);
-		printTextRect(bd, b, text, 0, 0, r);
-		bd->line  += 2;
+		int  y = bd->line;
+		bd->line  += drawAnnotation(g, y, ftab->note.annots[i]);
 		bd->column = 83;
 	}
 }

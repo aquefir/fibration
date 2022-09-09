@@ -67,6 +67,7 @@ void		resetTextBuilder(TextBuilder*);
 int 		printButton		(TextBuilder*, TextBox*, char*, int, int, uint32_t);
 void		drawTextBox		(Gfx*);
 void		flushTextBox	(TextBox*);
+void		fillColorBox	(TextBox*, uint32_t, int, int, int, int);
 void		fillOverlayBox	(TextBox*, int, int, int, int);
 
 
