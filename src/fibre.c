@@ -32,6 +32,9 @@ FibreTable makeFibreTable(int filect){
 	ret.viewFile		=  0;
 	ret.viewAnnotation	=  0;
 	ret.mode = 0;
+	ret.alt  = 0;
+	ret.ctrl = 0;
+	ret.shift= 0;
 	ret.cont = 1;
 	ret.drawmode = 0;
 	
