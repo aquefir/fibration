@@ -68,7 +68,10 @@ int 		printButton		(TextBuilder*, TextBox*, char*, int, int, uint32_t);
 void		drawTextBox		(Gfx*);
 void		flushTextBox	(TextBox*);
 void		fillColorBox	(TextBox*, uint32_t, int, int, int, int);
-void		fillOverlayBox	(TextBox*, int, int, int, int);
+void		fillTextBox		(TextBox*, char,     int, int, int, int);
+void		fillOverlayBox	(TextBox*,           int, int, int, int);
+void		setTextPos		(TextBox*, char,     int, int);
+
 
 
 #endif

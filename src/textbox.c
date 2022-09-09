@@ -224,9 +224,32 @@ void fillColorBox(TextBox* b, uint32_t bg, int x, int y, int h, int w){
 			int ax = x + j;
 			int ay = y + i;
 			int ai = (ay * b->w) + ax;
-			b->bg[ai] = bg;
+			if((ay < b->h) && (ax < b->w))
+				b->bg[ai] = bg;
 		}
 	}
+}
+
+
+void fillTextBox(TextBox* b, char c, int x, int y, int h, int w){
+	for(int i = 0; i < h; i++){
+		for(int j = 0; j < w; j++){
+			int ax = x + j;
+			int ay = y + i;
+			int ai = (ay * b->w) + ax;
+			if((ay < b->h) && (ax < b->w))
+				b->text[ai] = c;
+		}
+	}
+}
+
+
+void setTextPos(TextBox* b, char c, int x, int y){
+	int ax = x;
+	int ay = y;
+	int ai = (ay * b->w) + ax;
+	if((ay < b->h) && (ax < b->w))
+		b->text[ai] = c;
 }
 
 
