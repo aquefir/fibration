@@ -1,3 +1,4 @@
+#include "string.h"
 #include "stdint.h"
 #include "stdlib.h"
 #include "stdio.h"
@@ -21,12 +22,7 @@
 	Rather than a single large file, this is based on many smaller notes.
 */
 
-/*
-typedef struct{
-	Annotation*		annots;
-	int				anct, andem, ancap, scroll;
-}Notes;
-*/
+
 
 void newAnnotation(Notes* nt){
 	if(nt->anct+5 >= nt->ancap){
@@ -45,12 +41,25 @@ void updateNotesTab(FibreTable* ftab, SDL_Event e){
 	int anct  = ftab->note.anct;
 	int andem = ftab->note.andem;
 	if(anct < andem){
-		printf("+NOTE %i %i\n", anct, andem);
-		for(int i = anct; i < andem; i++)
+		for(int i = anct; i < andem; i++){
 			newAnnotation(&ftab->note);
+			sprintf(ftab->note.annots[anct].text, ">>== %i ====", i);
+		}
 	}
 	
-	
+	switch(e.type){
+		case SDL_MOUSEWHEEL: {
+			if(ftab->mx > 81){
+				int line = ftab->note.scroll;
+				line -= e.wheel.y;
+				line = ( line < 0 ) ? 0 : line;
+				//line = ( line >= tab->files[tab->viewFile].linect )
+				//	? tab->files[tab->viewFile].linect-1
+				//	: line;
+				ftab->note.scroll = line;
+			}
+		} break;
+	}
 }
 
 void drawNotesTab(Gfx* g, FibreTable* ftab){
@@ -62,10 +71,14 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 	bd->line = 2; bd->column = 84;
 	printButton(bd, b, "[+ NOTE]", 0, 0, 7);
 	
-	bd->line = 4; bd->column = 83;
-	for(int i = 0; i < ftab->note.anct; i++){
-		Rect r = (Rect){.h=2, .w=74, .x=83, .y=4+i+i};
-		printTextRect(bd, b, "NOTE", 0, 0, r);
+	bd->line   = 4; bd->column = 83;
+	int scroll = ftab->note.scroll;
+	for(int i  = scroll; i < ftab->note.anct; i++){
+		int  y = 4 + ((i - scroll) * 2);
+		Rect r = (Rect){.h=2, .w=74, .x=83, .y=y};
+		char text[256];
+		strcpy(text, ftab->note.annots[i].text);
+		printTextRect(bd, b, text, 0, 0, r);
 		bd->line  += 2;
 		bd->column = 83;
 	}
