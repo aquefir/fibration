@@ -80,17 +80,20 @@ typedef struct{
 	int			hilbert;
 }Heatmap;
 
+typedef struct{
+	Annotation*		annots;
+	int				anct, andem, ancap, scroll;
+}Notes;
+
 
 typedef struct{
 	// Data structures
 	TextFile*		files;
-	Annotation*		annotations;
 	Link*			links;
 	Sequence*		sequences;
 	Timestamp*		timestamps;
 	Timeline*		timelines;
 	int				flct, flcap;
-	int				anct, ancap;
 	int				hict, hicap;
 	int				lkct, lkcap;
 	int				sqct, sqcap;
@@ -105,7 +108,7 @@ typedef struct{
 	
 	// Tabs
 	Heatmap			hmap;
-	
+	Notes			note;
 	
 	uint64_t		drawmode;
 	int				cont;
@@ -114,7 +117,7 @@ typedef struct{
 
 
 FibreTable	makeFibreTable		(int);
-void		growFibreTable		(FibreTable*, int, int, int, int, int, int);
+void		growFibreTable		(FibreTable*, int, int, int, int, int);
 int			loadFibreTabFiles	(FibreTable*, char**, int);
 void		drawFibration		(Gfx*, FibreTable*);
 void		updateFibration		(Gfx*, FibreTable*);

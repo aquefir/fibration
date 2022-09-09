@@ -16,14 +16,12 @@ FibreTable makeFibreTable(int filect){
 	FibreTable ret;
 	// Data structures
 	ret.files			= malloc(sizeof(TextFile	) * filect);
-	ret.annotations		= malloc(sizeof(Annotation	) * filect * 1024);
 	ret.links			= malloc(sizeof(Link		) * filect *  512);
 	ret.sequences		= malloc(sizeof(Sequence	) * filect *  256);
 	ret.timestamps		= malloc(sizeof(Timestamp	) * filect *  256);
 	ret.timelines		= malloc(sizeof(Timeline	) * filect *    4);
 	
 	ret.flct = 0;	ret.flcap = filect;
-	ret.anct = 0;	ret.ancap = filect * 1024;
 	ret.hict = 0;	ret.hicap = filect * 1024;
 	ret.lkct = 0;	ret.lkcap = filect *  512;
 	ret.sqct = 0;	ret.sqcap = filect *  256;
@@ -51,25 +49,26 @@ FibreTable makeFibreTable(int filect){
 		.drawmode= 0
 	};
 	
+	ret.note	 = (Notes){
+		.annots	 = malloc(sizeof(Annotation) * filect * 1024),
+		.anct	 = 0,
+		.andem	 = 0,
+		.ancap	 = filect * 1024,
+		.scroll	 = 0
+	};
+	
+	
 	return ret;
 }
 
 
-void growFibreTable(FibreTable* tab, int fl, int an, int lk, int sq, int ts, int tl){
+void growFibreTable(FibreTable* tab, int fl,int lk, int sq, int ts, int tl){
 	if(fl > tab->flcap){
 		TextFile* tmp = tab->files;
 		tab->files    = malloc(sizeof(TextFile	) * fl);
 		for(int i = 0; i < tab->flct; i++) tab->files[i] = tmp[i];
 		free(tmp);
 		tab->flcap = fl;
-	}
-	
-	if(an > tab->ancap){
-		Annotation* tmp 	= tab->annotations;
-		tab->annotations    = malloc(sizeof(Annotation) * an);
-		for(int i = 0; i < tab->anct; i++) tab->annotations[i] = tmp[i];
-		free(tmp);
-		tab->ancap = an;
 	}
 	
 	if(lk > tab->lkcap){
@@ -107,7 +106,7 @@ void growFibreTable(FibreTable* tab, int fl, int an, int lk, int sq, int ts, int
 
 
 int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
-	growFibreTable(tab, filect, 0, 0, 0, 0, 0);
+	growFibreTable(tab, filect, 0, 0, 0, 0);
 	
 	int loaded = 0;
 	for(int i = 0; i < filect; i++){
@@ -265,7 +264,7 @@ void updateFibration(Gfx* g, FibreTable* tab){
 							case 5 : tab->mode = 2; break;
 							case 6 : tab->mode = 3; break;
 							
-							case 7 : printf("+note\n"); break;
+							case 7 : tab->note.andem++; break;
 							case 8 : printf("+hmap\n"); break;
 							case 9 : printf("+time\n"); break;
 							case 10: printf("+file\n"); break;

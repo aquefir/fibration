@@ -21,9 +21,36 @@
 	Rather than a single large file, this is based on many smaller notes.
 */
 
+/*
+typedef struct{
+	Annotation*		annots;
+	int				anct, andem, ancap, scroll;
+}Notes;
+*/
+
+void newAnnotation(Notes* nt){
+	if(nt->anct+5 >= nt->ancap){
+		Annotation* tmp = nt->annots;
+		nt->annots      = malloc(sizeof(Annotation) * nt->ancap * 2);
+		for(int i = 0; i < nt->anct; i++) nt->annots[i] = tmp[i];
+		free(tmp);
+		nt->ancap *= 2;
+	}
+	nt->annots[nt->anct] = (Annotation){.text=malloc(sizeof(char)*256), 0, 256, 0};
+	nt->anct++;
+}
+
 
 void updateNotesTab(FibreTable* ftab, SDL_Event e){
-
+	int anct  = ftab->note.anct;
+	int andem = ftab->note.andem;
+	if(anct < andem){
+		printf("+NOTE %i %i\n", anct, andem);
+		for(int i = anct; i < andem; i++)
+			newAnnotation(&ftab->note);
+	}
+	
+	
 }
 
 void drawNotesTab(Gfx* g, FibreTable* ftab){
@@ -34,4 +61,15 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 	bd->fg   = 0xffffff;
 	bd->line = 2; bd->column = 84;
 	printButton(bd, b, "[+ NOTE]", 0, 0, 7);
+	
+	bd->line = 4; bd->column = 83;
+	for(int i = 0; i < ftab->note.anct; i++){
+		Rect r = (Rect){.h=2, .w=74, .x=83, .y=4+i+i};
+		printTextRect(bd, b, "NOTE", 0, 0, r);
+		bd->line  += 2;
+		bd->column = 83;
+	}
 }
+
+
+
