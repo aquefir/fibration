@@ -47,6 +47,8 @@ int drawAnnotation(Gfx* g, int line, Notes* nt, int anix){
 		fillTextBox(b, '\xDE', x    , y    , h  , 1  );	// left
 		fillTextBox(b, '\xDD', x+w-1, y    , h  , 1  );	// right
 	}
+	for(int i = 0; i < h; i++) nt->anotPos[y+i] = anix;
+	
 	return 3;
 }
 
@@ -87,6 +89,20 @@ void updateNotesTab(FibreTable* ftab, SDL_Event e){
 				ftab->note.scroll = line;
 			}
 		} break;
+		
+		case SDL_MOUSEBUTTONDOWN: {
+			if( e.button.button == SDL_BUTTON_LEFT ){
+				int x  = (e.button.x-4) /  8;
+				int y  =  e.button.y    / 12;
+				
+				if((x >= 82) && (x < 158) && (y > 4)){
+					if(ftab->note.anotPos[y] != -1){
+						ftab->note.scroll = ftab->note.anotPos[y];
+						ftab->note.select = ftab->note.anotPos[y];
+					}
+				}
+			}
+		}break;
 		
 		case SDL_KEYDOWN : {
 			char c = 0, C = 0;
@@ -239,6 +255,7 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 	
 	bd->line   = 4; bd->column = 83;
 	int scroll = ftab->note.scroll;
+	for(int i  = 0;      i < 64; i++) ftab->note.anotPos[i] = -1;
 	for(int i  = scroll; i < ftab->note.anct; i++){
 		int  y = bd->line;
 		bd->line  += drawAnnotation(g, y, &ftab->note, i);

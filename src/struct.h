@@ -84,6 +84,7 @@ typedef struct{
 	Annotation*		annots;
 	int				anct, andem, ancap;
 	int				select, scroll;
+	int				anotPos[64];
 }Notes;
 
 
