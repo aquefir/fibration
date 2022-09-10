@@ -22,6 +22,18 @@
 	Rather than a single large file, this is based on many smaller notes.
 */
 
+/*
+	Annotation functions:
+	* insert char
+	* remove char
+	* move cursor
+	* copy segment
+	* cut segment
+	* paste segment
+*/
+
+
+
 int drawAnnotation(Gfx* g, int line, Notes* nt, int anix){
 	Annotation anot = nt->annots[anix];
 	if(anot.text == NULL) return 0;
@@ -62,7 +74,7 @@ void newAnnotation(Notes* nt){
 		free(tmp);
 		nt->ancap *= 2;
 	}
-	nt->annots[nt->anct] = (Annotation){.text=malloc(sizeof(char)*256), 0, 256, 0};
+	nt->annots[nt->anct] = (Annotation){.text=malloc(sizeof(char)*4096), 0, 0, 0};
 	nt->anct++;
 }
 
@@ -95,8 +107,10 @@ void updateNotesTab(FibreTable* ftab, SDL_Event e){
 				int x  = (e.button.x-4) /  8;
 				int y  =  e.button.y    / 12;
 				
-				if((x >= 82) && (x < 158) && (y > 4)){
-					if(ftab->note.anotPos[y] != -1){
+				if(ftab->ctrl && (x >= 82) && (x < 158) && (y > 4)){
+					if(ftab->note.anotPos[y] == ftab->note.select){
+						// Text highlighting and other functions
+					}else if(ftab->note.anotPos[y] != -1){
 						ftab->note.scroll = ftab->note.anotPos[y];
 						ftab->note.select = ftab->note.anotPos[y];
 					}

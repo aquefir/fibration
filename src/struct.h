@@ -30,10 +30,11 @@ typedef struct{
 	int64_t 	scroll;
 }TextFile;
 
-// Annotations are based on a gap buffer
+// Annotations are based on a gap buffer. 
+// Linect is limited to 32. Size is limited to 4096.
 typedef struct{
-	char*	text;
-	int		len, cap, cursor;
+	char*		text;
+	uint16_t	len, linect, cursor;
 }Annotation;
 
 // Link
