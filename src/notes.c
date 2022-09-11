@@ -22,15 +22,53 @@
 	Rather than a single large file, this is based on many smaller notes.
 */
 
-/*
-	Annotation functions:
-	* insert char
-	* remove char
-	* move cursor
-	* copy segment
-	* cut segment
-	* paste segment
-*/
+
+
+int insertChar(Annotation* an, char c){
+	if(an->len >= 4096) return -1;
+	
+	
+	return 0;
+}
+
+int removeChar(Annotation* an, char c){
+	if(an->len <=    0) return -1;
+	
+	
+	return 0;
+}
+
+int moveCursor(Annotation* an, int pos){
+	if(pos <        0) pos = 0;
+	if(pos >= an->len) pos = an->len;
+	
+	
+	return 0;
+}
+
+int cpySegment(Annotation* an, int start, int end, char* segment){
+	if(start >     end) return  0;
+	if(start <       0) start = 0;
+	if(end   > an->len) end = an->len;
+
+	return 0;
+}
+
+int cutSegment(Annotation* an, int start, int end, char* segment){
+	if(start >     end) return  0;
+	if(start <       0) start = 0;
+	if(end   > an->len) end = an->len;
+
+	return 0;
+}
+
+int pstSegment(Annotation* an, int start, int end, char* segment){
+	if(start >     end) return  0;
+	if(start <       0) start = 0;
+	if(end   > an->len) end = an->len;
+
+	return 0;
+}
 
 
 
@@ -75,6 +113,7 @@ void newAnnotation(Notes* nt){
 		nt->ancap *= 2;
 	}
 	nt->annots[nt->anct] = (Annotation){.text=malloc(sizeof(char)*4096), 0, 0, 0};
+	nt->annots[nt->anct].text[0] = 0;
 	nt->anct++;
 }
 
@@ -82,12 +121,9 @@ void newAnnotation(Notes* nt){
 void updateNotesTab(FibreTable* ftab, SDL_Event e){
 	int anct  = ftab->note.anct;
 	int andem = ftab->note.andem;
-	if(anct < andem){
-		for(int i = anct; i < andem; i++){
+	if(anct < andem)
+		for(int i = anct; i < andem; i++)
 			newAnnotation(&ftab->note);
-			sprintf(ftab->note.annots[anct].text, "==== %i ====", i);
-		}
-	}
 	
 	switch(e.type){
 		case SDL_MOUSEWHEEL: {
