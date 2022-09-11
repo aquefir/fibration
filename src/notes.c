@@ -25,23 +25,49 @@
 
 
 int insertChar(Annotation* an, char c){
-	if(an->len >= 4096) return -1;
+	if(an->len >= 4096){ an->len = 4096; return -1; }
+	an->text[an->cursor] = c;
+	an->cursor++;
+	an->len++;
 	
-	
-	return 0;
+	return an->cursor;
 }
 
-int removeChar(Annotation* an, char c){
-	if(an->len <=    0) return -1;
+int removeChar(Annotation* an){
+	if(an->len    <= 0){ an->len    = 0; return -1; }
+	if(an->cursor <= 0){ an->cursor = 0; return -1; }
+	if(an->text[an->cursor] == '\n') an->linect--;
+	an->cursor--;
+	an->len--;
 	
-	
-	return 0;
+	return an->cursor;
+}
+
+int incCursor (Annotation* an){
+	if(an->cursor >= an->len) return 0;
+	int anticursor = (4096 - an->len) + an->cursor;
+	an->text[an->cursor] = an->text[anticursor];
+	an->cursor++;
+	return 1;
+}
+
+int decCursor (Annotation* an){
+	if(an->cursor <= 0) return 0;
+	int anticursor = (4096 - an->len) + an->cursor;
+	an->text[anticursor-1] = an->text[an->cursor-1];
+	an->cursor--;
+	return 1;
 }
 
 int moveCursor(Annotation* an, int pos){
 	if(pos <        0) pos = 0;
 	if(pos >= an->len) pos = an->len;
 	
+	if      (pos < an->cursor){
+		for(int i = 0; i < an->cursor-pos; i++) decCursor(an);
+	}else if(pos > an->cursor){
+		for(int i = 0; i < pos-an->cursor; i++) incCursor(an);
+	}
 	
 	return 0;
 }
