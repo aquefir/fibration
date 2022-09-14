@@ -108,7 +108,7 @@ typedef struct{
 	int				viewAnnotation;
 	int				mx, my;
 	int				mode;
-	int				shift, ctrl, alt;
+	int				shift, ctrl, alt, ldrag;
 	
 	// Tabs
 	Heatmap			hmap;

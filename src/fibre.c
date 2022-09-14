@@ -36,6 +36,7 @@ FibreTable makeFibreTable(int filect){
 	ret.ctrl = 0;
 	ret.shift= 0;
 	ret.cont = 1;
+	ret.ldrag= 0;
 	ret.drawmode = 0;
 	
 	// Tabs
@@ -203,7 +204,7 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	int vf     = tab->viewFile;
 	int lnix   = tab->files[vf].drawlines[tab->files[vf].scroll];
 	
-	int scrollPos = ((g->h - 12) * lnix / tab->files[vf].len) + 12;
+	int scrollPos = ((g->h - 12) * tab->files[vf].scroll / tab->files[vf].dlinect) + 12;
 	for(int i = 12; i < g->h; i++){
 		for(int j = 0; j < 8; j++){
 			int ix = (i * g->w) + j + 640;
@@ -213,6 +214,17 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	
 	Rect r = (Rect){.x=1, .y=1, .h=b->h-1, .w=(b->w/2)-1};
 	printTextRect(bd, b, &tab->files[vf].text[lnix], 1, 1, r);
+}
+
+
+void scrollDrag(FibreTable* tab, int y){
+	y -= 12;
+	
+	int vf     = tab->viewFile;
+	int lnct   = tab->files[vf].dlinect;
+	
+	int line   = lnct * y / 708;
+	tab->files[vf].scroll = line;
 }
 
 
@@ -251,6 +263,12 @@ void updateFibration(Gfx* g, FibreTable* tab){
 					int y  =  e.button.y    / 12;
 					
 					int ix = (y * (g->w / 8)) + x;
+					
+					tab->ldrag = 1;
+					if((x == 80) && (y > 0)){
+						scrollDrag(tab, e.button.y);
+					}
+					
 					if(b->icon[ix] == ICON_BUTTON){
 						int fn = b->func[ix];
 						
@@ -288,6 +306,11 @@ void updateFibration(Gfx* g, FibreTable* tab){
 				tab->mx = x;
 				tab->my = y;
 			
+				if(tab->ldrag){
+					if((x == 80) && (y > 0)){
+						scrollDrag(tab, e.button.y);
+					}
+				}
 			} break;
 			
 			case SDL_MOUSEBUTTONUP: {
@@ -295,6 +318,7 @@ void updateFibration(Gfx* g, FibreTable* tab){
 					int x  = e.button.x /  8;
 					int y  = e.button.y / 12;
 					
+					tab->ldrag = 0;
 					int ix = (y * g->w) + x;
 				}
 			} break;
