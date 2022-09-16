@@ -63,6 +63,10 @@ FibreTable makeFibreTable(int filect){
 		.noteMode = NM_NIL
 	};
 	
+	ret.ftab     = (FileTab){
+		.scroll  = 0
+	};
+	
 	
 	return ret;
 }

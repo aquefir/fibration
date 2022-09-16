@@ -16,7 +16,19 @@
 */
 
 void updateFilemapTab(FibreTable* ftab, SDL_Event e){
-
+	switch(e.type){
+		case SDL_MOUSEWHEEL: {
+			if(ftab->mx > 81){
+				int line = ftab->ftab.scroll;
+				line -= e.wheel.y;
+				line = ( line < 0 ) ? 0 : line;
+				line = ( line >= ftab->flct )
+					? ftab->flct-1
+					: line;
+				ftab->ftab.scroll = line;
+			}
+		} break;
+	}
 }
 
 void drawFilemapTab(Gfx* g, FibreTable* ftab){
@@ -28,13 +40,23 @@ void drawFilemapTab(Gfx* g, FibreTable* ftab){
 	bd->line = 2; bd->column = 84;
 	printButton(bd, b, "[+ FILE]", 0, 0, 10);
 	
+	fillColorBox(b, 0x5f5f5f, 83, 4, 22, 66);
+	fillColorBox(b, 0       , 84, 5, 20, 64);
 	bd->line   = 4;
 	bd->column = 84;
+	char title[64];
+	sprintf(title, "Project files: [%i]\n", ftab->flct);
+	printText(bd, b, title, 0, 0);
+	
+	bd->line   = 5;
+	bd->column = 84;
 	int line   = 0;
-	for(int i  = ftab->ftab.scroll; i < ftab->flct; i++){
+	bd->bg     = 0;
+	for(int i  = ftab->ftab.scroll; (i < ftab->flct) && (line < 20); i++){
+		bd->fg = (ftab->viewFile == i)? 0xff0000 : 0xffffff;
 		printText(bd, b, ftab->files[i].title, 0, 0);
 		line++;
-		bd->line   = 4 + line;
+		bd->line   = 5 + line;
 		bd->column = 84;
 	}
 }
