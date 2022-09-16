@@ -332,6 +332,18 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 		text[0] = '>';
 		strcpy(&text[1], ftab->note.textBar);
 		printTextRect(bd, b, text, 0, 0, r);
+		
+		bd->fg   = 0x007f7f;
+		bd->line = 4; bd->column = 83;
+		printButton(bd, b, "[? TAG]", 0, 0, 0x200);
+		
+		bd->fg   = 0x7f007f;
+		bd->column =  93;
+		printButton(bd, b, "[? TXT]", 0, 0, 0x201);
+		
+		bd->fg   = 0x7f7f00;
+		bd->column = 103;
+		printButton(bd, b, "[? SIM]", 0, 0, 0x200);
 	}
 	
 	bd->bg   = 0x3f3f3f;

@@ -291,7 +291,14 @@ void updateFibration(Gfx* g, FibreTable* tab){
 							case 9 : printf("+time\n"); break;
 							case 10: printf("+file\n"); break;
 							
-							case 11: {tab->hmap.hilbert = !tab->hmap.hilbert; tab->hmap.drawmode++; }break;
+							case 0x100: {tab->hmap.hilbert = !tab->hmap.hilbert; tab->hmap.drawmode++; }break;
+							
+							
+							case 0x300: {}break;
+							
+							case 0x500: {}break;
+							
+							case 0x700: {}break;
 							
 							default : printf("Unknown button function : %i\n", fn); break;
 						}

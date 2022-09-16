@@ -146,9 +146,9 @@ void drawHeatmapTab(Gfx* g, FibreTable* ftab){
 	fillOverlayBox(b, hx, hy, 22, 32);
 	bd->line = hy-2; bd->column = hx;
 	if(ftab->hmap.hilbert)
-		printButton(bd, b, "[HILBERT]", 0, 0, 11);
+		printButton(bd, b, "[HILBERT]", 0, 0, 0x100);
 	else
-		printButton(bd, b, "[ZIG ZAG]", 0, 0, 11);
+		printButton(bd, b, "[ZIG ZAG]", 0, 0, 0x100);
 	
 	if(ftab->drawmode != ftab->hmap.drawmode){
 		int ix = (hy * 12 * g->w) + (hx * 8);
