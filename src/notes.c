@@ -333,17 +333,21 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 		strcpy(&text[1], ftab->note.textBar);
 		printTextRect(bd, b, text, 0, 0, r);
 		
-		bd->fg   = 0x007f7f;
+		bd->fg   = (ftab->note.searchMode == NSM_TAG_MATCH)? 0x00ffff : 0x007f7f;
 		bd->line = 4; bd->column = 83;
-		printButton(bd, b, "[? TAG]", 0, 0, 0x200);
+		printButton(bd, b, "[? TAG]", 0, 0, 0x300);
 		
-		bd->fg   = 0x7f007f;
+		bd->fg   = (ftab->note.searchMode == NSM_TXT_MATCH)? 0xff00ff : 0x7f007f;
 		bd->column =  93;
-		printButton(bd, b, "[? TXT]", 0, 0, 0x201);
+		printButton(bd, b, "[? TXT]", 0, 0, 0x301);
 		
-		bd->fg   = 0x7f7f00;
+		bd->fg   = (ftab->note.searchMode == NSM_TXT_SIMIL)? 0xffff00 : 0x7f7f00;
 		bd->column = 103;
-		printButton(bd, b, "[? SIM]", 0, 0, 0x200);
+		printButton(bd, b, "[? SIM]", 0, 0, 0x302);
+		
+		bd->fg   = 0xffffff;
+		bd->column = 155;
+		printButton(bd, b, "[?]", 0, 0, 0x303);
 	}
 	
 	bd->bg   = 0x3f3f3f;

@@ -59,7 +59,8 @@ FibreTable makeFibreTable(int filect){
 		.andem	 = 0,
 		.ancap	 = filect * 1024,
 		.scroll	 = 0,
-		.select  = 0
+		.select  = 0,
+		.searchMode = NSM_NIL
 	};
 	
 	
@@ -294,7 +295,10 @@ void updateFibration(Gfx* g, FibreTable* tab){
 							case 0x100: {tab->hmap.hilbert = !tab->hmap.hilbert; tab->hmap.drawmode++; }break;
 							
 							
-							case 0x300: {}break;
+							case 0x300: {tab->note.searchMode = NSM_TAG_MATCH;}break;
+							case 0x301: {tab->note.searchMode = NSM_TXT_MATCH;}break;
+							case 0x302: {tab->note.searchMode = NSM_TXT_SIMIL;}break;
+							case 0x303: {printf("SEARCH!\n");}break;
 							
 							case 0x500: {}break;
 							
