@@ -27,4 +27,14 @@ void drawFilemapTab(Gfx* g, FibreTable* ftab){
 	bd->fg   = 0xffffff;
 	bd->line = 2; bd->column = 84;
 	printButton(bd, b, "[+ FILE]", 0, 0, 10);
+	
+	bd->line   = 4;
+	bd->column = 84;
+	int line   = 0;
+	for(int i  = ftab->ftab.scroll; i < ftab->flct; i++){
+		printText(bd, b, ftab->files[i].title, 0, 0);
+		line++;
+		bd->line   = 4 + line;
+		bd->column = 84;
+	}
 }

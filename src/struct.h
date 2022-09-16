@@ -18,6 +18,7 @@ typedef struct{
 
 // Read-only text
 typedef struct{
+	char		title[64];
 	char*		text;
 	int*		lines;
 	int*		drawlines;
@@ -102,6 +103,17 @@ typedef struct{
 	NoteMode		noteMode;
 }Notes;
 
+typedef struct{
+	Timeline*	ts;
+	int			tct, tcap;
+}TimelineTab;
+
+typedef struct{
+	int			fspos;
+	int			scroll;
+}FileTab;
+
+
 typedef enum{
 	DGM_NIL,
 	DGM_TEXT_SCROLL,
@@ -136,6 +148,8 @@ typedef struct{
 	// Tabs
 	Heatmap			hmap;
 	Notes			note;
+	TimelineTab		timl;
+	FileTab			ftab;
 	
 	uint64_t		drawmode;
 	int				cont;

@@ -118,6 +118,7 @@ int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
 	for(int i = 0; i < filect; i++){
 		if(loadFile(filepaths[i], &tab->files[i].text, &tab->files[i].len)){
 			tab->files[i].scroll = 0;
+			strcpy(tab->files[i].title, filepaths[i]);
 			getLineTable  (&tab->files[i]);
 			preprocessText(&tab->files[i]);
 			loaded++;
