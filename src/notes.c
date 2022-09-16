@@ -333,21 +333,33 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 		strcpy(&text[1], ftab->note.textBar);
 		printTextRect(bd, b, text, 0, 0, r);
 		
-		bd->fg   = (ftab->note.searchMode == NSM_TAG_MATCH)? 0x00ffff : 0x007f7f;
+		bd->fg   = (ftab->note.noteMode == NM_TAG_MATCH)? 0x00ffff : 0x007f7f;
 		bd->line = 4; bd->column = 83;
 		printButton(bd, b, "[? TAG]", 0, 0, 0x300);
 		
-		bd->fg   = (ftab->note.searchMode == NSM_TXT_MATCH)? 0xff00ff : 0x7f007f;
+		bd->fg   = (ftab->note.noteMode == NM_TXT_MATCH)? 0xff00ff : 0x7f007f;
 		bd->column =  93;
 		printButton(bd, b, "[? TXT]", 0, 0, 0x301);
 		
-		bd->fg   = (ftab->note.searchMode == NSM_TXT_SIMIL)? 0xffff00 : 0x7f7f00;
+		bd->fg   = (ftab->note.noteMode == NM_TXT_SIMIL)? 0xffff00 : 0x7f7f00;
 		bd->column = 103;
 		printButton(bd, b, "[? SIM]", 0, 0, 0x302);
 		
+		bd->fg   = (ftab->note.noteMode == NM_TAG_INSRT)? 0x00ffff : 0x007f7f;
+		bd->line = 4; bd->column = 113;
+		printButton(bd, b, "[+ TAG]", 0, 0, 0x303);
+		
+		bd->fg   = (ftab->note.noteMode == NM_SEQ_INSRT)? 0xff00ff : 0x7f007f;
+		bd->column = 123;
+		printButton(bd, b, "[+ SEQ]", 0, 0, 0x304);
+		
+		bd->fg   = (ftab->note.noteMode == NM_LNK_INSRT)? 0xffff00 : 0x7f7f00;
+		bd->column = 133;
+		printButton(bd, b, "[+ LNK]", 0, 0, 0x305);
+		
 		bd->fg   = 0xffffff;
 		bd->column = 155;
-		printButton(bd, b, "[?]", 0, 0, 0x303);
+		printButton(bd, b, "[?]", 0, 0, 0x306);
 	}
 	
 	bd->bg   = 0x3f3f3f;

@@ -82,11 +82,15 @@ typedef struct{
 }Heatmap;
 
 typedef enum{
-	NSM_NIL,
-	NSM_TAG_MATCH,
-	NSM_TXT_MATCH,
-	NSM_TXT_SIMIL
-}NoteSearchMode;
+	NM_NIL,
+	NM_TAG_MATCH,
+	NM_TXT_MATCH,
+	NM_TXT_SIMIL,
+	
+	NM_TAG_INSRT,
+	NM_SEQ_INSRT,
+	NM_LNK_INSRT
+}NoteMode;
 
 typedef struct{
 	Annotation*		annots;
@@ -95,7 +99,7 @@ typedef struct{
 	int				anotPos[64];
 	
 	char			textBar[128];
-	NoteSearchMode	searchMode;
+	NoteMode		noteMode;
 }Notes;
 
 typedef enum{

@@ -60,7 +60,7 @@ FibreTable makeFibreTable(int filect){
 		.ancap	 = filect * 1024,
 		.scroll	 = 0,
 		.select  = 0,
-		.searchMode = NSM_NIL
+		.noteMode = NM_NIL
 	};
 	
 	
@@ -304,10 +304,13 @@ void updateFibration(Gfx* g, FibreTable* tab){
 							case 0x100: {tab->hmap.hilbert = !tab->hmap.hilbert; tab->hmap.drawmode++; }break;
 							
 							
-							case 0x300: {tab->note.searchMode = NSM_TAG_MATCH;}break;
-							case 0x301: {tab->note.searchMode = NSM_TXT_MATCH;}break;
-							case 0x302: {tab->note.searchMode = NSM_TXT_SIMIL;}break;
-							case 0x303: {printf("SEARCH!\n");}break;
+							case 0x300: {tab->note.noteMode = NM_TAG_MATCH;}break;
+							case 0x301: {tab->note.noteMode = NM_TXT_MATCH;}break;
+							case 0x302: {tab->note.noteMode = NM_TXT_SIMIL;}break;
+							case 0x303: {tab->note.noteMode = NM_TAG_INSRT;}break;
+							case 0x304: {tab->note.noteMode = NM_SEQ_INSRT;}break;
+							case 0x305: {tab->note.noteMode = NM_LNK_INSRT;}break;
+							case 0x306: {printf("SEARCH!\n");}break;
 							
 							case 0x500: {}break;
 							
