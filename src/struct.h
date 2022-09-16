@@ -88,6 +88,14 @@ typedef struct{
 	int				anotPos[64];
 }Notes;
 
+typedef enum{
+	DGM_NIL,
+	DGM_TEXT_SCROLL,
+	DGM_NOTE_SCROLL,
+	DGM_FILE_SCROLL,
+	DGM_TEXT_HILITE
+}Dragmode;
+
 
 typedef struct{
 	// Data structures
@@ -108,7 +116,8 @@ typedef struct{
 	int				viewAnnotation;
 	int				mx, my;
 	int				mode;
-	int				shift, ctrl, alt, ldrag;
+	int				shift, ctrl, alt;
+	Dragmode		dragmode;
 	
 	// Tabs
 	Heatmap			hmap;

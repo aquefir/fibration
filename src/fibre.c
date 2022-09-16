@@ -36,7 +36,7 @@ FibreTable makeFibreTable(int filect){
 	ret.ctrl = 0;
 	ret.shift= 0;
 	ret.cont = 1;
-	ret.ldrag= 0;
+	ret.dragmode = DGM_NIL;
 	ret.drawmode = 0;
 	
 	// Tabs
@@ -264,8 +264,8 @@ void updateFibration(Gfx* g, FibreTable* tab){
 					
 					int ix = (y * (g->w / 8)) + x;
 					
-					tab->ldrag = 1;
 					if((x == 80) && (y > 0)){
+						tab->dragmode = DGM_TEXT_SCROLL;
 						scrollDrag(tab, e.button.y);
 					}
 					
@@ -306,10 +306,8 @@ void updateFibration(Gfx* g, FibreTable* tab){
 				tab->mx = x;
 				tab->my = y;
 			
-				if(tab->ldrag){
-					if((x == 80) && (y > 0)){
-						scrollDrag(tab, e.button.y);
-					}
+				if(tab->dragmode == DGM_TEXT_SCROLL){
+					scrollDrag(tab, e.button.y);
 				}
 			} break;
 			
@@ -318,7 +316,7 @@ void updateFibration(Gfx* g, FibreTable* tab){
 					int x  = e.button.x /  8;
 					int y  = e.button.y / 12;
 					
-					tab->ldrag = 0;
+					tab->dragmode = DGM_NIL;
 					int ix = (y * g->w) + x;
 				}
 			} break;
