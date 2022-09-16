@@ -355,6 +355,11 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 	bd->line = 6; bd->column = 84;
 	printButton(bd, b, "[+ NOTE]", 0, 0, 7);
 	
+	bd->column = 140;
+	char num[256];
+	sprintf(num, ">%i  @%i  =%i", ftab->note.select, ftab->note.scroll, ftab->note.anct);
+	printText(bd, b, num, 0, 0);
+	
 	bd->line   = 8; bd->column = 83;
 	int scroll = ftab->note.scroll;
 	for(int i  = 0;      i < 64; i++) ftab->note.anotPos[i] = -1;
@@ -363,6 +368,9 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 		bd->line  += drawAnnotation(g, y, &ftab->note, i);
 		bd->column = 83;
 	}
+	
+	
+	
 }
 
 
