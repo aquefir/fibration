@@ -324,12 +324,22 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 	TextBox*     b  = &g->b;
 	TextBuilder* bd = &g->bd;
 	
+	{
+		fillColorBox(b, 0x5f5f5f, 81, 1, 4, 79);
+		fillColorBox(b, 0x3f3f3f, 82, 2, 2, 77);
+		Rect r = (Rect){.h=2, .w=75, .x=82, .y=2};
+		char text[256];
+		text[0] = '>';
+		strcpy(&text[1], ftab->note.textBar);
+		printTextRect(bd, b, text, 0, 0, r);
+	}
+	
 	bd->bg   = 0x3f3f3f;
 	bd->fg   = 0xffffff;
-	bd->line = 2; bd->column = 84;
+	bd->line = 6; bd->column = 84;
 	printButton(bd, b, "[+ NOTE]", 0, 0, 7);
 	
-	bd->line   = 4; bd->column = 83;
+	bd->line   = 8; bd->column = 83;
 	int scroll = ftab->note.scroll;
 	for(int i  = 0;      i < 64; i++) ftab->note.anotPos[i] = -1;
 	for(int i  = scroll; i < ftab->note.anct; i++){

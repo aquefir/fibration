@@ -86,6 +86,8 @@ typedef struct{
 	int				anct, andem, ancap;
 	int				select, scroll;
 	int				anotPos[64];
+	
+	char			textBar[128];
 }Notes;
 
 typedef enum{
