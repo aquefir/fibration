@@ -215,6 +215,15 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	
 	Rect r = (Rect){.x=1, .y=1, .h=b->h-1, .w=(b->w/2)-1};
 	printTextRect(bd, b, &tab->files[vf].text[lnix], 1, 1, r);
+	
+	
+	bd->bg     = 0x3f3f3f;
+	bd->fg     = 0xffffff;
+	bd->line   = 0;
+	bd->column = 30;
+	char num[256];
+	sprintf(num, "%li / %li", tab->files[vf].scroll, tab->files[vf].dlinect);
+	printText(bd, b, num, 0, 0);
 }
 
 
