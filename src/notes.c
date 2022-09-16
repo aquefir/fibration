@@ -123,6 +123,15 @@ int drawAnnotation(Gfx* g, int line, Notes* nt, int anix){
 		fillTextBox(b, '\xDE', x    , y    , h  , 1  );	// left
 		fillTextBox(b, '\xDD', x+w-1, y    , h  , 1  );	// right
 	}
+	
+	{
+		int l = bd->line, c = bd->column;
+		bd->line = y; bd->column = x+w-3;
+		bd->fg   = 0xff0000;
+		printButton(bd, b, "[x]", 0, 0, 0x307);
+		bd->line = l, bd->column = c;
+		bd->fg   = 0xffffff;
+	}
 	for(int i = 0; i < h; i++) nt->anotPos[y+i] = anix;
 	
 	return 3;
@@ -366,6 +375,9 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 	bd->fg   = 0xffffff;
 	bd->line = 6; bd->column = 84;
 	printButton(bd, b, "[+ NOTE]", 0, 0, 7);
+	
+	bd->line = 6; bd->column = 94;
+	printButton(bd, b, "[+ SEQ]" , 0, 0, 0x310);
 	
 	bd->column = 140;
 	char num[256];
