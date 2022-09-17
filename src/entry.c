@@ -21,6 +21,8 @@
 	Rather than a single large file, this is based on many smaller notes.
 */
 int insertChar(Entry* e, char c){
+	printf("%c\n", c);
+	if(e == NULL) return -1;
 	if(e->len >= 4096){ e->len = 4096; return -1; }
 	e->text[e->cursor] = c;
 	e->cursor++;
@@ -33,6 +35,7 @@ int insertChar(Entry* e, char c){
 }
 
 int removeChar(Entry* e){
+	if(e == NULL) return -1;
 	if(e->len    <= 0){ e->len    = 0; return -1; }
 	if(e->cursor <= 0){ e->cursor = 0; return -1; }
 	if(e->text[e->cursor] == '\n') e->linect--;
@@ -43,6 +46,7 @@ int removeChar(Entry* e){
 }
 
 int incCursor (Entry* e){
+	if(e == NULL) return -1;
 	if(e->cursor >= e->len) return 0;
 	int anticursor = (4096 - e->len) + e->cursor;
 	e->text[e->cursor] = e->text[anticursor];
@@ -51,6 +55,7 @@ int incCursor (Entry* e){
 }
 
 int decCursor (Entry* e){
+	if(e == NULL) return -1;
 	if(e->cursor <= 0) return 0;
 	int anticursor = (4096 - e->len) + e->cursor;
 	e->text[anticursor-1] = e->text[e->cursor-1];
@@ -59,6 +64,7 @@ int decCursor (Entry* e){
 }
 
 int moveCursor(Entry* e, int pos){
+	if(e == NULL) return -1;
 	if(pos <       0) pos = 0;
 	if(pos >= e->len) pos = e->len;
 	
@@ -72,6 +78,7 @@ int moveCursor(Entry* e, int pos){
 }
 
 int cpySegment(Entry* e, int start, int end, char* segment){
+	if(e == NULL) return -1;
 	if(start >    end) return  0;
 	if(start <      0) start = 0;
 	if(end   > e->len) end = e->len;
@@ -80,6 +87,7 @@ int cpySegment(Entry* e, int start, int end, char* segment){
 }
 
 int cutSegment(Entry* e, int start, int end, char* segment){
+	if(e == NULL) return -1;
 	if(start >    end) return  0;
 	if(start <      0) start = 0;
 	if(end   > e->len) end = e->len;
@@ -88,6 +96,7 @@ int cutSegment(Entry* e, int start, int end, char* segment){
 }
 
 int pstSegment(Entry* e, int start, int end, char* segment){
+	if(e == NULL) return -1;
 	if(start >    end) return  0;
 	if(start <      0) start = 0;
 	if(end   > e->len) end = e->len;
@@ -101,11 +110,11 @@ void updateEntry(SDL_Event e, FibreTable* ftab){
 
 	Entry* entry;
 	switch(ftab->entrymode){
-		case ETM_NIL  : return;
+		case ETM_NIL  : break;
 		case ETM_ANOT : {
 			if(ftab->note.select < 0){
 				ftab->entrymode = ETM_NIL;
-				return;
+				break;
 			}
 			entry = &ftab->note.annots[ftab->note.select].entry;
 		}break;

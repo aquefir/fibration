@@ -97,6 +97,7 @@ void updateNotesTab(FibreTable* ftab, SDL_Event e){
 					}else if(ftab->note.anotPos[y] != -1){
 						ftab->note.scroll = ftab->note.anotPos[y];
 						ftab->note.select = ftab->note.anotPos[y];
+						ftab->entrymode   = ETM_ANOT;
 					}
 				}
 			}

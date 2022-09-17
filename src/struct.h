@@ -181,7 +181,7 @@ void		growFibreTable		(FibreTable*, int, int, int, int, int);
 int			loadFibreTabFiles	(FibreTable*, char**, int);
 void		drawFibration		(Gfx*, FibreTable*);
 void		updateFibration		(Gfx*, FibreTable*);
-
+void		updateEntry			(SDL_Event, FibreTable*);
 
 
 void		drawNotesTab		(Gfx*, FibreTable*);

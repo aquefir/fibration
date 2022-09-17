@@ -252,6 +252,8 @@ void updateFibration(Gfx* g, FibreTable* tab){
 
 	SDL_Event e;
 	while(SDL_PollEvent(&e)){
+		updateEntry(e, tab);
+	
 		switch(tab->mode){
 			case 0 : updateNotesTab   (tab, e); break;
 			case 1 : updateHeatmapTab (tab, e); break;
