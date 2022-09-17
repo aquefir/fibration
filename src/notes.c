@@ -167,7 +167,7 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 	for(int i  = 0;      i < 64; i++) ftab->note.anotPos[i] = -1;
 	for(int i  = scroll; i < ftab->note.anct; i++){
 		int  y = bd->line;
-		bd->line  += drawAnnotation(g, y, &ftab->note, i, cursorTime);
+		bd->line  += drawAnnotation(g, y, &ftab->note, i, cursorTime && (ftab->note.annots[i].entry.activemarker == ftab->activemarker));
 		bd->column = 83;
 	}
 	

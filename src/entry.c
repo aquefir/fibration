@@ -23,9 +23,13 @@
 int dumpEntry(Entry* e, char* text, int markCursor){
 	int    ix = 0;
 	for(int i = 0; i < e->cursor; i++){ text[ix] = e->text[i]; ix++; }
-	if(markCursor) text[ix]  = '#';
 	
 	int  anti = (4096 - e->len) + e->cursor;
+	if(markCursor){
+		text[ix]  = '\xb0';
+		ix++;
+		if(e->text[anti] != '\n') anti++;
+	}
 	for(int i = anti; i <   4096; i++){ text[ix] = e->text[i]; ix++; }
 	
 	if(markCursor) ix++;
@@ -120,6 +124,7 @@ int pstSegment(Entry* e, int start, int end, char* segment){
 
 void updateEntry(SDL_Event e, FibreTable* ftab){
 	if((e.type != SDL_KEYDOWN) && (e.type != SDL_KEYUP)) return;
+	ftab->activemarker++;
 
 	Entry* entry;
 	switch(ftab->entrymode){
@@ -130,6 +135,7 @@ void updateEntry(SDL_Event e, FibreTable* ftab){
 				break;
 			}
 			entry = &ftab->note.annots[ftab->note.select].entry;
+			entry->activemarker = ftab->activemarker;
 		}break;
 	}
 

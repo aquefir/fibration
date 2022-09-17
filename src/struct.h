@@ -14,6 +14,7 @@ typedef struct{
 	char*		text;
 	uint16_t	len, linect, cursor;
 	uint16_t	line, column;
+	uint64_t	activemarker;
 }Entry;
 
 
@@ -169,6 +170,7 @@ typedef struct{
 	
 	// Entry
 	EntryMode		entrymode;
+	uint64_t		activemarker;
 	
 	uint64_t		drawmode;
 	int				cont;
