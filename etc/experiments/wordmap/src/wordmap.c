@@ -36,12 +36,17 @@ int loadFile(char* fname, uint8_t** buffer, int* fsize){
 }
 
 
+int wordchar(char c){
+	return ((c >= 'a') && (c <= 'z')) || ((c >= 'A') && (c <= 'Z'));
+}
+
+
 uint64_t hashWord(uint8_t* text, int* index, int size){
 	int        ix = *index;
 	uint64_t hash = 3815701897501;
 	for(int     i = ix; i < size; i++){
 		uint8_t c = text[i];
-		c = (c < 'a')? c-32 : c;
+		c = ((c >= 'a') && (c <= 'z'))? c : c-('A'-'a');
 		if((c >= 'a') && (c <= 'z')){
 			hash    = (hash * c * 35789177751299) + 751518860731081;
 			int rot = (hash >>  17) % 64;
@@ -62,6 +67,7 @@ typedef struct{
 	uint8_t*	text;
 	uint64_t*	hashes;
 	int*		indices;
+	int*		counts;
 	
 	int			tableSize, tableFill, fsize;
 }WordTable;
@@ -72,11 +78,13 @@ WordTable makeWordTable(uint8_t* text, int fsize){
 	ret.fsize     = fsize;
 	ret.hashes    = malloc(sizeof(uint64_t) * fsize);
 	ret.indices   = malloc(sizeof(int)      * fsize);
+	ret.counts    = malloc(sizeof(int)      * fsize);
 	ret.tableSize = fsize;
 	ret.tableFill = 0;
 	for(int i = 0; i < fsize; i++){
 		ret.hashes [i] = 0;
 		ret.indices[i] = -1;
+		ret.counts [i] = 0;
 	}
 	return ret;
 }
@@ -87,9 +95,11 @@ int insertWord(WordTable* tab, uint64_t hash, int index){
 		if(!tab->hashes [ix]){
 			tab->hashes [ix] = hash;
 			tab->indices[ix] = index;
+			tab->counts [ix]++;
 			tab->tableFill++;
 			return ix;
 		}else if(tab->hashes[ix] == hash){
+			tab->counts[ix]++;
 			return ix;
 		}
 		ix = (ix+1 > tab->tableSize)? 0 : ix+1;
@@ -100,9 +110,9 @@ int insertWord(WordTable* tab, uint64_t hash, int index){
 void printWordTable(WordTable tab){
 	for(int i = 0; i < tab.tableSize; i++){
 		if(tab.hashes[i]){
-			printf("%16lx : ", tab.hashes[i]);
+			printf("%16lx [%6i] | ", tab.hashes[i], tab.counts[i]);
 			int n = tab.indices[i];
-			while(tab.text[n] > 32){
+			while(wordchar(tab.text[n])){
 				printf("%c", tab.text[n]);
 				n++;
 			}
@@ -123,7 +133,7 @@ int main(int argc, char** args){
 		
 		for(int j = 0; j < size; j++){
 			uint8_t c = text[j];
-			if(((c >= 'a') && (c <= 'z')) || ((c >= 'A') && (c <= 'Z'))){
+			if(wordchar(c)){
 				int     index = j;
 				uint64_t hash = hashWord(text, &j, size);
 				insertWord(&tab, hash, index);
