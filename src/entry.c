@@ -1,0 +1,214 @@
+#include "string.h"
+#include "stdint.h"
+#include "stdlib.h"
+#include "stdio.h"
+
+#include "struct.h"
+
+#include "SDL2/SDL.h"
+
+
+/*
+	This is going to require a simple text editor with:
+	* text entry
+	* backspace
+	* cut/copy/paste
+	* undo/redo
+	* highlighting
+	* link insertion
+	* navigation
+	
+	Rather than a single large file, this is based on many smaller notes.
+*/
+int insertChar(Entry* e, char c){
+	if(e->len >= 4096){ e->len = 4096; return -1; }
+	e->text[e->cursor] = c;
+	e->cursor++;
+	e->len++;
+	if(c == '\n'){
+		e->linect++;
+	}
+	
+	return e->cursor;
+}
+
+int removeChar(Entry* e){
+	if(e->len    <= 0){ e->len    = 0; return -1; }
+	if(e->cursor <= 0){ e->cursor = 0; return -1; }
+	if(e->text[e->cursor] == '\n') e->linect--;
+	e->cursor--;
+	e->len--;
+	
+	return e->cursor;
+}
+
+int incCursor (Entry* e){
+	if(e->cursor >= e->len) return 0;
+	int anticursor = (4096 - e->len) + e->cursor;
+	e->text[e->cursor] = e->text[anticursor];
+	e->cursor++;
+	return 1;
+}
+
+int decCursor (Entry* e){
+	if(e->cursor <= 0) return 0;
+	int anticursor = (4096 - e->len) + e->cursor;
+	e->text[anticursor-1] = e->text[e->cursor-1];
+	e->cursor--;
+	return 1;
+}
+
+int moveCursor(Entry* e, int pos){
+	if(pos <       0) pos = 0;
+	if(pos >= e->len) pos = e->len;
+	
+	if      (pos < e->cursor){
+		for(int i = 0; i < e->cursor-pos; i++) decCursor(e);
+	}else if(pos > e->cursor){
+		for(int i = 0; i < pos-e->cursor; i++) incCursor(e);
+	}
+	
+	return 0;
+}
+
+int cpySegment(Entry* e, int start, int end, char* segment){
+	if(start >    end) return  0;
+	if(start <      0) start = 0;
+	if(end   > e->len) end = e->len;
+
+	return 0;
+}
+
+int cutSegment(Entry* e, int start, int end, char* segment){
+	if(start >    end) return  0;
+	if(start <      0) start = 0;
+	if(end   > e->len) end = e->len;
+
+	return 0;
+}
+
+int pstSegment(Entry* e, int start, int end, char* segment){
+	if(start >    end) return  0;
+	if(start <      0) start = 0;
+	if(end   > e->len) end = e->len;
+
+	return 0;
+}
+
+
+void updateEntry(Entry* entry, SDL_Event e, FibreTable* ftab){
+
+	switch(e.type){
+	
+	
+		case SDL_KEYDOWN : {
+			char c = 0, C = 0;
+			switch(e.key.keysym.sym){
+				case SDLK_a           : { c = 'a' ; C = 'A'; } break;
+				case SDLK_b           : { c = 'b' ; C = 'B'; } break;
+				case SDLK_c           : { c = 'c' ; C = 'C'; } break;
+				case SDLK_d           : { c = 'd' ; C = 'D'; } break;
+				case SDLK_e           : { c = 'e' ; C = 'E'; } break;
+				case SDLK_f           : { c = 'f' ; C = 'F'; } break;
+				case SDLK_g           : { c = 'g' ; C = 'G'; } break;
+				case SDLK_h           : { c = 'h' ; C = 'H'; } break;
+				case SDLK_i           : { c = 'i' ; C = 'I'; } break;
+				case SDLK_j           : { c = 'j' ; C = 'J'; } break;
+				case SDLK_k           : { c = 'k' ; C = 'K'; } break;
+				case SDLK_l           : { c = 'l' ; C = 'L'; } break;
+				case SDLK_m           : { c = 'm' ; C = 'M'; } break;
+				case SDLK_n           : { c = 'n' ; C = 'N'; } break;
+				case SDLK_o           : { c = 'o' ; C = 'O'; } break;
+				case SDLK_p           : { c = 'p' ; C = 'P'; } break;
+				case SDLK_q           : { c = 'q' ; C = 'Q'; } break;
+				case SDLK_r           : { c = 'r' ; C = 'R'; } break;
+				case SDLK_s           : { c = 's' ; C = 'S'; } break;
+				case SDLK_t           : { c = 't' ; C = 'T'; } break;
+				case SDLK_u           : { c = 'u' ; C = 'U'; } break;
+				case SDLK_v           : { c = 'v' ; C = 'V'; } break;
+				case SDLK_w           : { c = 'w' ; C = 'W'; } break;
+				case SDLK_x           : { c = 'x' ; C = 'X'; } break;
+				case SDLK_y           : { c = 'y' ; C = 'Y'; } break;
+				case SDLK_z           : { c = 'z' ; C = 'Z'; } break;
+				case SDLK_1           : { c = '1' ; C = '!'; } break;
+				case SDLK_2           : { c = '2' ; C = '@'; } break;
+				case SDLK_3           : { c = '3' ; C = '#'; } break;
+				case SDLK_4           : { c = '4' ; C = '$'; } break;
+				case SDLK_5           : { c = '5' ; C = '%'; } break;
+				case SDLK_6           : { c = '6' ; C = '^'; } break;
+				case SDLK_7           : { c = '7' ; C = '&'; } break;
+				case SDLK_8           : { c = '8' ; C = '*'; } break;
+				case SDLK_9           : { c = '9' ; C = '('; } break;
+				case SDLK_0           : { c = '0' ; C = ')'; } break;
+				case SDLK_MINUS       : { c = '-' ; C = '_'; } break;
+				case SDLK_EQUALS      : { c = '=' ; C = '+'; } break;
+				case SDLK_PERIOD      : { c = '.' ; C = '>'; } break;
+				case SDLK_COMMA       : { c = ',' ; C = '<'; } break;
+				case SDLK_LEFTBRACKET : { c = '[' ; C = '{'; } break;
+				case SDLK_RIGHTBRACKET: { c = ']' ; C = '}'; } break;
+				case SDLK_SEMICOLON   : { c = ';' ; C = ':'; } break;
+				case SDLK_QUOTE       : { c = '\''; C = '"'; } break;
+				case SDLK_SLASH       : { c = '/' ; C = '?'; } break;
+				case SDLK_BACKSLASH   : { c = '\\'; C = '|'; } break;
+				case SDLK_BACKQUOTE   : { c = '`' ; C = '~'; } break;
+				case SDLK_SPACE       : { c = ' ' ; C = ' '; } break;
+				case SDLK_RETURN      : {
+					// insert line
+				}break;
+				case SDLK_LEFT        : {
+					// cursor dec
+				} break;
+				case SDLK_RIGHT       : {
+					// cursor inc
+				} break;
+				case SDLK_UP          : {
+					// line dec
+				}break;
+				case SDLK_DOWN        : {
+					// line inc
+				}break;
+				case SDLK_LSHIFT      :
+				case SDLK_RSHIFT      : {
+					ftab->shift++;
+				}break;
+				case SDLK_LALT        :
+				case SDLK_RALT        : {
+					ftab->alt++;
+				}break;
+				case SDLK_LCTRL       :
+				case SDLK_RCTRL       : {
+					ftab->ctrl++;
+				}break;
+				case SDLK_BACKSPACE   : {
+					// backspace
+				}break;
+			}
+			if(c){
+				if(ftab->shift){
+					// insert C
+				}else{
+					// insert c
+				}
+				//ed->cursorColumn++;
+			}
+		}break;
+		
+		case SDL_KEYUP : {
+			switch(e.key.keysym.sym){
+				case SDLK_LSHIFT :
+				case SDLK_RSHIFT : {
+					ftab->shift--;
+				}break;
+				case SDLK_LALT   :
+				case SDLK_RALT   : {
+					ftab->alt--;
+				}break;
+				case SDLK_LCTRL  :
+				case SDLK_RCTRL  : {
+					ftab->ctrl--;
+				}break;
+			}
+		}break;
+	
+	}
+}

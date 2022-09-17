@@ -9,6 +9,14 @@
 #include "SDL2/SDL.h"
 
 
+// gap buffer for text entry
+typedef struct{
+	char*		text;
+	uint16_t	len, linect, cursor;
+	uint16_t	line, column;
+}Entry;
+
+
 
 // Highlight
 typedef struct{
