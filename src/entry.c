@@ -20,8 +20,21 @@
 	
 	Rather than a single large file, this is based on many smaller notes.
 */
+int dumpEntry(Entry* e, char* text, int markCursor){
+	int    ix = 0;
+	for(int i = 0; i < e->cursor; i++){ text[ix] = e->text[i]; ix++; }
+	if(markCursor) text[ix]  = '#';
+	
+	int  anti = (4096 - e->len) + e->cursor;
+	for(int i = anti; i <   4096; i++){ text[ix] = e->text[i]; ix++; }
+	
+	if(markCursor) ix++;
+	text[ix]  = 0;
+	return e->len;
+}
+
+
 int insertChar(Entry* e, char c){
-	printf("%c\n", c);
 	if(e == NULL) return -1;
 	if(e->len >= 4096){ e->len = 4096; return -1; }
 	e->text[e->cursor] = c;

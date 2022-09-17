@@ -11,7 +11,7 @@
 
 
 
-int drawAnnotation(Gfx* g, int line, Notes* nt, int anix){
+int drawAnnotation(Gfx* g, int line, Notes* nt, int anix, int cursorTime){
 	Annotation anot = nt->annots[anix];
 	if(anot.entry.text == NULL) return 0;
 	
@@ -21,9 +21,9 @@ int drawAnnotation(Gfx* g, int line, Notes* nt, int anix){
 	int x = 82;
 	int y = line;
 	Rect r = (Rect){.h=80, .w=74, .x=83, .y=y+1};
-	char text[4096];
+	char text[4128];
 	text[0] = '>';
-	strcpy(&text[1], anot.entry.text);
+	dumpEntry(&anot.entry, &text[1], cursorTime);
 	printTextRect(bd, b, text, 0, 0, r);
 	
 	int h = 2 + (bd->line-y);
@@ -109,6 +109,8 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 	TextBox*     b  = &g->b;
 	TextBuilder* bd = &g->bd;
 	
+	int cursorTime  = (ftab->timer / 32) & 1;
+	
 	{
 		fillColorBox(b, 0x5f5f5f, 81, 1, 4, 79);
 		fillColorBox(b, 0x3f3f3f, 82, 2, 2, 77);
@@ -165,7 +167,7 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 	for(int i  = 0;      i < 64; i++) ftab->note.anotPos[i] = -1;
 	for(int i  = scroll; i < ftab->note.anct; i++){
 		int  y = bd->line;
-		bd->line  += drawAnnotation(g, y, &ftab->note, i);
+		bd->line  += drawAnnotation(g, y, &ftab->note, i, cursorTime);
 		bd->column = 83;
 	}
 	

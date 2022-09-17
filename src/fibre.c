@@ -355,6 +355,8 @@ void updateFibration(Gfx* g, FibreTable* tab){
 			} break;
 		}
 	}
+	
+	tab->timer++;
 }
 
 

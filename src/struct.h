@@ -172,6 +172,7 @@ typedef struct{
 	
 	uint64_t		drawmode;
 	int				cont;
+	int				timer;
 }FibreTable;
 
 
@@ -182,6 +183,9 @@ int			loadFibreTabFiles	(FibreTable*, char**, int);
 void		drawFibration		(Gfx*, FibreTable*);
 void		updateFibration		(Gfx*, FibreTable*);
 void		updateEntry			(SDL_Event, FibreTable*);
+
+
+int			dumpEntry			(Entry*, char*, int);
 
 
 void		drawNotesTab		(Gfx*, FibreTable*);
