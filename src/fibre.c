@@ -68,6 +68,9 @@ FibreTable makeFibreTable(int filect){
 	};
 	
 	
+	ret.entrymode = ETM_NIL;
+	
+	
 	return ret;
 }
 

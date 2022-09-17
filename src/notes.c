@@ -13,7 +13,7 @@
 
 int drawAnnotation(Gfx* g, int line, Notes* nt, int anix){
 	Annotation anot = nt->annots[anix];
-	if(anot.text == NULL) return 0;
+	if(anot.entry.text == NULL) return 0;
 	
 	TextBox*     b  = &g->b;
 	TextBuilder* bd = &g->bd;
@@ -23,7 +23,7 @@ int drawAnnotation(Gfx* g, int line, Notes* nt, int anix){
 	Rect r = (Rect){.h=80, .w=74, .x=83, .y=y+1};
 	char text[4096];
 	text[0] = '>';
-	strcpy(&text[1], anot.text);
+	strcpy(&text[1], anot.entry.text);
 	printTextRect(bd, b, text, 0, 0, r);
 	
 	int h = 2 + (bd->line-y);
@@ -60,8 +60,8 @@ void newAnnotation(Notes* nt){
 		free(tmp);
 		nt->ancap *= 2;
 	}
-	nt->annots[nt->anct] = (Annotation){.text=malloc(sizeof(char)*4096), 0, 0, 0};
-	nt->annots[nt->anct].text[0] = 0;
+	nt->annots[nt->anct].entry = (Entry){.text=malloc(sizeof(char)*4096), 0, 0, 0, 0, 0};
+	nt->annots[nt->anct].entry.text[0] = 0;
 	nt->anct++;
 }
 
@@ -99,144 +99,6 @@ void updateNotesTab(FibreTable* ftab, SDL_Event e){
 						ftab->note.select = ftab->note.anotPos[y];
 					}
 				}
-			}
-		}break;
-		
-		case SDL_KEYDOWN : {
-			char c = 0, C = 0;
-			switch(e.key.keysym.sym){
-				case SDLK_a           : { c = 'a' ; C = 'A'; } break;
-				case SDLK_b           : { c = 'b' ; C = 'B'; } break;
-				case SDLK_c           : { c = 'c' ; C = 'C'; } break;
-				case SDLK_d           : { c = 'd' ; C = 'D'; } break;
-				case SDLK_e           : { c = 'e' ; C = 'E'; } break;
-				case SDLK_f           : { c = 'f' ; C = 'F'; } break;
-				case SDLK_g           : { c = 'g' ; C = 'G'; } break;
-				case SDLK_h           : { c = 'h' ; C = 'H'; } break;
-				case SDLK_i           : { c = 'i' ; C = 'I'; } break;
-				case SDLK_j           : { c = 'j' ; C = 'J'; } break;
-				case SDLK_k           : { c = 'k' ; C = 'K'; } break;
-				case SDLK_l           : { c = 'l' ; C = 'L'; } break;
-				case SDLK_m           : { c = 'm' ; C = 'M'; } break;
-				case SDLK_n           : { c = 'n' ; C = 'N'; } break;
-				case SDLK_o           : { c = 'o' ; C = 'O'; } break;
-				case SDLK_p           : { c = 'p' ; C = 'P'; } break;
-				case SDLK_q           : { c = 'q' ; C = 'Q'; } break;
-				case SDLK_r           : { c = 'r' ; C = 'R'; } break;
-				case SDLK_s           : { c = 's' ; C = 'S'; } break;
-				case SDLK_t           : { c = 't' ; C = 'T'; } break;
-				case SDLK_u           : { c = 'u' ; C = 'U'; } break;
-				case SDLK_v           : { c = 'v' ; C = 'V'; } break;
-				case SDLK_w           : { c = 'w' ; C = 'W'; } break;
-				case SDLK_x           : { c = 'x' ; C = 'X'; } break;
-				case SDLK_y           : { c = 'y' ; C = 'Y'; } break;
-				case SDLK_z           : { c = 'z' ; C = 'Z'; } break;
-				case SDLK_1           : { c = '1' ; C = '!'; } break;
-				case SDLK_2           : { c = '2' ; C = '@'; } break;
-				case SDLK_3           : { c = '3' ; C = '#'; } break;
-				case SDLK_4           : { c = '4' ; C = '$'; } break;
-				case SDLK_5           : { c = '5' ; C = '%'; } break;
-				case SDLK_6           : { c = '6' ; C = '^'; } break;
-				case SDLK_7           : { c = '7' ; C = '&'; } break;
-				case SDLK_8           : { c = '8' ; C = '*'; } break;
-				case SDLK_9           : { c = '9' ; C = '('; } break;
-				case SDLK_0           : { c = '0' ; C = ')'; } break;
-				case SDLK_MINUS       : { c = '-' ; C = '_'; } break;
-				case SDLK_EQUALS      : { c = '=' ; C = '+'; } break;
-				case SDLK_PERIOD      : { c = '.' ; C = '>'; } break;
-				case SDLK_COMMA       : { c = ',' ; C = '<'; } break;
-				case SDLK_LEFTBRACKET : { c = '[' ; C = '{'; } break;
-				case SDLK_RIGHTBRACKET: { c = ']' ; C = '}'; } break;
-				case SDLK_SEMICOLON   : { c = ';' ; C = ':'; } break;
-				case SDLK_QUOTE       : { c = '\''; C = '"'; } break;
-				case SDLK_SLASH       : { c = '/' ; C = '?'; } break;
-				case SDLK_BACKSLASH   : { c = '\\'; C = '|'; } break;
-				case SDLK_BACKQUOTE   : { c = '`' ; C = '~'; } break;
-				case SDLK_SPACE       : { c = ' ' ; C = ' '; } break;
-				case SDLK_RETURN      : {
-					// insert line
-					//insertLine(&ed->doc, ed->cursorLine);
-					//ed->cursorLine;
-				}break;
-				case SDLK_LEFT        : {
-					/*
-					ed->cursorColumn--;
-					if(ed->cursorColumn < 0){
-						ed->cursorLine--;
-						if(ed->cursorLine < 0){
-							ed->cursorLine   = 0;
-							ed->cursorColumn = 0;
-						}else{
-						//ed->cursorColumn = ed->doc.lines[ed->cursorLine].len-1;
-						}
-					}*/
-				} break;
-				case SDLK_RIGHT       : {
-					/*
-					ed->cursorColumn++;
-					if(ed->cursorColumn >= ed->doc.lines[ed->cursorLine].len){
-						ed->cursorLine++;
-						if(ed->cursorLine >= ed->doc.fill){
-							//ed->cursorLine   = ed->doc.fill-1;
-							//ed->cursorColumn = ed->doc.lines[ed->doc.fill-1].len;
-						}
-					}*/
-				} break;
-				case SDLK_UP          : {
-					//ed->cursorLine--;
-					//if(ed->cursorLine < 0){
-					//	ed->cursorLine   = 0;
-					//	ed->cursorColumn = 0;
-					//}
-				}break;
-				case SDLK_DOWN        : {
-					//ed->cursorLine++;
-					/*
-					if(ed->cursorLine >= ed->doc.fill){
-						ed->cursorLine   = ed->doc.fill-1;
-						ed->cursorColumn = ed->doc.lines[ed->doc.fill-1].len;
-					}*/
-				}break;
-				case SDLK_LSHIFT      :
-				case SDLK_RSHIFT      : {
-					ftab->shift++;
-				}break;
-				case SDLK_LALT        :
-				case SDLK_RALT        : {
-					ftab->alt++;
-				}break;
-				case SDLK_LCTRL       :
-				case SDLK_RCTRL       : {
-					ftab->ctrl++;
-				}break;
-				case SDLK_BACKSPACE   : {
-					// backspace
-				}break;
-			}
-			if(c){
-				if(ftab->shift){
-					// insert C
-				}else{
-					// insert c
-				}
-				//ed->cursorColumn++;
-			}
-		}break;
-		
-		case SDL_KEYUP : {
-			switch(e.key.keysym.sym){
-				case SDLK_LSHIFT :
-				case SDLK_RSHIFT : {
-					ftab->shift--;
-				}break;
-				case SDLK_LALT   :
-				case SDLK_RALT   : {
-					ftab->alt--;
-				}break;
-				case SDLK_LCTRL  :
-				case SDLK_RCTRL  : {
-					ftab->ctrl--;
-				}break;
 			}
 		}break;
 	}

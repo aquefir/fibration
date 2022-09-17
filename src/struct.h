@@ -42,8 +42,8 @@ typedef struct{
 // Annotations are based on a gap buffer. 
 // Linect is limited to 32. Size is limited to 4096.
 typedef struct{
-	char*		text;
-	uint16_t	len, linect, cursor;
+	Entry		entry;
+	// other stuff in here later - tags, sequences, links, etc.
 }Annotation;
 
 // Link
@@ -130,6 +130,14 @@ typedef enum{
 	DGM_TEXT_HILITE
 }Dragmode;
 
+typedef enum{
+	ETM_NIL,
+	ETM_ANOT,
+	ETM_FILE,
+	ETM_NBAR,
+	ETM_HBAR
+}EntryMode;
+
 
 typedef struct{
 	// Data structures
@@ -158,6 +166,9 @@ typedef struct{
 	Notes			note;
 	TimelineTab		timl;
 	FileTab			ftab;
+	
+	// Entry
+	EntryMode		entrymode;
 	
 	uint64_t		drawmode;
 	int				cont;

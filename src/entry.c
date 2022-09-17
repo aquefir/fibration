@@ -96,11 +96,22 @@ int pstSegment(Entry* e, int start, int end, char* segment){
 }
 
 
-void updateEntry(Entry* entry, SDL_Event e, FibreTable* ftab){
+void updateEntry(SDL_Event e, FibreTable* ftab){
+	if((e.type != SDL_KEYDOWN) && (e.type != SDL_KEYUP)) return;
+
+	Entry* entry;
+	switch(ftab->entrymode){
+		case ETM_NIL  : return;
+		case ETM_ANOT : {
+			if(ftab->note.select < 0){
+				ftab->entrymode = ETM_NIL;
+				return;
+			}
+			entry = &ftab->note.annots[ftab->note.select].entry;
+		}break;
+	}
 
 	switch(e.type){
-	
-	
 		case SDL_KEYDOWN : {
 			char c = 0, C = 0;
 			switch(e.key.keysym.sym){
@@ -152,15 +163,9 @@ void updateEntry(Entry* entry, SDL_Event e, FibreTable* ftab){
 				case SDLK_BACKSLASH   : { c = '\\'; C = '|'; } break;
 				case SDLK_BACKQUOTE   : { c = '`' ; C = '~'; } break;
 				case SDLK_SPACE       : { c = ' ' ; C = ' '; } break;
-				case SDLK_RETURN      : {
-					// insert line
-				}break;
-				case SDLK_LEFT        : {
-					// cursor dec
-				} break;
-				case SDLK_RIGHT       : {
-					// cursor inc
-				} break;
+				case SDLK_RETURN      : { insertChar(entry, '\n'); }break;
+				case SDLK_LEFT        : { decCursor (entry      ); } break;
+				case SDLK_RIGHT       : { incCursor (entry      ); } break;
 				case SDLK_UP          : {
 					// line dec
 				}break;
@@ -168,45 +173,30 @@ void updateEntry(Entry* entry, SDL_Event e, FibreTable* ftab){
 					// line inc
 				}break;
 				case SDLK_LSHIFT      :
-				case SDLK_RSHIFT      : {
-					ftab->shift++;
-				}break;
+				case SDLK_RSHIFT      : { ftab->shift++;     }break;
 				case SDLK_LALT        :
-				case SDLK_RALT        : {
-					ftab->alt++;
-				}break;
+				case SDLK_RALT        : { ftab->alt  ++;     }break;
 				case SDLK_LCTRL       :
-				case SDLK_RCTRL       : {
-					ftab->ctrl++;
-				}break;
-				case SDLK_BACKSPACE   : {
-					// backspace
-				}break;
+				case SDLK_RCTRL       : { ftab->ctrl ++;     }break;
+				case SDLK_BACKSPACE   : { removeChar(entry); }break;
 			}
 			if(c){
 				if(ftab->shift){
-					// insert C
+					insertChar(entry, C);
 				}else{
-					// insert c
+					insertChar(entry, c);
 				}
-				//ed->cursorColumn++;
 			}
 		}break;
 		
 		case SDL_KEYUP : {
 			switch(e.key.keysym.sym){
 				case SDLK_LSHIFT :
-				case SDLK_RSHIFT : {
-					ftab->shift--;
-				}break;
+				case SDLK_RSHIFT : { ftab->shift--; }break;
 				case SDLK_LALT   :
-				case SDLK_RALT   : {
-					ftab->alt--;
-				}break;
+				case SDLK_RALT   : { ftab->alt  --; }break;
 				case SDLK_LCTRL  :
-				case SDLK_RCTRL  : {
-					ftab->ctrl--;
-				}break;
+				case SDLK_RCTRL  : { ftab->ctrl --; }break;
 			}
 		}break;
 	
