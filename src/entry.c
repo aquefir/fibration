@@ -190,6 +190,9 @@ void updateEntry(SDL_Event e, FibreTable* ftab){
 			entry = &ftab->note.annots[ftab->note.select].entry;
 			entry->activemarker = ftab->activemarker;
 		}break;
+		case ETM_FILE : break;
+		case ETM_NBAR : break;
+		case ETM_HBAR : break;
 	}
 
 	switch(e.type){
