@@ -22,8 +22,9 @@ int drawAnnotation(Gfx* g, int line, Notes* nt, int anix, int cursorTime){
 	int y = line;
 	Rect r = (Rect){.h=80, .w=74, .x=83, .y=y+1};
 	char text[4128];
-	text[0] = '>';
-	dumpEntry(&anot.entry, &text[1], cursorTime);
+	text[0]     = '>';
+	int len     = dumpEntry(&anot.entry, &text[1], cursorTime);
+	text[len+2] = 0; 
 	printTextRect(bd, b, text, 0, 0, r);
 	
 	int h = 2 + (bd->line-y);

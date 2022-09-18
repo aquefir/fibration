@@ -59,7 +59,7 @@ FibreTable makeFibreTable(int filect){
 		.andem	 = 0,
 		.ancap	 = filect * 1024,
 		.scroll	 = 0,
-		.select  = 0,
+		.select  = -1,
 		.noteMode = NM_NIL
 	};
 	
