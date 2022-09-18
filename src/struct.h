@@ -15,6 +15,7 @@ typedef struct{
 	uint16_t	len, linect, cursor;
 	uint16_t	line, column, moving;
 	uint64_t	activemarker;
+	uint16_t	sizelimit, linelimit, colmlimit;
 }Entry;
 
 
