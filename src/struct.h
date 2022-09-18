@@ -41,7 +41,7 @@ typedef struct{
 }TextFile;
 
 // Annotations are based on a gap buffer. 
-// Linect is limited to 32. Size is limited to 4096.
+// Linect is limited to 32. Size is limited to 2048.
 typedef struct{
 	Entry		entry;
 	// other stuff in here later - tags, sequences, links, etc.

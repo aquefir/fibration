@@ -61,7 +61,7 @@ void newAnnotation(Notes* nt){
 		free(tmp);
 		nt->ancap *= 2;
 	}
-	nt->annots[nt->anct].entry = (Entry){.text=malloc(sizeof(char)*4096), 0, 0, 0, 0, 0, 0};
+	nt->annots[nt->anct].entry = (Entry){.text=malloc(sizeof(char)*2048), 0, 0, 0, 0, 0, 0};
 	nt->annots[nt->anct].entry.text[0] = 0;
 	nt->anct++;
 }
