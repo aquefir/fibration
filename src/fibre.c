@@ -242,6 +242,8 @@ void scrollDrag(FibreTable* tab, int y){
 	int lnct   = tab->files[vf].dlinect;
 	
 	int line   = lnct * y / 708;
+	line       = (line <                      0)?                      0 : line;
+	line       = (line > tab->files[vf].dlinect)? tab->files[vf].dlinect : line;
 	tab->files[vf].scroll = line;
 }
 
