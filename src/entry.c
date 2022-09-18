@@ -38,6 +38,24 @@ int dumpEntry(Entry* e, char* text, int markCursor){
 }
 
 
+int cursorCol(Entry* e){
+	int c = 0;
+	for(int i = e->cursor; i >= 0; i--){
+		if(e->text[i] == '\n') return c;
+		c++;
+	}
+	return c;
+}
+
+
+int cursorLin(Entry* e){
+	int l = 1;
+	for(int i = e->cursor; i >= 0; i--)
+		if(e->text[i] == '\n') l++;
+	return l;
+}
+
+
 int insertChar(Entry* e, char c){
 	if(e == NULL) return -1;
 	if(e->len >= 4096){ e->len = 4096; return -1; }
@@ -46,6 +64,15 @@ int insertChar(Entry* e, char c){
 	e->len++;
 	if(c == '\n'){
 		e->linect++;
+		e->line++;
+		e->column = 0;
+	}else{
+		e->column++;
+	}
+	if(e->moving){
+		e->line   = cursorLin(e);
+		e->column = cursorCol(e);
+		e->moving = 0;
 	}
 	
 	return e->cursor;
@@ -55,9 +82,19 @@ int removeChar(Entry* e){
 	if(e == NULL) return -1;
 	if(e->len    <= 0){ e->len    = 0; return -1; }
 	if(e->cursor <= 0){ e->cursor = 0; return -1; }
-	if(e->text[e->cursor] == '\n') e->linect--;
+	if(e->text[e->cursor] == '\n'){
+		e->linect--;
+		e->line--;
+	}else{
+		e->column--;
+	}
 	e->cursor--;
 	e->len--;
+	if(e->moving){
+		e->line   = cursorLin(e);
+		e->column = cursorCol(e);
+		e->moving = 0;
+	}
 	
 	return e->cursor;
 }
@@ -68,6 +105,11 @@ int incCursor (Entry* e){
 	int anticursor = (4096 - e->len) + e->cursor;
 	e->text[e->cursor] = e->text[anticursor];
 	e->cursor++;
+	
+	e->moving = 1;
+	e->line   = cursorLin(e);
+	e->column = cursorCol(e);
+	
 	return 1;
 }
 
@@ -77,6 +119,11 @@ int decCursor (Entry* e){
 	int anticursor = (4096 - e->len) + e->cursor;
 	e->text[anticursor-1] = e->text[e->cursor-1];
 	e->cursor--;
+	
+	e->moving = 1;
+	e->line   = cursorLin(e);
+	e->column = cursorCol(e);
+	
 	return 1;
 }
 

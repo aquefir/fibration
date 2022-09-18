@@ -13,7 +13,7 @@
 typedef struct{
 	char*		text;
 	uint16_t	len, linect, cursor;
-	uint16_t	line, column;
+	uint16_t	line, column, moving;
 	uint64_t	activemarker;
 }Entry;
 
