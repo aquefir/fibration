@@ -103,7 +103,7 @@ int removeChar(Entry* e){
 	return e->cursor;
 }
 
-int incCursor (Entry* e){
+int incCursor (Entry* e, int setPos){
 	if(e == NULL) return -1;
 	if(e->cursor >= e->len) return 0;
 	int lim        = e->sizelimit;
@@ -111,14 +111,16 @@ int incCursor (Entry* e){
 	e->text[e->cursor] = e->text[anticursor];
 	e->cursor++;
 	
-	e->moving = 1;
-	e->line   = cursorLin(e);
-	e->column = cursorCol(e);
+	if(setPos){
+		e->moving = 1;
+		e->line   = cursorLin(e);
+		e->column = cursorCol(e);
+	}
 	
 	return 1;
 }
 
-int decCursor (Entry* e){
+int decCursor (Entry* e, int setPos){
 	if(e == NULL) return -1;
 	if(e->cursor <= 0) return 0;
 	int lim        = e->sizelimit;
@@ -126,9 +128,58 @@ int decCursor (Entry* e){
 	e->text[anticursor-1] = e->text[e->cursor-1];
 	e->cursor--;
 	
+	if(setPos){
+		e->moving = 1;
+		e->line   = cursorLin(e);
+		e->column = cursorCol(e);
+	}
+	
+	return 1;
+}
+
+int upCursor (Entry* e){
+	if(e == NULL) return -1;
+	if(e->cursor >= e->len) return 0;
 	e->moving = 1;
-	e->line   = cursorLin(e);
-	e->column = cursorCol(e);
+	
+	if(e->line == 0){
+		for(int i = 0; i < e->cursor; i++) decCursor(e, 0);
+		e->line = 0;
+		return 1;
+	}else{
+		while((e->cursor > 0) && (e->text[e->cursor] != '\n'))
+			decCursor(e, 0);
+		int ix = 0;
+		while((ix < e->column) && (e->cursor < e->len) && (e->text[e->cursor] != '\n')){
+			incCursor(e, 0);
+			ix++;
+		}
+		e->line--;
+	}
+	
+	return 1;
+}
+
+int dnCursor (Entry* e){
+	if(e == NULL) return -1;
+	if(e->cursor <= 0) return 0;
+	e->moving = 1;
+	
+	if(e->line+1 == e->linect){
+		for(int i = 0; i < e->cursor; i++) incCursor(e, 0);
+		e->line = e->linect-1;
+		return 1;
+	}else{
+		while((e->cursor < e->len) && (e->text[e->cursor] != '\n'))
+			incCursor(e, 0);
+		incCursor(e, 0);
+		int ix = 0;
+		while((ix < e->column) && (e->cursor < e->len) && (e->text[e->cursor] != '\n')){
+			incCursor(e, 0);
+			ix++;
+		}
+		e->line++;
+	}
 	
 	return 1;
 }
@@ -139,9 +190,9 @@ int moveCursor(Entry* e, int pos){
 	if(pos >= e->len) pos = e->len;
 	
 	if      (pos < e->cursor){
-		for(int i = 0; i < e->cursor-pos; i++) decCursor(e);
+		for(int i = 0; i < e->cursor-pos; i++) decCursor(e, 1);
 	}else if(pos > e->cursor){
-		for(int i = 0; i < pos-e->cursor; i++) incCursor(e);
+		for(int i = 0; i < pos-e->cursor; i++) incCursor(e, 1);
 	}
 	
 	return 0;
@@ -247,15 +298,11 @@ void updateEntry(SDL_Event e, FibreTable* ftab){
 				case SDLK_BACKSLASH   : { c = '\\'; C = '|'; } break;
 				case SDLK_BACKQUOTE   : { c = '`' ; C = '~'; } break;
 				case SDLK_SPACE       : { c = ' ' ; C = ' '; } break;
-				case SDLK_RETURN      : { insertChar(entry, '\n'); }break;
-				case SDLK_LEFT        : { decCursor (entry      ); } break;
-				case SDLK_RIGHT       : { incCursor (entry      ); } break;
-				case SDLK_UP          : {
-					// line dec
-				}break;
-				case SDLK_DOWN        : {
-					// line inc
-				}break;
+				case SDLK_RETURN      : { insertChar(entry, '\n'); } break;
+				case SDLK_LEFT        : { decCursor (entry,    1); } break;
+				case SDLK_RIGHT       : { incCursor (entry,    1); } break;
+				case SDLK_UP          : {  upCursor (entry      ); } break;
+				case SDLK_DOWN        : {  dnCursor (entry      ); } break;
 				case SDLK_LSHIFT      :
 				case SDLK_RSHIFT      : { ftab->shift++;     }break;
 				case SDLK_LALT        :
