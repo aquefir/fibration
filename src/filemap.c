@@ -18,7 +18,7 @@
 void updateFilemapTab(FibreTable* ftab, SDL_Event e){
 	switch(e.type){
 		case SDL_MOUSEWHEEL: {
-			if(ftab->mx > 81){
+			if((ftab->mx > 82) && (ftab->mx < 149) && (ftab->my >= 4) && (ftab->my < 26)){
 				int line = ftab->ftab.scroll;
 				line -= e.wheel.y;
 				line = ( line < 0 ) ? 0 : line;
@@ -26,6 +26,16 @@ void updateFilemapTab(FibreTable* ftab, SDL_Event e){
 					? ftab->flct-1
 					: line;
 				ftab->ftab.scroll = line;
+			}
+		} break;
+		
+		case SDL_MOUSEBUTTONDOWN: {
+			if( e.button.button == SDL_BUTTON_LEFT ){
+				if((ftab->mx > 82) && (ftab->mx < 149) && (ftab->my >= 4) && (ftab->my < 26)){
+					int line = ftab->ftab.scroll;
+					int ix   = line + ftab->my-5;
+					if(ix < ftab->flct) ftab->viewFile = ix;
+				}
 			}
 		} break;
 	}
