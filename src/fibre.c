@@ -60,6 +60,7 @@ FibreTable makeFibreTable(int filect){
 		.ancap	 = filect * 1024,
 		.scroll	 = 0,
 		.select  = -1,
+		.textbar = (Entry){.text=malloc(sizeof(char)*256), 0, 0, 0, 0, 0, 0, 0, 256, 1, 68},
 		.noteMode = NM_NIL
 	};
 	

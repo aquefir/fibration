@@ -109,7 +109,10 @@ typedef struct{
 	int				select, scroll;
 	int				anotPos[64];
 	
-	char			textBar[128];
+	Annotation*		filter;
+	int				ftct;
+	
+	Entry			textbar;
 	NoteMode		noteMode;
 }Notes;
 

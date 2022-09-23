@@ -100,6 +100,9 @@ void updateNotesTab(FibreTable* ftab, SDL_Event e){
 						ftab->note.select = ftab->note.anotPos[y];
 						ftab->entrymode   = ETM_ANOT;
 					}
+				}else if(ftab->ctrl && (x >= 82) && (y < 4)){
+					ftab->entrymode   = ETM_NBAR;
+					ftab->note.select = -1;
 				}
 			}
 		}break;
@@ -116,9 +119,10 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 		fillColorBox(b, 0x5f5f5f, 81, 1, 4, 79);
 		fillColorBox(b, 0x3f3f3f, 82, 2, 2, 77);
 		Rect r = (Rect){.h=2, .w=75, .x=82, .y=2};
-		char text[256];
-		text[0] = '>';
-		strcpy(&text[1], ftab->note.textBar);
+		char text[512];
+		text[0]     = '>';
+		int len     = dumpEntry(&ftab->note.textbar, &text[1], cursorTime);
+		text[len+2] = 0; 
 		printTextRect(bd, b, text, 0, 0, r);
 		
 		bd->fg   = (ftab->note.noteMode == NM_TAG_MATCH)? 0x00ffff : 0x007f7f;
