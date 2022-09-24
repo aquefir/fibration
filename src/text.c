@@ -61,6 +61,17 @@ int getLineTable(TextFile* f){
 
 
 void preprocessText(TextFile* f){
+	if(f->len < 2048){
+		char* tmp = f->text;
+		f->text   = malloc(sizeof(char) * 2049);
+		for(int i = 0; i < 2048;   i++) f->text[i] = ' ';
+		for(int i = 0; i < f->len; i++) f->text[i] = tmp[i];
+		f->text [2048] = 0;
+		f->len = 2048;
+		free(tmp);
+	}
+	
+	
 	for(int i = 0; i < f->len; i++){
 		if((f->text[i] > 0x7f) || (f->text[i] < 0)) f->text[i] = 0xfe;
 	}

@@ -62,10 +62,11 @@ int main(int ac, char** av){
 	/*
 		LOAD FILEs
 	*/
+	/*
 	if(ac < 2){
 		printf("No files to load\n");
 		return 0;
-	}
+	}*/
 	
 	FibreTable ftab = makeFibreTable(ac + 8);
 	loadFibreTabFiles(&ftab, &av[1], ac-1);

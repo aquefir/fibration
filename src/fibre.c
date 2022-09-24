@@ -123,7 +123,7 @@ void growFibreTable(FibreTable* tab, int fl,int lk, int sq, int ts, int tl){
 
 
 int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
-	growFibreTable(tab, filect, 0, 0, 0, 0);
+	growFibreTable(tab, filect+1, 0, 0, 0, 0);
 	
 	int loaded = 0;
 	for(int i = 0; i < filect; i++){
@@ -138,7 +138,21 @@ int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
 		}
 	}
 	
-	tab->flct = filect;
+	{
+		int i = filect;
+		char* text = "<home page for Fibration>";
+		tab->files[i].text = malloc(sizeof(char) * 2048);
+		tab->files[i].len  = strlen(text);
+		strcpy(tab->files[i].text, text);
+		
+		tab->files[i].scroll = 0;
+		strcpy(tab->files[i].title, "Project home page");
+		getLineTable  (&tab->files[i]);
+		preprocessText(&tab->files[i]);
+		loaded++;
+	}
+	
+	tab->flct = filect+1;
 	
 	return loaded;
 }
