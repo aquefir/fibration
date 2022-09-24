@@ -46,7 +46,12 @@ int drawAnnotation(Gfx* g, int line, Notes* nt, int anix, int cursorTime){
 		bd->line = l, bd->column = c;
 		bd->fg   = 0xffffff;
 	}
-	for(int i = 0; i < h; i++) nt->anotPos[y+i] = anix;
+	
+	// FIXME : there are some graphical bugs related to this
+	for(int i = 0; i < h; i++){
+		if((y+i) < 64)
+			nt->anotPos[y+i] = anix;
+	}
 	
 	return 3;
 }
@@ -86,8 +91,8 @@ void updateNotesTab(FibreTable* ftab, SDL_Event e){
 				int line = ftab->note.scroll;
 				line -= e.wheel.y;
 				line = ( line < 0 ) ? 0 : line;
-				line = ( line >= ftab->note.anct )
-					? ftab->note.anct-1
+				line = ( line >= ftab->note.ftct )
+					? ftab->note.ftct-1
 					: line;
 				ftab->note.scroll = line;
 			}
@@ -181,8 +186,6 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 		bd->line  += drawAnnotation(g, y, &ftab->note, ftab->note.filter[i], cursorTime && (ftab->note.annots[i].entry.activemarker == ftab->activemarker));
 		bd->column = 83;
 	}
-	
-	
 	
 }
 
