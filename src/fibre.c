@@ -6,6 +6,7 @@
 #include "struct.h"
 #include "textbox.h"
 #include "analysis.h"
+#include "search.h"
 
 
 
@@ -319,13 +320,19 @@ void updateFibration(Gfx* g, FibreTable* tab){
 							case 0x100: {tab->hmap.hilbert = !tab->hmap.hilbert; tab->hmap.drawmode++; }break;
 							
 							
-							case 0x300: {tab->note.noteMode = NM_TAG_MATCH;}break;
-							case 0x301: {tab->note.noteMode = NM_TXT_MATCH;}break;
-							case 0x302: {tab->note.noteMode = NM_TXT_SIMIL;}break;
-							case 0x303: {tab->note.noteMode = NM_TAG_INSRT;}break;
-							case 0x304: {tab->note.noteMode = NM_SEQ_INSRT;}break;
-							case 0x305: {tab->note.noteMode = NM_LNK_INSRT;}break;
-							case 0x306: {printf("SEARCH!\n");}break;
+							case 0x300: {tab->note.noteMode = (tab->note.noteMode == NM_TAG_MATCH)? NM_NIL : NM_TAG_MATCH;}break;
+							case 0x301: {tab->note.noteMode = (tab->note.noteMode == NM_TXT_MATCH)? NM_NIL : NM_TXT_MATCH;}break;
+							case 0x302: {tab->note.noteMode = (tab->note.noteMode == NM_TXT_SIMIL)? NM_NIL : NM_TXT_SIMIL;}break;
+							case 0x303: {tab->note.noteMode = (tab->note.noteMode == NM_TAG_INSRT)? NM_NIL : NM_TAG_INSRT;}break;
+							case 0x304: {tab->note.noteMode = (tab->note.noteMode == NM_SEQ_INSRT)? NM_NIL : NM_SEQ_INSRT;}break;
+							case 0x305: {tab->note.noteMode = (tab->note.noteMode == NM_LNK_INSRT)? NM_NIL : NM_LNK_INSRT;}break;
+							case 0x306: {
+								switch(tab->note.noteMode){
+									case NM_NIL			: resetFilter		(tab); break;
+									case NM_TXT_MATCH	: filterAnnotMatch	(tab); break;
+									default : printf("SEARCH!\n"); break;
+								}
+							}break;
 							
 							case 0x500: {}break;
 							

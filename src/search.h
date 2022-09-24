@@ -21,6 +21,9 @@
 	Tags will just be #tag
 */
 
+void		resetFilter			(FibreTable*);
+void		filterAnnotMatch	(FibreTable*);
+
 
 
 
