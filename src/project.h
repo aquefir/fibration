@@ -21,5 +21,7 @@ typedef struct{
 }Project;
 
 
+int compressText(char*, int);
+
 
 #endif
