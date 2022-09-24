@@ -55,6 +55,8 @@ FibreTable makeFibreTable(int filect){
 	
 	ret.note	 = (Notes){
 		.annots	 = malloc(sizeof(Annotation) * filect * 1024),
+		.filter  = malloc(sizeof(int       ) * filect * 1024),
+		.ftct    = 0,
 		.anct	 = 0,
 		.andem	 = 0,
 		.ancap	 = filect * 1024,

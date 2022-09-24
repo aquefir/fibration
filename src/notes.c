@@ -56,14 +56,20 @@ int drawAnnotation(Gfx* g, int line, Notes* nt, int anix, int cursorTime){
 void newAnnotation(Notes* nt){
 	if(nt->anct+5 >= nt->ancap){
 		Annotation* tmp = nt->annots;
+		int*		flt = nt->filter;
 		nt->annots      = malloc(sizeof(Annotation) * nt->ancap * 2);
+		nt->filter		= malloc(sizeof(int       ) * nt->ancap * 2);
 		for(int i = 0; i < nt->anct; i++) nt->annots[i] = tmp[i];
+		for(int i = 0; i < nt->ftct; i++) nt->filter[i] = flt[i];
 		free(tmp);
+		free(flt);
 		nt->ancap *= 2;
 	}
 	nt->annots[nt->anct].entry = (Entry){.text=malloc(sizeof(char)*2048), 0, 0, 0, 0, 0, 0, 0, 2048, 32, 68};
 	nt->annots[nt->anct].entry.text[0] = 0;
 	nt->anct++;
+	nt->filter[nt->ftct] = nt->anct-1;
+	nt->ftct++;
 }
 
 
@@ -121,7 +127,7 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 		Rect r = (Rect){.h=2, .w=75, .x=82, .y=2};
 		char text[512];
 		text[0]     = '>';
-		int len     = dumpEntry(&ftab->note.textbar, &text[1], cursorTime);
+		int len     = dumpEntry(&ftab->note.textbar, &text[1], cursorTime && (ftab->entrymode == ETM_NBAR));
 		text[len+2] = 0; 
 		printTextRect(bd, b, text, 0, 0, r);
 		
@@ -170,9 +176,9 @@ void drawNotesTab(Gfx* g, FibreTable* ftab){
 	bd->line   = 8; bd->column = 83;
 	int scroll = ftab->note.scroll;
 	for(int i  = 0;      i < 64; i++) ftab->note.anotPos[i] = -1;
-	for(int i  = scroll; i < ftab->note.anct; i++){
+	for(int i  = scroll; i < ftab->note.ftct; i++){
 		int  y = bd->line;
-		bd->line  += drawAnnotation(g, y, &ftab->note, i, cursorTime && (ftab->note.annots[i].entry.activemarker == ftab->activemarker));
+		bd->line  += drawAnnotation(g, y, &ftab->note, ftab->note.filter[i], cursorTime && (ftab->note.annots[i].entry.activemarker == ftab->activemarker));
 		bd->column = 83;
 	}
 	

@@ -109,7 +109,7 @@ typedef struct{
 	int				select, scroll;
 	int				anotPos[64];
 	
-	Annotation*		filter;
+	int*			filter;
 	int				ftct;
 	
 	Entry			textbar;
