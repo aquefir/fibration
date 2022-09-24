@@ -71,6 +71,13 @@ typedef struct{
 }Timeline;
 
 
+
+typedef struct{
+	int		fileId;
+	int		line;
+}Bookmark;
+
+
 typedef enum{
 	HMM_ANOT_DENS,
 	HMM_WORD_DENS,

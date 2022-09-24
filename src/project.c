@@ -19,7 +19,7 @@ int compressText(char* text, int len){
 	
 	printf("========\n");
 	for(int i = 0; i < 256; i++){
-		printf("  %3x : %8x\n", i, counts[i]);
+		if(counts[i]) printf("  %3x : %8i\n", i, counts[i]);
 	}
 	
 	return 0;

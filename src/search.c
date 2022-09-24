@@ -8,17 +8,20 @@
 
 
 int textCmp(char* as, int alen, char* bs, int blen){
-	if(alen < blen) return 0;
+	if(alen < blen) return -1;
 	int    bi = 0;
+	int    ai = 0;
 	for(int i = 0; i < alen; i++){
-		if(as[i] == bs[bi])
+		if(as[i] == bs[bi]){
+			ai = (bi == 0)? i : ai;
 			bi++;
-		else
+		}else{
 			bi =  0;
-		if((bi == 0) && (i+blen > alen)) return 0;
-		if( bi == blen) return 1;
+		}
+		if((bi == 0) && (i+blen > alen)) return -1;
+		if( bi == blen) return ai;
 	}
-	return 0;
+	return -1;
 }
 
 
@@ -31,7 +34,7 @@ void resetFilter(FibreTable* ftab){
 void filterAnnotMatch(FibreTable* ftab){
 	ftab->note.ftct = 0;
 	
-	char textbar[8192];
+	char textbar[512];
 	int  blen = dumpEntry(&ftab->note.textbar, textbar, 0);
 	
 	for(int i  = 0; i < ftab->note.anct; i++){
@@ -39,7 +42,7 @@ void filterAnnotMatch(FibreTable* ftab){
 			// TODO: add text comparison
 			char text[8192];
 			int  tlen = dumpEntry(&ftab->note.annots[i].entry, text, 0);
-			if(textCmp(text, tlen, textbar, blen)){
+			if(textCmp(text, tlen, textbar, blen) >= 0){
 				ftab->note.filter[ftab->note.ftct] = i;
 				ftab->note.ftct++;
 			}
