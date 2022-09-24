@@ -158,10 +158,12 @@ int printTextRect(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colW
 int printSpace(TextBuilder* bd, TextBox* b, int len, int lineWrap, int colWrap){
 	for(int i = 0; i < len; i++){
 		int ix = (bd->line * b->w) + bd->column;
-		b->text[ix] = ' ';
-		b->bg  [ix] = bd->bg;
-		b->fg  [ix] = bd->fg;
-		b->icon[ix] = ICON_VOID;
+		if( ix < (b ->h    * b->w)){
+			b->text[ix] = ' ';
+			b->bg  [ix] = bd->bg;
+			b->fg  [ix] = bd->fg;
+			b->icon[ix] = ICON_VOID;
+		}
 		
 		bd->column++;
 		if(bd->column >= b->w){
@@ -265,10 +267,12 @@ void resetLineColor(TextBuilder* bd, TextBox* b, uint32_t bg, uint32_t fg, int l
 	else
 		min   = 0;
 	for(i = min; i < max; i++){
-		b->bg  [ix+i] = bg;
-		b->fg  [ix+i] = fg;
-		b->icon[ix+i] = ICON_VOID;
-		b->func[ix+i] = 0;
+		if( ix < (b ->h    * b->w)){
+			b->bg  [ix+i] = bg;
+			b->fg  [ix+i] = fg;
+			b->icon[ix+i] = ICON_VOID;
+			b->func[ix+i] = 0;
+		}
 	}
 }
 
@@ -284,11 +288,13 @@ void resetColumnColor(TextBuilder* bd, TextBox* b, uint32_t bg, uint32_t fg, int
 	else
 		min   = 0;
 	for(i = min; i < max; i++){
-		b->bg  [ix] = bg;
-		b->fg  [ix] = fg;
-		b->icon[ix] = ICON_VOID;
-		b->func[ix] = 0;
-		ix       += b->w;
+		if( ix < (b ->h    * b->w)){
+			b->bg  [ix] = bg;
+			b->fg  [ix] = fg;
+			b->icon[ix] = ICON_VOID;
+			b->func[ix] = 0;
+			ix       += b->w;
+		}
 	}
 }
 
@@ -308,11 +314,13 @@ int printButton(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWra
 			bd->column = 0;
 		}else{
 			int ix = (bd->line * b->w) + bd->column;
-			b->text[ix] = txt[i];
-			b->bg  [ix] = bd->bg;
-			b->fg  [ix] = bd->fg;
-			b->icon[ix] = ICON_BUTTON;
-			b->func[ix] = fn;
+			if( ix < (b ->h    * b->w)){
+				b->text[ix] = txt[i];
+				b->bg  [ix] = bd->bg;
+				b->fg  [ix] = bd->fg;
+				b->icon[ix] = ICON_BUTTON;
+				b->func[ix] = fn;
+			}
 		}
 		bd->column++;
 		if(bd->column >= b->w){

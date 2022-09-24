@@ -47,7 +47,7 @@ int drawAnnotation(Gfx* g, int line, Notes* nt, int anix, int cursorTime){
 		bd->fg   = 0xffffff;
 	}
 	
-	// FIXME : there are some graphical bugs related to this
+	// PARANOIA: there might be bugs here, though I think I might have fixed them all
 	for(int i = 0; i < h; i++){
 		if((y+i) < 64)
 			nt->anotPos[y+i] = anix;
@@ -71,6 +71,7 @@ void newAnnotation(Notes* nt){
 		nt->ancap *= 2;
 	}
 	nt->annots[nt->anct].entry = (Entry){.text=malloc(sizeof(char)*2048), 0, 0, 0, 0, 0, 0, 0, 2048, 32, 68};
+	for(int i = 0; i < 2048; i++) nt->annots[nt->anct].entry.text[i] = 0;
 	nt->annots[nt->anct].entry.text[0] = 0;
 	nt->anct++;
 	nt->filter[nt->ftct] = nt->anct-1;
