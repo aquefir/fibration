@@ -29,8 +29,32 @@ void drawTimelineTab(Gfx* g, FibreTable* ftab){
 	TextBox*     b  = &g->b;
 	TextBuilder* bd = &g->bd;
 	
-	bd->bg   = 0x3f3f3f;
+	bd->bg   = 0;
 	bd->fg   = 0xffffff;
 	bd->line = 2; bd->column = 84;
-	printButton(bd, b, "[+ TIME]", 0, 0, 9);
+	
+	char* text = "\
+The features for this tab aren't implemented yet, so for now this is just a\n\
+tab for basic information about the application.\n\n\n\
+Some planned features:\n\
+* Undo/Redo\n\
+* Cut/Copy/Paste\n\
+* Timeline tab (here) :\n\
+    * tools for user-created visualizations of text\n\
+    * timeline with points/intervals associated with annotations\n\
+    * maps with point/regions\n\
+* Semantic similarity visualizations (locality sensitive hashing)\n\
+* Formats:\n\
+    * epub\n\
+    * pdf?\n\
+    * html\n\
+    * embedded images\n\
+* Social functionality:\n\
+    * share your fibration projects\n\
+    * explore other people's projects\n\
+    * collaboration\n\
+    * comments / follow / curation / etc.\n\
+    * entirely p2p\n\
+";
+	printTextRect(bd, b, text, 1, 1, (Rect){.h=40, .w=76, .x=84, .y=2});
 }
