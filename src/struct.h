@@ -96,6 +96,7 @@ typedef struct{
 	HeatmapMode view;
 	uint64_t	drawmode;
 	
+	Entry		textbar;
 	int			hilbert;
 }Heatmap;
 

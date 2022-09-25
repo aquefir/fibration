@@ -51,6 +51,7 @@ FibreTable makeFibreTable(int filect){
 		.view    = HMM_WORD_DENS,
 		
 		.hilbert = 1,
+		.textbar = (Entry){.text=malloc(sizeof(char)*256), 0, 0, 0, 0, 0, 0, 0, 256, 1, 68},
 		.drawmode= 0
 	};
 	
@@ -332,6 +333,7 @@ void updateFibration(Gfx* g, FibreTable* tab){
 							case 10: printf("+file\n"); break;
 							
 							case 0x100: {tab->hmap.hilbert = !tab->hmap.hilbert; tab->hmap.drawmode++; }break;
+							case 0x101: { printf("HMAP SEARCH\n"); }break;
 							
 							
 							case 0x300: {tab->note.noteMode = (tab->note.noteMode == NM_TAG_MATCH)? NM_NIL : NM_TAG_MATCH;}break;

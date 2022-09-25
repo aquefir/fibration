@@ -71,10 +71,11 @@ int main(int ac, char** av){
 	FibreTable ftab = makeFibreTable(ac + 8);
 	loadFibreTabFiles(&ftab, &av[1], ac-1);
 	
+	/*
 	for(int i = 0; i < ac-1; i++){
 		printf("%s\n", av[i+1]);
 		compressText(ftab.files[i].text, ftab.files[i].len);
-	}
+	}*/
 	
 	/*
 		INIT SDL

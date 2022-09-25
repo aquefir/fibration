@@ -247,7 +247,10 @@ void updateEntry(SDL_Event e, FibreTable* ftab){
 			entry = &ftab->note.textbar;
 			entry->activemarker = ftab->activemarker;
 		} break;
-		case ETM_HBAR : break;
+		case ETM_HBAR : {
+			entry = &ftab->hmap.textbar;
+			entry->activemarker = ftab->activemarker;
+		} break;
 	}
 
 	switch(e.type){

@@ -130,16 +130,46 @@ void updateHeatmapView(FibreTable* ftab){
 void updateHeatmapTab(FibreTable* ftab, SDL_Event e){
 	updateHeatmapView(ftab);
 	
+	switch(e.type){
+		case SDL_MOUSEBUTTONDOWN: {
+			if( e.button.button == SDL_BUTTON_LEFT ){
+				int x  = (e.button.x-4) /  8;
+				int y  =  e.button.y    / 12;
+				
+				if(ftab->ctrl && (x >= 82) && (y < 4)){
+					ftab->entrymode   = ETM_HBAR;
+					ftab->note.select = -1;
+				}
+			}
+		}break;
+	}
 }
 
 void drawHeatmapTab(Gfx* g, FibreTable* ftab){
 	TextBox*     b  = &g->b;
 	TextBuilder* bd = &g->bd;
 	
+	int cursorTime  = (ftab->timer / 32) & 1;
+	
 	bd->bg   = 0x3f3f3f;
 	bd->fg   = 0xffffff;
-	bd->line = 2; bd->column = 84;
-	printButton(bd, b, "[+ HEAT]", 0, 0, 8);
+	//bd->line = 2; bd->column = 84;
+	//printButton(bd, b, "[+ HEAT]", 0, 0, 8);
+	{
+		fillColorBox(b, 0x5f5f5f, 81, 1, 4, 79);
+		fillColorBox(b, 0x3f3f3f, 82, 2, 2, 77);
+		Rect r = (Rect){.h=2, .w=75, .x=82, .y=2};
+		char text[512];
+		text[0]     = '>';
+		int len     = dumpEntry(&ftab->hmap.textbar, &text[1], cursorTime && (ftab->entrymode == ETM_HBAR));
+		text[len+2] = 0; 
+		printTextRect(bd, b, text, 0, 0, r);
+		
+		
+		bd->fg   = 0xffffff;
+		bd->column = 155; bd->line = 4;
+		printButton(bd, b, "[>>]", 0, 0, 0x101);
+	}
 	
 	int hx = 96;
 	int hy = 20;
