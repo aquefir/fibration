@@ -48,28 +48,6 @@ typedef struct{
 	// other stuff in here later - tags, sequences, links, etc.
 }Annotation;
 
-// Link
-typedef struct{
-	char*	linktext;
-	int		annotation, len;
-}Link;
-
-// Sequence
-typedef struct{
-	int		here, last, next;
-}Sequence;
-
-// Timestamp
-typedef struct{
-	int		time, here, timeline;
-}Timestamp;
-
-// Timeline
-typedef struct{
-	char*	title;
-	int		len;
-}Timeline;
-
 
 
 typedef struct{
@@ -125,8 +103,7 @@ typedef struct{
 }Notes;
 
 typedef struct{
-	Timeline*	ts;
-	int			tct, tcap;
+	// empty for now
 }TimelineTab;
 
 typedef struct{
@@ -155,16 +132,8 @@ typedef enum{
 typedef struct{
 	// Data structures
 	TextFile*		files;
-	Link*			links;
-	Sequence*		sequences;
-	Timestamp*		timestamps;
-	Timeline*		timelines;
 	int				flct, flcap;
 	int				hict, hicap;
-	int				lkct, lkcap;
-	int				sqct, sqcap;
-	int				tsct, tscap;
-	int				tlct, tlcap;
 	
 	// Interface
 	int				viewFile;
@@ -192,7 +161,7 @@ typedef struct{
 
 
 FibreTable	makeFibreTable		(int);
-void		growFibreTable		(FibreTable*, int, int, int, int, int);
+void		growFibreTable		(FibreTable*, int);
 int			loadFibreTabFiles	(FibreTable*, char**, int);
 void		drawFibration		(Gfx*, FibreTable*);
 void		updateFibration		(Gfx*, FibreTable*);

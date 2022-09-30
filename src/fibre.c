@@ -17,17 +17,9 @@ FibreTable makeFibreTable(int filect){
 	FibreTable ret;
 	// Data structures
 	ret.files			= malloc(sizeof(TextFile	) * filect);
-	ret.links			= malloc(sizeof(Link		) * filect *  512);
-	ret.sequences		= malloc(sizeof(Sequence	) * filect *  256);
-	ret.timestamps		= malloc(sizeof(Timestamp	) * filect *  256);
-	ret.timelines		= malloc(sizeof(Timeline	) * filect *    4);
 	
 	ret.flct = 0;	ret.flcap = filect;
 	ret.hict = 0;	ret.hicap = filect * 1024;
-	ret.lkct = 0;	ret.lkcap = filect *  512;
-	ret.sqct = 0;	ret.sqcap = filect *  256;
-	ret.tsct = 0;	ret.tscap = filect *  256;
-	ret.tlct = 0;	ret.tlcap = filect *    4;
 	
 	// Interface
 	ret.viewFile		=  0;
@@ -80,7 +72,7 @@ FibreTable makeFibreTable(int filect){
 }
 
 
-void growFibreTable(FibreTable* tab, int fl,int lk, int sq, int ts, int tl){
+void growFibreTable(FibreTable* tab, int fl){
 	if(fl > tab->flcap){
 		TextFile* tmp = tab->files;
 		tab->files    = malloc(sizeof(TextFile	) * fl);
@@ -88,43 +80,11 @@ void growFibreTable(FibreTable* tab, int fl,int lk, int sq, int ts, int tl){
 		free(tmp);
 		tab->flcap = fl;
 	}
-	
-	if(lk > tab->lkcap){
-		Link* tmp 	= tab->links;
-		tab->links  = malloc(sizeof(Link	) * lk);
-		for(int i = 0; i < tab->lkct; i++) tab->links[i] = tmp[i];
-		free(tmp);
-		tab->lkcap = lk;
-	}
-	
-	if(sq > tab->sqcap){
-		Sequence* tmp  = tab->sequences;
-		tab->sequences = malloc(sizeof(Sequence	) * sq);
-		for(int i = 0; i < tab->sqct; i++) tab->sequences[i] = tmp[i];
-		free(tmp);
-		tab->sqcap = sq;
-	}
-	
-	if(ts > tab->tscap){
-		Timestamp* tmp  = tab->timestamps;
-		tab->timestamps = malloc(sizeof(Timestamp	) * ts);
-		for(int i = 0; i < tab->tsct; i++) tab->timestamps[i] = tmp[i];
-		free(tmp);
-		tab->tscap = ts;
-	}
-	
-	if(tl > tab->tlcap){
-		Timeline* tmp  = tab->timelines;
-		tab->timelines = malloc(sizeof(Timeline	) * tl);
-		for(int i = 0; i < tab->tlct; i++) tab->timelines[i] = tmp[i];
-		free(tmp);
-		tab->tlcap = tl;
-	}
 }
 
 
 int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
-	growFibreTable(tab, filect+1, 0, 0, 0, 0);
+	growFibreTable(tab, filect+1);
 	
 	int loaded = 0;
 	for(int i = 0; i < filect; i++){
