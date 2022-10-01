@@ -25,10 +25,10 @@ void drawHighlightFile(Gfx* g, TextFile* f, Highlight* hs, int hct, Bookmark* bs
 	int line    = 1;
 	int column  = 1;
 	int initpos = f->drawlines[f->scroll];
-	for(int i   = initpos; (i < f->len) && (line < 80); i++){
+	for(int i   = initpos; (i < f->len) && (line < 60); i++){
 		uint8_t c = f->text[i];
 		int    ix = (line * 160) + column;
-		if((ix < (80 * 160)) && (ix > 160)){
+		if((ix < (60 * 160)) && (ix > 160)){
 			if(c == '\n'){
 				column = 1;
 				line++;
