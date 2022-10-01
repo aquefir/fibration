@@ -175,6 +175,7 @@ void		drawNotesTab		(Gfx*, FibreTable*);
 void		drawHeatmapTab		(Gfx*, FibreTable*);
 void		drawTimelineTab		(Gfx*, FibreTable*);
 void		drawFilemapTab		(Gfx*, FibreTable*);
+void		drawHighlightFile	(Gfx*, TextFile*, Highlight*, int, Bookmark*, int);
 
 void		updateNotesTab		(FibreTable*, SDL_Event);
 void		updateHeatmapTab	(FibreTable*, SDL_Event);

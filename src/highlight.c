@@ -21,6 +21,30 @@ void drawHighlightFile(Gfx* g, TextFile* f, Highlight* hs, int hct, Bookmark* bs
 		Bookmarks are just a colored symbol on the side next to the textline.
 		Clicking it should filter annotations to just those at the bookmark.
 	*/
+	
+	int line    = 1;
+	int column  = 1;
+	int initpos = f->drawlines[f->scroll];
+	for(int i   = initpos; (i < f->len) && (line < 80); i++){
+		uint8_t c = f->text[i];
+		int    ix = (line * 160) + column;
+		if(c == '\n'){
+			column = 1;
+			line++;
+		}else if(c <= ' ') {
+			column++;
+		}else if(c >  127){
+			g->b.text[ix] = 254;
+			g->b.fg  [ix] = 0xffffff;
+			g->b.bg  [ix] = 0;
+			column++;
+		}else{
+			g->b.text[ix] = c;
+			g->b.fg  [ix] = 0xffffff;
+			g->b.bg  [ix] = 0;
+			column++;
+		}
+	}
 }
 
 
