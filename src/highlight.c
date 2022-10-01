@@ -51,6 +51,18 @@ void drawHighlightFile(Gfx* g, TextFile* f, Highlight* hs, int hct, Bookmark* bs
 			}
 		}
 	}
+	
+	for(int i = 0; i < bct; i++){
+		if(bs[i].line > f->scroll){
+			if(bs[i].line-f->scroll > 59){
+				i = bct;
+			}else{
+				int ix = (bs[i].line-f->scroll) * 160;
+				g->b.text[ix] = 15;
+				g->b.fg  [ix] = 0xcf0000;
+			}
+		}
+	}
 }
 
 

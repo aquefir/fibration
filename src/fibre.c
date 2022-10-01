@@ -201,7 +201,10 @@ void drawFibration(Gfx* g, FibreTable* tab){
 		}
 	}
 	
-	drawHighlightFile(g, &tab->files[vf], NULL, 0, NULL, 0);
+	Bookmark bs[16];
+	for(int i = 0; i < 16; i++) bs[i].line = (i * 5)+3;
+	
+	drawHighlightFile(g, &tab->files[vf], NULL, 0, bs, 16);
 	
 	
 	bd->bg     = 0x3f3f3f;
