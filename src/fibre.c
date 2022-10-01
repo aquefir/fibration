@@ -192,6 +192,7 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	int vf     = tab->viewFile;
 	int lnix   = tab->files[vf].drawlines[tab->files[vf].scroll];
 	
+	/*
 	int scrollPos = ((g->h - 12) * tab->files[vf].scroll / tab->files[vf].dlinect) + 12;
 	for(int i = 12; i < g->h; i++){
 		for(int j = 0; j < 8; j++){
@@ -201,7 +202,9 @@ void drawFibration(Gfx* g, FibreTable* tab){
 	}
 	
 	Rect r = (Rect){.x=1, .y=1, .h=b->h-1, .w=(b->w/2)-1};
-	printTextRect(bd, b, &tab->files[vf].text[lnix], 1, 1, r);
+	printTextRect(bd, b, &tab->files[vf].text[lnix], 1, 1, r);*/
+	
+	drawHighlightFile(g, &tab->files[vf], NULL, 0, NULL, 0);
 	
 	
 	bd->bg     = 0x3f3f3f;
