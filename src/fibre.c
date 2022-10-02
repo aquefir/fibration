@@ -21,6 +21,7 @@ BookmarkTable makeBookTab(int size){
 
 int newBookmark(BookmarkTable* btab){
 	if(btab->fill+5 > btab->size){
+		printf("BTAB %i %i\n", btab->fill, btab->size);
 		Bookmark* tmp = btab->bs;
 		btab->bs      = malloc(sizeof(Bookmark) * btab->size * 2);
 		for(int i = 0; i < btab->fill; i++) btab->bs[i] = tmp[i];
@@ -72,7 +73,6 @@ FibreTable makeFibreTable(int filect){
 	ret.cont = 1;
 	ret.dragmode = DGM_NIL;
 	ret.drawmode = 0;
-	ret.bookmarkSaturation = 0;
 	
 	// Tabs
 	ret.hmap     = (Heatmap){
@@ -108,6 +108,9 @@ FibreTable makeFibreTable(int filect){
 	
 	
 	ret.entrymode = ETM_NIL;
+	ret.bookmarkSaturation = 0;
+	ret.mx        = 0;
+	ret.my        = 0;
 	
 	
 	return ret;
@@ -136,9 +139,6 @@ int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
 			getLineTable  (&tab->files[i]);
 			preprocessText(&tab->files[i]);
 			
-			tab->files[i].htab = makeHlitTab(64);
-			tab->files[i].btab = makeBookTab(64);
-			
 			loaded++;
 		}else{
 			printf("File %s could not be loaded\n", filepaths[i]);
@@ -157,6 +157,11 @@ int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
 		getLineTable  (&tab->files[i]);
 		preprocessText(&tab->files[i]);
 		loaded++;
+	}
+	
+	for(int i = 0; i < tab->flct+1; i++){
+		tab->files[i].htab = makeHlitTab(64);
+		tab->files[i].btab = makeBookTab(64);
 	}
 	
 	tab->flct = filect+1;
@@ -292,7 +297,7 @@ void updateFibration(Gfx* g, FibreTable* tab){
 			case SDL_QUIT : tab->cont = 0; break;
 			
 			case SDL_KEYDOWN : {
-				if((e.key.keysym.sym == SDLK_b) && (tab->ctrl) && !tab->bookmarkSaturation){
+				if((e.key.keysym.sym == SDLK_b) && (tab->alt) && !tab->bookmarkSaturation){
 					if((tab->my > 1) && (tab->mx < 80)){
 						int bmrk = newBookmark(&tab->files[tab->viewFile].btab);
 						

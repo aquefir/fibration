@@ -230,7 +230,7 @@ void updateEntry(SDL_Event e, FibreTable* ftab){
 	if((e.type != SDL_KEYDOWN) && (e.type != SDL_KEYUP)) return;
 	ftab->activemarker++;
 
-	Entry* entry;
+	Entry* entry = NULL;
 	switch(ftab->entrymode){
 		case ETM_NIL  : break;
 		case ETM_ANOT : {

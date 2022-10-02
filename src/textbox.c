@@ -340,14 +340,13 @@ int printButton(TextBuilder* bd, TextBox* b, char* txt, int lineWrap, int colWra
 
 
 void drawTextBox(Gfx* g){
-	int i, j;
 	uint32_t* pix  = g->screen->pixels;
 	uint32_t* font = g->font  ->pixels;
 
 	TextBox* b = &g->b;
 
-	for(i = 0; i < b->h; i++){
-		for(j = 0; j < b->w; j++){
+	for(int i = 0; i < b->h; i++){
+		for(int j = 0; j < b->w; j++){
 			int      ix = (i * b->w) + j;
 			uint8_t   c = b->text[ix];
 			uint32_t bg = b->bg  [ix];
@@ -361,9 +360,8 @@ void drawTextBox(Gfx* g){
 			|| (b->funcA[ix] != b->funcB[ix])
 			|| (b->iconA[ix] != b->iconB[ix])){
 			
-				int xi, yi;
-				for(yi = 0; yi < 12; yi++){
-					for(xi = 0; xi < 8; xi++){
+				for(int yi = 0; yi < 12; yi++){
+					for(int xi = 0; xi < 8; xi++){
 						int x, y, px, cx, cy, ci;
 						x = xi + b->x + (j *  8);
 						y = yi + b->y + (i * 12);
@@ -373,13 +371,13 @@ void drawTextBox(Gfx* g){
 						cy= ((c / 16) * 12) + yi;
 						ci= (cy * 128) + cx;
 						
-						pix[px] = (font[ci / 4] & (1l << ((ci % 4) * 8)))? bg : fg;
+						if((x < 1280) && (x >= 0) && (y < 720) && (y >= 0))
+							pix[px] = (font[ci / 4] & (1l << ((ci % 4) * 8)))? bg : fg;
 					}
 				}
 			}else if(icon == ICON_OVERLAY){
-				int xi, yi;
-				for(yi = 0; yi < 12; yi++){
-					for(xi = 0; xi < 8; xi++){
+				for(int yi = 0; yi < 12; yi++){
+					for(int xi = 0; xi < 8; xi++){
 						int x, y, px, cx, cy, ci;
 						x = xi + b->x + (j *  8);
 						y = yi + b->y + (i * 12);
