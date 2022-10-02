@@ -1,12 +1,14 @@
-Plan:
-* project is a group of files
-* each file has highlights
-	* start, end
-	* color
-	* annotation reference
-* pool of annotations
-	* links
-	* tags
-* pool of sequences
-* timelines/timestamps too I guess
-* project/file loading
+todo:
+* build bookmarks system
+	* bookmarks are just a table per line, pointing at annotations
+		* if an annotation is selected, it will be used unless it already points to one
+		* if no annotation is selected, a new one will be created
+		* if a bookmark already exists, jump to the annotation
+	* a bookmark button will appear on annotations with bookmarks, clicking it will remove the bookmark (set negative to retain memory?)
+	* if an annotation is selected, there should be a button to jump to its bookmark
+* build highlight system
+	* text files are given an array of highlight reference buckets, for groups of 16 lines or so
+	* highlights that cross line groups have duplicated references
+	* references point to highlight table
+	* highlight table includes startpos, endpos, and annotation
+	* highlights work similar to bookmarks
