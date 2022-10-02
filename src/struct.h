@@ -164,6 +164,7 @@ typedef struct{
 	// Entry
 	EntryMode		entrymode;
 	uint64_t		activemarker;
+	int				bookmarkSaturation;
 	
 	uint64_t		drawmode;
 	int				cont;

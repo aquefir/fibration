@@ -384,8 +384,7 @@ void drawTextBox(Gfx* g){
 						x = xi + b->x + (j *  8);
 						y = yi + b->y + (i * 12);
 						px= (y * g->w) + x;
-						
-						pix[px] = b->overlay[px];
+						if((x < 1280) && (x >= 0) && (y < 720) && (y >= 0)) pix[px] = b->overlay[px];
 					}
 				}
 			}

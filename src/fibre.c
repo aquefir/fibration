@@ -72,6 +72,7 @@ FibreTable makeFibreTable(int filect){
 	ret.cont = 1;
 	ret.dragmode = DGM_NIL;
 	ret.drawmode = 0;
+	ret.bookmarkSaturation = 0;
 	
 	// Tabs
 	ret.hmap     = (Heatmap){
@@ -134,6 +135,10 @@ int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
 			strcpy(tab->files[i].title, filepaths[i]);
 			getLineTable  (&tab->files[i]);
 			preprocessText(&tab->files[i]);
+			
+			tab->files[i].htab = makeHlitTab(64);
+			tab->files[i].btab = makeBookTab(64);
+			
 			loaded++;
 		}else{
 			printf("File %s could not be loaded\n", filepaths[i]);
@@ -146,9 +151,6 @@ int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
 		tab->files[i].text = malloc(sizeof(char) * 2048);
 		tab->files[i].len  = strlen(text);
 		strcpy(tab->files[i].text, text);
-		
-		tab->files[i].htab = makeHlitTab(64);
-		tab->files[i].btab = makeBookTab(64);
 		
 		tab->files[i].scroll = 0;
 		strcpy(tab->files[i].title, "Project home page");
@@ -290,10 +292,22 @@ void updateFibration(Gfx* g, FibreTable* tab){
 			case SDL_QUIT : tab->cont = 0; break;
 			
 			case SDL_KEYDOWN : {
-				if((e.key.keysym.sym == SDLK_b) && (tab->ctrl)){
-					int bmrk = newBookmark(&tab->files[tab->viewFile].btab);
-					tab->files[tab->viewFile].btab.bs[bmrk] = (Bookmark){.fileId = tab->viewFile, .line = tab->files[tab->viewFile].scroll + tab->my};
+				if((e.key.keysym.sym == SDLK_b) && (tab->ctrl) && !tab->bookmarkSaturation){
+					if((tab->my > 1) && (tab->mx < 80)){
+						int bmrk = newBookmark(&tab->files[tab->viewFile].btab);
+						
+						int file = tab->viewFile;
+						int line = tab->files[tab->viewFile].scroll + tab->my;
+						
+						tab->files[tab->viewFile].btab.bs[bmrk] = (Bookmark){.fileId=file, .line=line};
+						tab->bookmarkSaturation = 1;
+						//printf("<B: %i %i %i>\n", tab->mx, tab->my, bmrk);
+					}
 				}
+			}break;
+			
+			case SDL_KEYUP : {
+				if(e.key.keysym.sym == SDLK_b) tab->bookmarkSaturation = 0;
 			}break;
 		
 			case SDL_MOUSEWHEEL: {
