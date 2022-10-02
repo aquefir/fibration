@@ -9,7 +9,72 @@
 #include "search.h"
 
 
+/*
+typedef struct{
+	int		fileId;
+	int		line;
+}Bookmark;
 
+typedef struct{
+	Bookmark*	bs;
+	int			size, fill;
+}BookmarkTable;
+
+
+
+// Highlight
+typedef struct{
+	int		start, end;
+	uint8_t	color;
+}Highlight;
+
+typedef struct{
+	Highlight*	hs;
+	int			size, fill;
+}HighlightTable;
+*/
+
+
+BookmarkTable makeBookTab(int size){
+	BookmarkTable ret;
+	ret.bs	 = malloc(sizeof(Bookmark) * size);
+	ret.size = size;
+	ret.fill = 0;
+	return ret;
+}
+
+int newBookmark(BookmarkTable* btab){
+	if(btab->fill+5 > btab->size){
+		Bookmark* tmp = btab->bs;
+		btab->bs      = malloc(sizeof(Bookmark) * btab->size * 2);
+		for(int i = 0; i < btab->fill; i++) btab->bs[i] = tmp[i];
+		free(tmp);
+		btab->size   *= 2;
+	}
+	btab->fill++;
+	return btab->fill-1;
+}
+
+
+HighlightTable makeHlitTab(int size){
+	HighlightTable ret;
+	ret.hs	 = malloc(sizeof(Highlight) * size);
+	ret.size = size;
+	ret.fill = 0;
+	return ret;
+}
+
+int newHighlight(HighlightTable* htab){
+	if(htab->fill+5 > htab->size){
+		Highlight* tmp = htab->hs;
+		htab->hs       = malloc(sizeof(Highlight) * htab->size * 2);
+		for(int i = 0; i < htab->fill; i++) htab->hs[i] = tmp[i];
+		free(tmp);
+		htab->size   *= 2;
+	}
+	htab->fill++;
+	return htab->fill-1;
+}
 
 
 
@@ -106,6 +171,9 @@ int loadFibreTabFiles(FibreTable* tab, char** filepaths, int filect){
 		tab->files[i].len  = strlen(text);
 		strcpy(tab->files[i].text, text);
 		
+		tab->files[i].htab = makeHlitTab(64);
+		tab->files[i].btab = makeBookTab(64);
+		
 		tab->files[i].scroll = 0;
 		strcpy(tab->files[i].title, "Project home page");
 		getLineTable  (&tab->files[i]);
@@ -201,10 +269,7 @@ void drawFibration(Gfx* g, FibreTable* tab){
 		}
 	}
 	
-	Bookmark bs[16];
-	for(int i = 0; i < 16; i++) bs[i].line = (i * 5)+3;
-	
-	drawHighlightFile(g, &tab->files[vf], NULL, 0, bs, 16);
+	drawHighlightFile(g, &tab->files[vf], tab->files[vf].htab.hs, tab->files[vf].htab.fill, tab->files[vf].btab.bs, tab->files[vf].btab.fill);
 	
 	
 	bd->bg     = 0x3f3f3f;

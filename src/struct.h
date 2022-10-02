@@ -19,6 +19,17 @@ typedef struct{
 }Entry;
 
 
+typedef struct{
+	int		fileId;
+	int		line;
+}Bookmark;
+
+typedef struct{
+	Bookmark*	bs;
+	int			size, fill;
+}BookmarkTable;
+
+
 
 // Highlight
 typedef struct{
@@ -26,19 +37,26 @@ typedef struct{
 	uint8_t	color;
 }Highlight;
 
+typedef struct{
+	Highlight*	hs;
+	int			size, fill;
+}HighlightTable;
+
+
+
 // Read-only text
 typedef struct{
-	char		title[64];
-	char*		text;
-	int*		lines;
-	int*		drawlines;
+	char			title[64];
+	char*			text;
+	int*			lines;
+	int*			drawlines;
 	
-	Highlight*	hls;
-	int			hlct, hlcap;
+	BookmarkTable	btab;
+	HighlightTable	htab;
 	
-	int64_t		 len,  linect;
-	int64_t		dlen, dlinect;
-	int64_t 	scroll;
+	int64_t			 len,  linect;
+	int64_t			dlen, dlinect;
+	int64_t 		scroll;
 }TextFile;
 
 // Annotations are based on a gap buffer. 
@@ -48,12 +66,6 @@ typedef struct{
 	// other stuff in here later - tags, sequences, links, etc.
 }Annotation;
 
-
-
-typedef struct{
-	int		fileId;
-	int		line;
-}Bookmark;
 
 
 typedef enum{
