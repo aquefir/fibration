@@ -3,6 +3,26 @@
 
 
 #include "stdint.h"
+#include "stdlib.h"
+
+
+typedef struct{
+	uint64_t	key;
+	int			l, r;
+	int			ix;
+}SortNode;
+
+typedef struct{
+	SortNode*	nodes;
+	void*		buffer;
+	size_t		stride;
+	
+	int			root, size, fill;
+}SortTab;
+
+
+SortTab		makeSortTab(size_t, int);
+
 
 
 

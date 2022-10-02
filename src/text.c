@@ -70,11 +70,6 @@ void preprocessText(TextFile* f){
 		f->len = 2048;
 		free(tmp);
 	}
-	
-	
-	for(int i = 0; i < f->len; i++){
-		if((f->text[i] > 0x7f) || (f->text[i] < 0)) f->text[i] = 0xfe;
-	}
 }
 
 
