@@ -9,30 +9,6 @@
 #include "search.h"
 
 
-/*
-typedef struct{
-	int		fileId;
-	int		line;
-}Bookmark;
-
-typedef struct{
-	Bookmark*	bs;
-	int			size, fill;
-}BookmarkTable;
-
-
-
-// Highlight
-typedef struct{
-	int		start, end;
-	uint8_t	color;
-}Highlight;
-
-typedef struct{
-	Highlight*	hs;
-	int			size, fill;
-}HighlightTable;
-*/
 
 
 BookmarkTable makeBookTab(int size){
@@ -312,6 +288,13 @@ void updateFibration(Gfx* g, FibreTable* tab){
 	
 		switch(e.type){
 			case SDL_QUIT : tab->cont = 0; break;
+			
+			case SDL_KEYDOWN : {
+				if((e.key.keysym.sym == SDLK_b) && (tab->ctrl)){
+					int bmrk = newBookmark(&tab->files[tab->viewFile].btab);
+					tab->files[tab->viewFile].btab.bs[bmrk] = (Bookmark){.fileId = tab->viewFile, .line = tab->files[tab->viewFile].scroll + tab->my};
+				}
+			}break;
 		
 			case SDL_MOUSEWHEEL: {
 				if(tab->mx < 80){
