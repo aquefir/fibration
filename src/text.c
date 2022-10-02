@@ -43,9 +43,9 @@ int getLineTable(TextFile* f){
 	fill            = 0;
 	for(int i       = 0; i < f->len; i++){
 		if(f->text[i] == '\n'){
-			f->    lines[f-> linect] = i;
+			f->    lines[f-> linect] = i+1;
 			f-> linect++;
-			f->drawlines[f->dlinect] = i;
+			f->drawlines[f->dlinect] = i+1;
 			f->dlinect++;
 			fill = 0;
 		}
